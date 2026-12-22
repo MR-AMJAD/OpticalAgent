@@ -1,0 +1,17 @@
+{
+ "kind": "expander",
+ "proposal": "0",
+ "label": "Recommended",
+ "design": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 2.0,
+  "f1_mm": 50.0,
+  "f2_mm": 200.0,
+  "spacing_mm": 250.0,
+  "ca1_mm": 7.5,
+  "ca2_mm": 15.0
+ },
+ "case_sha256": "28f4a8ce83b10fdc94dc00bf6a0ca2a525ef2bbf427ed048488eec6654656953",
+ "result_sha256": "e3a9ce0c82d73190889e435ac0a884e64a1936e15a8a1dbd79949e4a3dc8d1e5",
+ "relaxed_requirement": null
+}

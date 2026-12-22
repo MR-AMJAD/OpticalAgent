@@ -1,0 +1,307 @@
+{
+  "budget": 10000,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.4"
+  },
+  "error": null,
+  "events": [
+    {
+      "event": "interpreted",
+      "provider": "deterministic",
+      "spec_digest": "35264b4d73d89a553ed663f702a6bd1caa7d20c7ab3ed16e390e934f15541e74"
+    },
+    {
+      "event": "confirm",
+      "spec_digest": "35264b4d73d89a553ed663f702a6bd1caa7d20c7ab3ed16e390e934f15541e74"
+    },
+    {
+      "event": "executed",
+      "result_digest": "1e314158ce02d46820a738e67364eca167219fa3b7c265f9e3b58bc591e48fe7",
+      "status": "feasible"
+    }
+  ],
+  "package_version": "0.9.0",
+  "provider": "deterministic",
+  "result": {
+    "budget": 10000,
+    "calculated": {
+      "fov_full_um": [
+        275.063940323626,
+        "um"
+      ],
+      "pupil_fill": [
+        0.835421888053467,
+        ""
+      ],
+      "pupil_walk_pct": [
+        4.1267099486860594,
+        "%"
+      ],
+      "relay_magnification": [
+        2.6666666666666665,
+        ""
+      ],
+      "scan_lens_f_mm": [
+        75.0,
+        "mm"
+      ],
+      "transmission_worst_corner": [
+        0.9398528382924298,
+        ""
+      ],
+      "tube_lens_f_mm": [
+        200.0,
+        "mm"
+      ]
+    },
+    "candidates": [
+      {
+        "failed": [],
+        "fov_full_um": 275.063940323626,
+        "pass": true,
+        "pupil_fill": 0.835421888053467,
+        "pupil_walk_pct": 4.1267099486860594,
+        "rank": 1,
+        "relay_magnification": 2.6666666666666665,
+        "scan_lens_f_mm": 75.0,
+        "transmission": 0.9398528382924298,
+        "tube_lens_f_mm": 200.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 244.50128028766756,
+        "pass": true,
+        "pupil_fill": 0.9398496240601504,
+        "pupil_walk_pct": 4.642548692271816,
+        "rank": 2,
+        "relay_magnification": 3.0,
+        "scan_lens_f_mm": 50.0,
+        "transmission": 0.8914871952475507,
+        "tube_lens_f_mm": 150.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 244.50128028766756,
+        "pass": true,
+        "pupil_fill": 0.9398496240601504,
+        "pupil_walk_pct": 4.642548692271816,
+        "rank": 3,
+        "relay_magnification": 3.0,
+        "scan_lens_f_mm": 100.0,
+        "transmission": 0.8914072887865654,
+        "tube_lens_f_mm": 300.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 234.72122907616082,
+        "pass": true,
+        "pupil_fill": 0.9790100250626567,
+        "pupil_walk_pct": 4.835988221116476,
+        "rank": 4,
+        "relay_magnification": 3.125,
+        "scan_lens_f_mm": 40.0,
+        "transmission": 0.839978698978082,
+        "tube_lens_f_mm": 125.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 220.0511522589008,
+        "pass": true,
+        "pupil_fill": 1.0442773600668338,
+        "pupil_walk_pct": 5.158387435857574,
+        "rank": 5,
+        "relay_magnification": 3.3333333333333335,
+        "scan_lens_f_mm": 60.0,
+        "transmission": 0.8345039352776026,
+        "tube_lens_f_mm": 200.0
+      }
+    ],
+    "checks": [
+      {
+        "limit": ">= 0.75",
+        "limit_origin": "requirement",
+        "name": "transmission",
+        "pass": true,
+        "unit": "",
+        "value": 0.9398528382924298
+      },
+      {
+        "limit": "<= 10.0",
+        "limit_origin": "requirement",
+        "name": "pupil_walk_pct",
+        "pass": true,
+        "unit": "%",
+        "value": 4.1267099486860594
+      },
+      {
+        "limit": "[0.8, 1.2]",
+        "limit_origin": "assumption",
+        "name": "pupil_fill",
+        "pass": true,
+        "unit": "",
+        "value": 0.835421888053467
+      }
+    ],
+    "engine": "relay_search",
+    "evaluations": 45,
+    "exhaustive": true,
+    "method": "enumerate scan/tube pairs of the synthetic relay lens list, first-order relay model with Gaussian aperture transmission; ranked by transmission, then pupil walk, then field",
+    "origin": "public-core",
+    "pareto_count": 1,
+    "reasons": [],
+    "references": [
+      "Negrean and Mansvelder, Biomed. Opt. Express 5, 1588 (2014)"
+    ],
+    "result_digest": "1e314158ce02d46820a738e67364eca167219fa3b7c265f9e3b58bc591e48fe7",
+    "selected": {
+      "failed": [],
+      "fov_full_um": 275.063940323626,
+      "pass": true,
+      "pupil_fill": 0.835421888053467,
+      "pupil_walk_pct": 4.1267099486860594,
+      "relay_magnification": 2.6666666666666665,
+      "scan_lens_f_mm": 75.0,
+      "transmission": 0.9398528382924298,
+      "tube_lens_f_mm": 200.0
+    },
+    "spec_digest": "35264b4d73d89a553ed663f702a6bd1caa7d20c7ab3ed16e390e934f15541e74",
+    "status": "feasible",
+    "validity": [
+      "first-order thin-lens 4f scan relay",
+      "independent-aperture Gaussian transmission estimate",
+      "relay lenses from a synthetic reference list (22 mm or 45 mm clear-aperture diameter)",
+      "no aberrations or coating losses"
+    ],
+    "verification": {
+      "checks": [
+        {
+          "engine": 0.835421888053467,
+          "independent": 0.835421888053467,
+          "name": "pupil fill: closed form vs engine",
+          "pass": true,
+          "rel_diff": 0.0
+        },
+        {
+          "engine": 4.1267099486860594,
+          "independent": 4.126709948686059,
+          "name": "pupil walk %: closed form vs engine",
+          "pass": true,
+          "rel_diff": 2.1522676193487273e-16
+        },
+        {
+          "engine": 275.063940323626,
+          "independent": 274.8893571891069,
+          "name": "scan field: paraxial chief-ray trace vs engine (tangent model)",
+          "pass": true,
+          "rel_diff": 0.0006351032877531038
+        },
+        {
+          "height_mm": 0.0,
+          "name": "chief ray crosses the axis at the pupil (telecentric relay)",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "schema": "opticalagent.design_session/1",
+  "spec": {
+    "ambiguities": [],
+    "convention_dependent": {},
+    "conversions": [],
+    "infeasible": [],
+    "items": {
+      "beam_diameter_galvo_mm": {
+        "name": "beam_diameter_galvo_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 5.0
+      },
+      "fill_max": {
+        "name": "fill_max",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 1.2
+      },
+      "fill_min": {
+        "name": "fill_min",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 0.8
+      },
+      "galvo_separation_mm": {
+        "name": "galvo_separation_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 8.0
+      },
+      "max_walk_pct": {
+        "name": "max_walk_pct",
+        "note": "",
+        "source": "stated: '10%'",
+        "status": "requirement",
+        "unit": "%",
+        "value": 10.0
+      },
+      "min_transmission": {
+        "name": "min_transmission",
+        "note": "",
+        "source": "stated: '75%'",
+        "status": "requirement",
+        "unit": "",
+        "value": 0.75
+      },
+      "objective_NA": {
+        "name": "objective_NA",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 0.95
+      },
+      "objective_magnification": {
+        "name": "objective_magnification",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 25.0
+      },
+      "scan_half_angle_deg": {
+        "name": "scan_half_angle_deg",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "deg",
+        "value": 2.5
+      },
+      "tube_reference_mm": {
+        "name": "tube_reference_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 210.0
+      }
+    },
+    "missing": [],
+    "refused": [],
+    "task": "relay_optimization",
+    "task_candidates": [
+      "relay_optimization"
+    ],
+    "text": "Optimize a microscope relay for at least 75% transmission while limiting pupil walk to 10%.",
+    "unsupported": []
+  },
+  "state": "completed",
+  "text": "Optimize a microscope relay for at least 75% transmission while limiting pupil walk to 10%."
+}

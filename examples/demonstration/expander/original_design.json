@@ -1,0 +1,9 @@
+{
+ "wavelength_nm": 1064.0,
+ "input_diameter_mm": 2.0,
+ "f1_mm": 50.0,
+ "f2_mm": 200.0,
+ "spacing_mm": 256.0,
+ "ca1_mm": 7.5,
+ "ca2_mm": 11.4
+}

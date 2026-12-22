@@ -1,0 +1,14 @@
+{
+  "engine": "scan_tolerance",
+  "inputs": {
+    "beam_tolerance_mm": 0.2,
+    "focal_tolerance_rel": 0.01,
+    "keep_samples": false,
+    "max_walk_pct": 4.8,
+    "min_fov_um": 200.0,
+    "min_transmission": 0.75,
+    "samples": 2000,
+    "seed": 7,
+    "separation_tolerance_mm": 0.5
+  }
+}

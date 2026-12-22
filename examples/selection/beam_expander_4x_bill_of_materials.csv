@@ -1,0 +1,3 @@
+role,quantity,manufacturer,part_number,kind,class,focal_length_mm,notes,source_url,retrieved,may_be_passed_on,result_sha256
+input lens,1,Synthetic,SYN-PCV-24-48-NIR,Plano-concave lens,Synthetic demonstration component,-48.0,"flat or flatter side faces the other lens; air gap 140.22 mm; invented for demonstration, cannot be bought",,,yes,f4714fc18e37ab72619455cef4542e4c77b8523e5eeff9ed888a728692905675
+output lens,1,Synthetic,SYN-PCX-24-192-L1064,Plano-convex lens,Synthetic demonstration component,192.0,"flat or flatter side faces the other lens; invented for demonstration, cannot be bought",,,yes,f4714fc18e37ab72619455cef4542e4c77b8523e5eeff9ed888a728692905675

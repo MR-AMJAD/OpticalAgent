@@ -1,0 +1,379 @@
+{
+  "budget": 10000,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.4"
+  },
+  "error": null,
+  "events": [
+    {
+      "event": "interpreted",
+      "provider": "deterministic",
+      "spec_digest": "6b5da01a28a05a83b409e66b4745c786c4d7170a55d865e3177f9ca63f4e9b44"
+    },
+    {
+      "event": "confirm",
+      "spec_digest": "6b5da01a28a05a83b409e66b4745c786c4d7170a55d865e3177f9ca63f4e9b44"
+    },
+    {
+      "event": "executed",
+      "result_digest": "de799f671696d8acc2cc10a7a4482b070ba70b5705ccf53411254263fcea01e7",
+      "status": "feasible"
+    }
+  ],
+  "package_version": "0.9.0",
+  "provider": "deterministic",
+  "result": {
+    "budget": 9998,
+    "calculated": {
+      "fov_full_um": [
+        440.5389152441156,
+        "um"
+      ],
+      "immersion_index": [
+        1.333,
+        ""
+      ],
+      "psf_1P_fwhm_lateral_um": [
+        1.157831714913372,
+        "um"
+      ],
+      "psf_3P_fwhm_axial_um": [
+        2.4129635003899352,
+        "um"
+      ],
+      "psf_3P_fwhm_lateral_um": [
+        0.6772743716687639,
+        "um"
+      ],
+      "pupil_fill": [
+        0.835421888053467,
+        ""
+      ],
+      "pupil_fill_used_for_psf": [
+        0.835421888053467,
+        ""
+      ],
+      "pupil_walk_pct": [
+        6.609286270611553,
+        "%"
+      ],
+      "relay_magnification": [
+        2.6666666666666665,
+        ""
+      ],
+      "scan_lens_f_mm": [
+        75.0,
+        "mm"
+      ],
+      "transmission_worst_corner": [
+        0.932382367735582,
+        ""
+      ],
+      "tube_lens_f_mm": [
+        200.0,
+        "mm"
+      ]
+    },
+    "candidates": [
+      {
+        "failed": [],
+        "fov_full_um": 440.5389152441156,
+        "pass": true,
+        "pupil_fill": 0.835421888053467,
+        "pupil_walk_pct": 6.609286270611553,
+        "rank": 1,
+        "relay_magnification": 2.6666666666666665,
+        "scan_lens_f_mm": 75.0,
+        "transmission": 0.932382367735582,
+        "tube_lens_f_mm": 200.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 391.59014688365835,
+        "pass": true,
+        "pupil_fill": 0.9398496240601504,
+        "pupil_walk_pct": 7.435447054437997,
+        "rank": 2,
+        "relay_magnification": 3.0,
+        "scan_lens_f_mm": 50.0,
+        "transmission": 0.8842646549367382,
+        "tube_lens_f_mm": 150.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 352.43113219529255,
+        "pass": true,
+        "pupil_fill": 1.0442773600668338,
+        "pupil_walk_pct": 8.261607838264442,
+        "rank": 3,
+        "relay_magnification": 3.3333333333333335,
+        "scan_lens_f_mm": 60.0,
+        "transmission": 0.8254988438087653,
+        "tube_lens_f_mm": 200.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 352.43113219529255,
+        "pass": true,
+        "pupil_fill": 1.0442773600668338,
+        "pupil_walk_pct": 8.261607838264442,
+        "rank": 4,
+        "relay_magnification": 3.3333333333333335,
+        "scan_lens_f_mm": 75.0,
+        "transmission": 0.823241783995764,
+        "tube_lens_f_mm": 250.0
+      },
+      {
+        "failed": [],
+        "fov_full_um": 375.92654100831203,
+        "pass": true,
+        "pupil_fill": 0.9790100250626567,
+        "pupil_walk_pct": 7.745257348372913,
+        "rank": 5,
+        "relay_magnification": 3.125,
+        "scan_lens_f_mm": 40.0,
+        "transmission": 0.8054485705834636,
+        "tube_lens_f_mm": 125.0
+      }
+    ],
+    "checks": [
+      {
+        "limit": ">= 300.0",
+        "limit_origin": "requirement",
+        "name": "fov_full_um",
+        "pass": true,
+        "unit": "um",
+        "value": 440.5389152441156
+      },
+      {
+        "limit": "[0.8, 1.2]",
+        "limit_origin": "assumption",
+        "name": "pupil_fill",
+        "pass": true,
+        "unit": "",
+        "value": 0.835421888053467
+      }
+    ],
+    "engine": "vector_focus + relay_search",
+    "evaluations": 47,
+    "exhaustive": true,
+    "focus": {
+      "1P": {
+        "fwhm_x_um": 1.157831714913372,
+        "fwhm_y_um": 1.0324670022973974,
+        "fwhm_z_um": 4.132980190210526
+      },
+      "2P": {
+        "fwhm_x_um": 0.8267827599884596,
+        "fwhm_y_um": 0.7386754098071047,
+        "fwhm_z_um": 2.946768136378849
+      },
+      "3P": {
+        "fwhm_x_um": 0.6772743716687639,
+        "fwhm_y_um": 0.6055267864410425,
+        "fwhm_z_um": 2.4129635003899352
+      },
+      "peak_intensity": 1.1976928695213074,
+      "uniform_scalar_reference": {
+        "fwhm_axial_um": 4.449440270360111,
+        "fwhm_lateral_um": 0.9206126315789473
+      }
+    },
+    "method": "vectorial Richards-Wolf focus of the selected pupil fill (1P/2P/3P widths) and enumerate scan/tube pairs of the synthetic relay lens list, first-order relay model with Gaussian aperture transmission; ranked by transmission, then pupil walk, then field",
+    "origin": "public-core",
+    "pareto_count": 1,
+    "reasons": [],
+    "references": [
+      "Negrean and Mansvelder, Biomed. Opt. Express 5, 1588 (2014)",
+      "Richards and Wolf, Proc. R. Soc. A 253, 358 (1959)",
+      "Horton et al., Nat. Photonics 7, 205 (2013)"
+    ],
+    "result_digest": "de799f671696d8acc2cc10a7a4482b070ba70b5705ccf53411254263fcea01e7",
+    "selected": {
+      "failed": [],
+      "fov_full_um": 440.5389152441156,
+      "pass": true,
+      "pupil_fill": 0.835421888053467,
+      "pupil_walk_pct": 6.609286270611553,
+      "relay_magnification": 2.6666666666666665,
+      "scan_lens_f_mm": 75.0,
+      "transmission": 0.932382367735582,
+      "tube_lens_f_mm": 200.0
+    },
+    "spec_digest": "6b5da01a28a05a83b409e66b4745c786c4d7170a55d865e3177f9ca63f4e9b44",
+    "status": "feasible",
+    "validity": [
+      "first-order thin-lens 4f scan relay",
+      "independent-aperture Gaussian transmission estimate",
+      "relay lenses from a synthetic reference list (22 mm or 45 mm clear-aperture diameter)",
+      "no aberrations or coating losses",
+      "ideal aplanatic objective, homogeneous immersion medium",
+      "immersion index 1.333 (literature value; dispersion at 1700 nm not modelled)"
+    ],
+    "verification": {
+      "checks": [
+        {
+          "engine": 0.835421888053467,
+          "independent": 0.835421888053467,
+          "name": "pupil fill: closed form vs engine",
+          "pass": true,
+          "rel_diff": 0.0
+        },
+        {
+          "engine": 6.609286270611553,
+          "independent": 6.609286270611553,
+          "name": "pupil walk %: closed form vs engine",
+          "pass": true,
+          "rel_diff": 0.0
+        },
+        {
+          "engine": 440.5389152441156,
+          "independent": 439.8229715025711,
+          "name": "scan field: paraxial chief-ray trace vs engine (tangent model)",
+          "pass": true,
+          "rel_diff": 0.00162779979203602
+        },
+        {
+          "height_mm": 0.0,
+          "name": "chief ray crosses the axis at the pupil (telecentric relay)",
+          "pass": true
+        },
+        {
+          "name": "3P lateral FWHM converged (quadrature 48 vs 32)",
+          "pass": true,
+          "q32": 0.6772743716687634,
+          "q48": 0.6772743716687639,
+          "rel_diff": 8.196257462759397e-16
+        },
+        {
+          "name": "3P PSF narrower than 1P PSF (lateral and axial)",
+          "pass": true
+        },
+        {
+          "name": "1P lateral FWHM within 0.8-1.6 x scalar uniform-pupil reference 0.514 lambda/NA",
+          "pass": true,
+          "ratio": 1.257675242764776
+        }
+      ],
+      "pass": true
+    }
+  },
+  "schema": "opticalagent.design_session/1",
+  "spec": {
+    "ambiguities": [],
+    "convention_dependent": {},
+    "conversions": [
+      "300 um -> 0.3 mm (minimum full scan field)"
+    ],
+    "infeasible": [],
+    "items": {
+      "beam_diameter_galvo_mm": {
+        "name": "beam_diameter_galvo_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 5.0
+      },
+      "fill_max": {
+        "name": "fill_max",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 1.2
+      },
+      "fill_min": {
+        "name": "fill_min",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 0.8
+      },
+      "galvo_separation_mm": {
+        "name": "galvo_separation_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 8.0
+      },
+      "immersion": {
+        "name": "immersion",
+        "note": "",
+        "source": "stated: 'water'",
+        "status": "requirement",
+        "unit": "",
+        "value": "water"
+      },
+      "min_fov_um": {
+        "name": "min_fov_um",
+        "note": "",
+        "source": "stated: '300 \u00b5m'",
+        "status": "requirement",
+        "unit": "um",
+        "value": 300.0
+      },
+      "objective_NA": {
+        "name": "objective_NA",
+        "note": "",
+        "source": "stated: 'NA 0.95'",
+        "status": "requirement",
+        "unit": "",
+        "value": 0.95
+      },
+      "objective_magnification": {
+        "name": "objective_magnification",
+        "note": "synthetic water objective",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 25.0
+      },
+      "polarization": {
+        "name": "polarization",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": "x"
+      },
+      "scan_half_angle_deg": {
+        "name": "scan_half_angle_deg",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "deg",
+        "value": 4.0
+      },
+      "tube_reference_mm": {
+        "name": "tube_reference_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 210.0
+      },
+      "wavelength_nm": {
+        "name": "wavelength_nm",
+        "note": "",
+        "source": "stated: '1700 nm'",
+        "status": "requirement",
+        "unit": "nm",
+        "value": 1700.0
+      }
+    },
+    "missing": [],
+    "refused": [],
+    "task": "three_photon_microscope",
+    "task_candidates": [
+      "three_photon_microscope"
+    ],
+    "text": "Design a three-photon microscope with a 1700 nm excitation wavelength, NA 0.95 water immersion objective and a minimum 300 \u00b5m scanning field.",
+    "unsupported": []
+  },
+  "state": "completed",
+  "text": "Design a three-photon microscope with a 1700 nm excitation wavelength, NA 0.95 water immersion objective and a minimum 300 \u00b5m scanning field."
+}

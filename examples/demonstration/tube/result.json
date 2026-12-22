@@ -1,0 +1,3240 @@
+{
+ "schema": "opticalagent.redesign/2",
+ "kind": "expander_tube",
+ "status": "corrected",
+ "statement": "A verified correction meets every requirement inside the stated bounds.",
+ "case": {
+  "kind": "expander_tube",
+  "design": {
+   "wavelength_nm": 1064.0,
+   "input_diameter_mm": 2.0,
+   "f1_mm": 50.0,
+   "f2_mm": 200.0,
+   "spacing_mm": 254.0,
+   "lens1_diameter_mm": 12.7,
+   "lens2_diameter_mm": 19.05,
+   "edge1_mm": 4.0,
+   "edge2_mm": 4.0,
+   "wall_mm": 5.0,
+   "tube_wall_mm": 2.5
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "metric": "magnification",
+    "min": 3.8,
+    "max": 4.2,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R2",
+    "metric": "output_diameter_mm",
+    "min": 7.5,
+    "max": 8.5,
+    "units": "mm",
+    "hard": true
+   },
+   {
+    "id": "R3",
+    "metric": "defocus_waves",
+    "min": null,
+    "max": 0.25,
+    "units": "waves",
+    "hard": true
+   },
+   {
+    "id": "R4",
+    "metric": "clip_loss_max",
+    "min": null,
+    "max": 0.001,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R5",
+    "metric": "buildable",
+    "min": 1.0,
+    "max": null,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R6",
+    "metric": "tube_length_mm",
+    "min": null,
+    "max": 280.0,
+    "units": "mm",
+    "hard": true
+   },
+   {
+    "id": "R7",
+    "metric": "tube_outer_diameter_mm",
+    "min": null,
+    "max": 31.0,
+    "units": "mm",
+    "hard": true
+   },
+   {
+    "id": "R8",
+    "metric": "min_beam_clearance_mm",
+    "min": 0.5,
+    "max": null,
+    "units": "mm",
+    "hard": true
+   }
+  ],
+  "adjustable": {
+   "input_diameter_mm": {
+    "min": 0.5,
+    "max": 8.0
+   },
+   "f1_mm": {
+    "values": [
+     -50.0,
+     -25.0,
+     20.0,
+     25.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     75.0,
+     100.0,
+     125.0,
+     150.0,
+     200.0,
+     250.0,
+     300.0
+    ]
+   },
+   "f2_mm": {
+    "values": [
+     20.0,
+     25.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     75.0,
+     100.0,
+     125.0,
+     150.0,
+     200.0,
+     250.0,
+     300.0
+    ]
+   },
+   "spacing_mm": {
+    "min": 5.0,
+    "max": 900.0
+   },
+   "lens1_diameter_mm": {
+    "values": [
+     12.7,
+     19.05,
+     25.4,
+     38.1,
+     50.8
+    ]
+   },
+   "lens2_diameter_mm": {
+    "values": [
+     12.7,
+     19.05,
+     25.4,
+     38.1,
+     50.8
+    ]
+   },
+   "edge1_mm": {
+    "min": 1.5,
+    "max": 10.0
+   },
+   "edge2_mm": {
+    "min": 1.5,
+    "max": 10.0
+   },
+   "wall_mm": {
+    "min": 1.6,
+    "max": 8.0
+   },
+   "tube_wall_mm": {
+    "min": 1.0,
+    "max": 8.0
+   }
+  }
+ },
+ "case_sha256": "371bc07d5e30bc7ec13ea7c8a57ee898bd05c52c221bb145c161a33820339dd4",
+ "settings": {
+  "max_evaluations": 300,
+  "alternatives": 3,
+  "relax": true,
+  "ranking": "fewest_changes"
+ },
+ "diagnosis": {
+  "schema": "opticalagent.diagnosis/2",
+  "kind": "expander_tube",
+  "status": "ambiguous",
+  "design": {
+   "wavelength_nm": 1064.0,
+   "input_diameter_mm": 2.0,
+   "f1_mm": 50.0,
+   "f2_mm": 200.0,
+   "spacing_mm": 254.0,
+   "lens1_diameter_mm": 12.7,
+   "lens2_diameter_mm": 19.05,
+   "edge1_mm": 4.0,
+   "edge2_mm": 4.0,
+   "wall_mm": 5.0,
+   "tube_wall_mm": 2.5
+  },
+  "valid": true,
+  "engine_errors": [],
+  "metrics": {
+   "magnification": 4.0,
+   "output_diameter_mm": 8.161813604234819,
+   "defocus_waves": 0.7706139520369548,
+   "divergence_mrad": 0.4103194083389822,
+   "clip_loss_max": 0.00016201644753898316,
+   "buildable": 1,
+   "tube_length_mm": 264.0726440234161,
+   "tube_outer_diameter_mm": 34.25,
+   "min_beam_clearance_mm": 2.4057195694527107
+  },
+  "details": {
+   "clip_loss_lens1": 1.3766146386619325e-25,
+   "clip_loss_lens2": 0.00016201644753898316,
+   "afocal_spacing_mm": 250.0,
+   "closest_part_to_beam": "Retaining ring 2 / beam envelope",
+   "interfering_parts": []
+  },
+  "failed": [
+   "R3",
+   "R7"
+  ],
+  "not_evaluable": [],
+  "findings": {
+   "contradictory_specifications": [],
+   "demonstrated_violations": [
+    {
+     "requirement": "R3",
+     "metric": "defocus_waves",
+     "value": 0.7706139520369548,
+     "min": null,
+     "max": 0.25,
+     "unit": "waves",
+     "relative": 2.0824558081478193,
+     "direction": "above"
+    },
+    {
+     "requirement": "R7",
+     "metric": "tube_outer_diameter_mm",
+     "value": 34.25,
+     "min": null,
+     "max": 31.0,
+     "unit": "mm",
+     "relative": 0.10483870967741936,
+     "direction": "above"
+    }
+   ],
+   "supported_root_causes": [
+    {
+     "id": "C1",
+     "cause": "relay_spacing_error",
+     "title": "Lens spacing departs from the afocal spacing",
+     "parameters": [
+      "spacing_mm"
+     ],
+     "evidence": 3.0,
+     "certainty": "ambiguous",
+     "explains": [
+      "R3"
+     ]
+    },
+    {
+     "id": "C2",
+     "cause": "mechanical_dimension_error",
+     "title": "Cell wall is too thick for the outer diameter",
+     "parameters": [
+      "wall_mm"
+     ],
+     "evidence": 1.75,
+     "certainty": "ambiguous",
+     "explains": [
+      "R7"
+     ]
+    }
+   ],
+   "possible_contributing_factors": [
+    {
+     "cause": "mechanical_dimension_error",
+     "title": "Tube wall is too thick for the outer diameter",
+     "parameters": [
+      "tube_wall_mm"
+     ],
+     "evidence": 1.5,
+     "basis": "ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+0.00 mm)",
+     "changes": {
+      "spacing_mm": {
+       "from": 254.0,
+       "to": 250.0,
+       "unit": "mm"
+      },
+      "tube_wall_mm": {
+       "from": 2.5,
+       "to": 0.825,
+       "unit": "mm"
+      }
+     },
+     "reason": "another explanation with similar evidence",
+     "if_given_up": []
+    }
+   ],
+   "unresolved_causes": [],
+   "compensating_adjustments": []
+  },
+  "margins": [
+   {
+    "id": "R3",
+    "metric": "defocus_waves",
+    "unit": "waves",
+    "value": 0.7706139520369548,
+    "nearest_limit": "max",
+    "limit": 0.25,
+    "absolute_margin": -0.5206139520369548,
+    "normalized_margin": -2.0824558081478193,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R7",
+    "metric": "tube_outer_diameter_mm",
+    "unit": "mm",
+    "value": 34.25,
+    "nearest_limit": "max",
+    "limit": 31.0,
+    "absolute_margin": -3.25,
+    "normalized_margin": -0.10483870967741936,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R6",
+    "metric": "tube_length_mm",
+    "unit": "mm",
+    "value": 264.0726440234161,
+    "nearest_limit": "max",
+    "limit": 280.0,
+    "absolute_margin": 15.927355976583897,
+    "normalized_margin": 0.05688341420208535,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R2",
+    "metric": "output_diameter_mm",
+    "unit": "mm",
+    "value": 8.161813604234819,
+    "nearest_limit": "max",
+    "limit": 8.5,
+    "absolute_margin": 0.33818639576518095,
+    "normalized_margin": 0.6763727915303619,
+    "normalized_by": "half of the allowed range",
+    "applicable": true
+   },
+   {
+    "id": "R4",
+    "metric": "clip_loss_max",
+    "unit": "",
+    "value": 0.00016201644753898316,
+    "nearest_limit": "max",
+    "limit": 0.001,
+    "absolute_margin": 0.0008379835524610169,
+    "normalized_margin": 0.8379835524610169,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R1",
+    "metric": "magnification",
+    "unit": "",
+    "value": 4.0,
+    "nearest_limit": "max",
+    "limit": 4.2,
+    "absolute_margin": 0.20000000000000018,
+    "normalized_margin": 1.0,
+    "normalized_by": "half of the allowed range",
+    "applicable": true
+   },
+   {
+    "id": "R8",
+    "metric": "min_beam_clearance_mm",
+    "unit": "mm",
+    "value": 2.4057195694527107,
+    "nearest_limit": "min",
+    "limit": 0.5,
+    "absolute_margin": 1.9057195694527107,
+    "normalized_margin": 3.8114391389054214,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R5",
+    "metric": "buildable",
+    "unit": "",
+    "value": 1,
+    "nearest_limit": null,
+    "limit": null,
+    "absolute_margin": null,
+    "normalized_margin": null,
+    "normalized_by": "pass or fail, no margin",
+    "applicable": false
+   }
+  ],
+  "diagnoses": [
+   {
+    "requirement": "R3",
+    "metric": "defocus_waves",
+    "required": {
+     "min": null,
+     "max": 0.25,
+     "unit": "waves"
+    },
+    "calculated": {
+     "value": 0.7706139520369548,
+     "unit": "waves"
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 0.25,
+     "absolute": 0.5206139520369548,
+     "relative": 2.0824558081478193,
+     "unit": "waves"
+    },
+    "symptom": "wavefront sag of the output beam at its 1/e2 radius (afocality)",
+    "root_cause_supported": true,
+    "causes": [
+     "C1"
+    ],
+    "explanation": "Wavefront sag of the output beam at its 1/e2 radius (afocality): 0.7706 waves, required <= 0.25 waves. A spacing error leaves the output beam converging or diverging; its curvature is about error / f2^2 and the wavefront sag grows with the square of the beam radius. Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +4 mm instead of 0. Test: changing spacing_mm from 254 mm to 250 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "relay_spacing_error",
+        "mechanical_dimension_error"
+       ],
+       "titles": [
+        "Lens spacing departs from the afocal spacing",
+        "Cell wall is too thick for the outer diameter"
+       ],
+       "changes": {
+        "spacing_mm": {
+         "from": 254.0,
+         "to": 250.0,
+         "unit": "mm"
+        },
+        "wall_mm": {
+         "from": 5.0,
+         "to": 3.325,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R3",
+        "R7"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R3": {
+         "metric": "defocus_waves",
+         "before": 0.7706139520369548,
+         "after": 0.0033689293561090057
+        },
+        "R7": {
+         "metric": "tube_outer_diameter_mm",
+         "before": 34.25,
+         "after": 30.900000000000006
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "spacing_mm": {
+        "from": 254.0,
+        "to": 250.0,
+        "unit": "mm"
+       },
+       "wall_mm": {
+        "from": 5.0,
+        "to": 3.325,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     },
+     {
+      "changes": {
+       "spacing_mm": {
+        "from": 254.0,
+        "to": 250.0,
+        "unit": "mm"
+       },
+       "tube_wall_mm": {
+        "from": 2.5,
+        "to": 0.825,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": false,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "The input waist is at lens 1.",
+     "Lenses are equi-curved envelopes of index 1.5; the seat covers 1 mm of the lens radius.",
+     "Threads, stress and thermal effects are not modelled."
+    ]
+   },
+   {
+    "requirement": "R7",
+    "metric": "tube_outer_diameter_mm",
+    "required": {
+     "min": null,
+     "max": 31.0,
+     "unit": "mm"
+    },
+    "calculated": {
+     "value": 34.25,
+     "unit": "mm"
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 31.0,
+     "absolute": 3.25,
+     "relative": 0.10483870967741936,
+     "unit": "mm"
+    },
+    "symptom": "outer diameter of the lens tube",
+    "root_cause_supported": true,
+    "causes": [
+     "C2"
+    ],
+    "explanation": "Outer diameter of the lens tube: 34.25 mm, required <= 31 mm. The largest lens, the cell wall, the tube wall and the radial clearances add up. Cell wall is too thick for the outer diameter. Test: changing wall_mm from 5 mm to 3.325 mm together with the other causes restores every failed requirement in the recalculation. Basis: ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+5.00 mm).",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "relay_spacing_error",
+        "mechanical_dimension_error"
+       ],
+       "titles": [
+        "Lens spacing departs from the afocal spacing",
+        "Cell wall is too thick for the outer diameter"
+       ],
+       "changes": {
+        "spacing_mm": {
+         "from": 254.0,
+         "to": 250.0,
+         "unit": "mm"
+        },
+        "wall_mm": {
+         "from": 5.0,
+         "to": 3.325,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R3",
+        "R7"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R3": {
+         "metric": "defocus_waves",
+         "before": 0.7706139520369548,
+         "after": 0.0033689293561090057
+        },
+        "R7": {
+         "metric": "tube_outer_diameter_mm",
+         "before": 34.25,
+         "after": 30.900000000000006
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "spacing_mm": {
+        "from": 254.0,
+        "to": 250.0,
+        "unit": "mm"
+       },
+       "wall_mm": {
+        "from": 5.0,
+        "to": 3.325,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     },
+     {
+      "changes": {
+       "spacing_mm": {
+        "from": 254.0,
+        "to": 250.0,
+        "unit": "mm"
+       },
+       "tube_wall_mm": {
+        "from": 2.5,
+        "to": 0.825,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": false,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "The input waist is at lens 1.",
+     "Lenses are equi-curved envelopes of index 1.5; the seat covers 1 mm of the lens radius.",
+     "Threads, stress and thermal effects are not modelled."
+    ]
+   }
+  ],
+  "root_causes": [
+   {
+    "id": "C1",
+    "cause": "relay_spacing_error",
+    "title": "Lens spacing departs from the afocal spacing",
+    "parameters": [
+     "spacing_mm"
+    ],
+    "evidence": 3.0,
+    "basis": "an afocal pair needs spacing = f1 + f2",
+    "departure": {
+     "quantity": "spacing_mm - (f1_mm + f2_mm)",
+     "value": 4.0,
+     "expected": 0.0,
+     "unit": "mm"
+    },
+    "certainty": "ambiguous",
+    "explains": [
+     "R3"
+    ],
+    "explanation": "Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +4 mm instead of 0. Test: changing spacing_mm from 254 mm to 250 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2."
+   },
+   {
+    "id": "C2",
+    "cause": "mechanical_dimension_error",
+    "title": "Cell wall is too thick for the outer diameter",
+    "parameters": [
+     "wall_mm"
+    ],
+    "evidence": 1.75,
+    "basis": "ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+5.00 mm)",
+    "departure": null,
+    "certainty": "ambiguous",
+    "explains": [
+     "R7"
+    ],
+    "explanation": "Cell wall is too thick for the outer diameter. Test: changing wall_mm from 5 mm to 3.325 mm together with the other causes restores every failed requirement in the recalculation. Basis: ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+5.00 mm)."
+   }
+  ],
+  "alternative_explanations": [
+   {
+    "causes": [
+     "relay_spacing_error",
+     "mechanical_dimension_error"
+    ],
+    "titles": [
+     "Lens spacing departs from the afocal spacing",
+     "Tube wall is too thick for the outer diameter"
+    ],
+    "changes": {
+     "spacing_mm": {
+      "from": 254.0,
+      "to": 250.0,
+      "unit": "mm"
+     },
+     "tube_wall_mm": {
+      "from": 2.5,
+      "to": 0.825,
+      "unit": "mm"
+     }
+    },
+    "allowed": false,
+    "not_allowed_because": [
+     "tube_wall_mm = 0.825 is outside 1 to 8"
+    ],
+    "sufficient": true,
+    "restores": [
+     "R3",
+     "R7"
+    ],
+    "breaks": [],
+    "still_failed": [],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 0.7706139520369548,
+      "after": 0.0033689293561090057
+     },
+     "R7": {
+      "metric": "tube_outer_diameter_mm",
+      "before": 34.25,
+      "after": 30.900000000000002
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.5,
+    "basis": [
+     "an afocal pair needs spacing = f1 + f2",
+     "ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+0.00 mm)"
+    ],
+    "ambiguous_with_primary": true
+   }
+  ],
+  "limits": [],
+  "partial_changes": [],
+  "corrective_candidates": [
+   {
+    "causes": [
+     "relay_spacing_error",
+     "mechanical_dimension_error"
+    ],
+    "titles": [
+     "Lens spacing departs from the afocal spacing",
+     "Cell wall is too thick for the outer diameter"
+    ],
+    "changes": {
+     "spacing_mm": {
+      "from": 254.0,
+      "to": 250.0,
+      "unit": "mm"
+     },
+     "wall_mm": {
+      "from": 5.0,
+      "to": 3.325,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": true,
+    "restores": [
+     "R3",
+     "R7"
+    ],
+    "breaks": [],
+    "still_failed": [],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 0.7706139520369548,
+      "after": 0.0033689293561090057
+     },
+     "R7": {
+      "metric": "tube_outer_diameter_mm",
+      "before": 34.25,
+      "after": 30.900000000000006
+     }
+    },
+    "engine_errors": []
+   },
+   {
+    "causes": [
+     "relay_spacing_error",
+     "mechanical_dimension_error"
+    ],
+    "titles": [
+     "Lens spacing departs from the afocal spacing",
+     "Tube wall is too thick for the outer diameter"
+    ],
+    "changes": {
+     "spacing_mm": {
+      "from": 254.0,
+      "to": 250.0,
+      "unit": "mm"
+     },
+     "tube_wall_mm": {
+      "from": 2.5,
+      "to": 0.825,
+      "unit": "mm"
+     }
+    },
+    "allowed": false,
+    "not_allowed_because": [
+     "tube_wall_mm = 0.825 is outside 1 to 8"
+    ],
+    "sufficient": true,
+    "restores": [
+     "R3",
+     "R7"
+    ],
+    "breaks": [],
+    "still_failed": [],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 0.7706139520369548,
+      "after": 0.0033689293561090057
+     },
+     "R7": {
+      "metric": "tube_outer_diameter_mm",
+      "before": 34.25,
+      "after": 30.900000000000002
+     }
+    },
+    "engine_errors": []
+   }
+  ],
+  "departures_without_effect": [],
+  "tested_causes": [
+   {
+    "causes": [
+     "relay_spacing_error"
+    ],
+    "titles": [
+     "Lens spacing departs from the afocal spacing"
+    ],
+    "changes": {
+     "spacing_mm": {
+      "from": 254.0,
+      "to": 250.0,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R3"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R7"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 0.7706139520369548,
+      "after": 0.0033689293561090057
+     },
+     "R7": {
+      "metric": "tube_outer_diameter_mm",
+      "before": 34.25,
+      "after": 34.25
+     }
+    },
+    "engine_errors": [],
+    "evidence": 3.0,
+    "basis": "an afocal pair needs spacing = f1 + f2"
+   },
+   {
+    "causes": [
+     "mechanical_dimension_error"
+    ],
+    "titles": [
+     "Cell wall is too thick for the outer diameter"
+    ],
+    "changes": {
+     "wall_mm": {
+      "from": 5.0,
+      "to": 3.325,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R7"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R3"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 0.7706139520369548,
+      "after": 0.7706139520369548
+     },
+     "R7": {
+      "metric": "tube_outer_diameter_mm",
+      "before": 34.25,
+      "after": 30.900000000000006
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.75,
+    "basis": "ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+5.00 mm)"
+   },
+   {
+    "causes": [
+     "mechanical_dimension_error"
+    ],
+    "titles": [
+     "Tube wall is too thick for the outer diameter"
+    ],
+    "changes": {
+     "tube_wall_mm": {
+      "from": 2.5,
+      "to": 0.825,
+      "unit": "mm"
+     }
+    },
+    "allowed": false,
+    "not_allowed_because": [
+     "tube_wall_mm = 0.825 is outside 1 to 8"
+    ],
+    "sufficient": false,
+    "restores": [
+     "R7"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R3"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 0.7706139520369548,
+      "after": 0.7706139520369548
+     },
+     "R7": {
+      "metric": "tube_outer_diameter_mm",
+      "before": 34.25,
+      "after": 30.900000000000002
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.5,
+    "basis": "ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+0.00 mm)"
+   }
+  ],
+  "sensitivities": [],
+  "assumptions": [
+   "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+   "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+   "The input waist is at lens 1.",
+   "Lenses are equi-curved envelopes of index 1.5; the seat covers 1 mm of the lens radius.",
+   "Threads, stress and thermal effects are not modelled."
+  ],
+  "search_complete": true,
+  "evaluations": 6
+ },
+ "recommended": {
+  "design": {
+   "wavelength_nm": 1064.0,
+   "input_diameter_mm": 2.0,
+   "f1_mm": 50.0,
+   "f2_mm": 200.0,
+   "spacing_mm": 250.0,
+   "lens1_diameter_mm": 12.7,
+   "lens2_diameter_mm": 19.05,
+   "edge1_mm": 4.0,
+   "edge2_mm": 4.0,
+   "wall_mm": 3.325,
+   "tube_wall_mm": 2.5
+  },
+  "changes": {
+   "spacing_mm": {
+    "from": 254.0,
+    "to": 250.0,
+    "unit": "mm",
+    "kind": "adjusted value"
+   },
+   "wall_mm": {
+    "from": 5.0,
+    "to": 3.325,
+    "unit": "mm",
+    "kind": "adjusted value"
+   }
+  },
+  "basis": "diagnosis",
+  "verification": {
+   "requirements": [
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "min": 3.8,
+     "max": 4.2,
+     "unit": "",
+     "value": 4.0,
+     "met": true,
+     "margin": 1.0
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "min": 7.5,
+     "max": 8.5,
+     "unit": "mm",
+     "value": 8.001792069697837,
+     "met": true,
+     "margin": 0.9964158606043263
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "min": null,
+     "max": 0.25,
+     "unit": "waves",
+     "value": 0.0033689293561090057,
+     "met": true,
+     "margin": 0.986524282575564
+    },
+    {
+     "id": "R4",
+     "metric": "clip_loss_max",
+     "min": null,
+     "max": 0.001,
+     "unit": "",
+     "value": 0.00011387781314731843,
+     "met": true,
+     "margin": 0.8861221868526815
+    },
+    {
+     "id": "R5",
+     "metric": "buildable",
+     "min": 1.0,
+     "max": null,
+     "unit": "",
+     "value": 1,
+     "met": true,
+     "margin": 0.0
+    },
+    {
+     "id": "R6",
+     "metric": "tube_length_mm",
+     "min": null,
+     "max": 280.0,
+     "unit": "mm",
+     "value": 260.0726440234161,
+     "met": true,
+     "margin": 0.07116912848779963
+    },
+    {
+     "id": "R7",
+     "metric": "tube_outer_diameter_mm",
+     "min": null,
+     "max": 31.0,
+     "unit": "mm",
+     "value": 30.900000000000006,
+     "met": true,
+     "margin": 0.0032258064516127198
+    },
+    {
+     "id": "R8",
+     "metric": "min_beam_clearance_mm",
+     "min": 0.5,
+     "max": null,
+     "unit": "mm",
+     "value": 2.5244964430507397,
+     "met": true,
+     "margin": 4.0489928861014794
+    }
+   ],
+   "margins": [
+    {
+     "id": "R7",
+     "metric": "tube_outer_diameter_mm",
+     "unit": "mm",
+     "value": 30.900000000000006,
+     "nearest_limit": "max",
+     "limit": 31.0,
+     "absolute_margin": 0.09999999999999432,
+     "normalized_margin": 0.0032258064516127198,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R6",
+     "metric": "tube_length_mm",
+     "unit": "mm",
+     "value": 260.0726440234161,
+     "nearest_limit": "max",
+     "limit": 280.0,
+     "absolute_margin": 19.927355976583897,
+     "normalized_margin": 0.07116912848779963,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R4",
+     "metric": "clip_loss_max",
+     "unit": "",
+     "value": 0.00011387781314731843,
+     "nearest_limit": "max",
+     "limit": 0.001,
+     "absolute_margin": 0.0008861221868526816,
+     "normalized_margin": 0.8861221868526815,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "unit": "waves",
+     "value": 0.0033689293561090057,
+     "nearest_limit": "max",
+     "limit": 0.25,
+     "absolute_margin": 0.246631070643891,
+     "normalized_margin": 0.986524282575564,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "unit": "mm",
+     "value": 8.001792069697837,
+     "nearest_limit": "max",
+     "limit": 8.5,
+     "absolute_margin": 0.49820793030216315,
+     "normalized_margin": 0.9964158606043263,
+     "normalized_by": "half of the allowed range",
+     "applicable": true
+    },
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "unit": "",
+     "value": 4.0,
+     "nearest_limit": "max",
+     "limit": 4.2,
+     "absolute_margin": 0.20000000000000018,
+     "normalized_margin": 1.0,
+     "normalized_by": "half of the allowed range",
+     "applicable": true
+    },
+    {
+     "id": "R8",
+     "metric": "min_beam_clearance_mm",
+     "unit": "mm",
+     "value": 2.5244964430507397,
+     "nearest_limit": "min",
+     "limit": 0.5,
+     "absolute_margin": 2.0244964430507397,
+     "normalized_margin": 4.0489928861014794,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R5",
+     "metric": "buildable",
+     "unit": "",
+     "value": 1,
+     "nearest_limit": null,
+     "limit": null,
+     "absolute_margin": null,
+     "normalized_margin": null,
+     "normalized_by": "pass or fail, no margin",
+     "applicable": false
+    }
+   ],
+   "violated": [],
+   "not_evaluable": [],
+   "bounds_and_fixed": [],
+   "engine_errors": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5244964430507397
+   },
+   "second_monte_carlo": null,
+   "ok": true
+  },
+  "performance": [
+   {
+    "id": "R1",
+    "metric": "magnification",
+    "unit": "",
+    "before": 4.0,
+    "after": 4.0,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R2",
+    "metric": "output_diameter_mm",
+    "unit": "mm",
+    "before": 8.161813604234819,
+    "after": 8.001792069697837,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R3",
+    "metric": "defocus_waves",
+    "unit": "waves",
+    "before": 0.7706139520369548,
+    "after": 0.0033689293561090057,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R4",
+    "metric": "clip_loss_max",
+    "unit": "",
+    "before": 0.00016201644753898316,
+    "after": 0.00011387781314731843,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R5",
+    "metric": "buildable",
+    "unit": "",
+    "before": 1,
+    "after": 1,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R6",
+    "metric": "tube_length_mm",
+    "unit": "mm",
+    "before": 264.0726440234161,
+    "after": 260.0726440234161,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R7",
+    "metric": "tube_outer_diameter_mm",
+    "unit": "mm",
+    "before": 34.25,
+    "after": 30.900000000000006,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R8",
+    "metric": "min_beam_clearance_mm",
+    "unit": "mm",
+    "before": 2.4057195694527107,
+    "after": 2.5244964430507397,
+    "met_before": true,
+    "met_after": true
+   }
+  ],
+  "changed_parameters": 2,
+  "exchanged_parts": 0,
+  "smallest_margin": {
+   "id": "R7",
+   "metric": "tube_outer_diameter_mm",
+   "margin": 0.0032258064516127198
+  },
+  "nominal_feasibility": true,
+  "manufacturing": {
+   "state": "not assessed",
+   "yield": null,
+   "wilson95": null,
+   "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+  },
+  "unmet_preferences": [],
+  "notes": []
+ },
+ "alternatives": [
+  {
+   "design": {
+    "wavelength_nm": 1064.0,
+    "input_diameter_mm": 2.0,
+    "f1_mm": 50.0,
+    "f2_mm": 200.0,
+    "spacing_mm": 250.0,
+    "lens1_diameter_mm": 12.7,
+    "lens2_diameter_mm": 19.05,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.059,
+    "tube_wall_mm": 2.3
+   },
+   "changes": {
+    "spacing_mm": {
+     "from": 254.0,
+     "to": 250.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "edge1_mm": {
+     "from": 4.0,
+     "to": 3.68,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "edge2_mm": {
+     "from": 4.0,
+     "to": 3.68,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "wall_mm": {
+     "from": 5.0,
+     "to": 3.059,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "tube_wall_mm": {
+     "from": 2.5,
+     "to": 2.3,
+     "unit": "mm",
+     "kind": "adjusted value"
+    }
+   },
+   "basis": "more margin",
+   "verification": {
+    "requirements": [
+     {
+      "id": "R1",
+      "metric": "magnification",
+      "min": 3.8,
+      "max": 4.2,
+      "unit": "",
+      "value": 4.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R2",
+      "metric": "output_diameter_mm",
+      "min": 7.5,
+      "max": 8.5,
+      "unit": "mm",
+      "value": 8.001792069697837,
+      "met": true,
+      "margin": 0.9964158606043263
+     },
+     {
+      "id": "R3",
+      "metric": "defocus_waves",
+      "min": null,
+      "max": 0.25,
+      "unit": "waves",
+      "value": 0.0033689293561090057,
+      "met": true,
+      "margin": 0.986524282575564
+     },
+     {
+      "id": "R4",
+      "metric": "clip_loss_max",
+      "min": null,
+      "max": 0.001,
+      "unit": "",
+      "value": 0.00011387781314731843,
+      "met": true,
+      "margin": 0.8861221868526815
+     },
+     {
+      "id": "R5",
+      "metric": "buildable",
+      "min": 1.0,
+      "max": null,
+      "unit": "",
+      "value": 1,
+      "met": true,
+      "margin": 0.0
+     },
+     {
+      "id": "R6",
+      "metric": "tube_length_mm",
+      "min": null,
+      "max": 280.0,
+      "unit": "mm",
+      "value": 259.7526440234161,
+      "met": true,
+      "margin": 0.07231198563065674
+     },
+     {
+      "id": "R7",
+      "metric": "tube_outer_diameter_mm",
+      "min": null,
+      "max": 31.0,
+      "unit": "mm",
+      "value": 29.968000000000004,
+      "met": true,
+      "margin": 0.03329032258064505
+     },
+     {
+      "id": "R8",
+      "metric": "min_beam_clearance_mm",
+      "min": 0.5,
+      "max": null,
+      "unit": "mm",
+      "value": 2.5244919576105556,
+      "met": true,
+      "margin": 4.048983915221111
+     }
+    ],
+    "margins": [
+     {
+      "id": "R7",
+      "metric": "tube_outer_diameter_mm",
+      "unit": "mm",
+      "value": 29.968000000000004,
+      "nearest_limit": "max",
+      "limit": 31.0,
+      "absolute_margin": 1.0319999999999965,
+      "normalized_margin": 0.03329032258064505,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R6",
+      "metric": "tube_length_mm",
+      "unit": "mm",
+      "value": 259.7526440234161,
+      "nearest_limit": "max",
+      "limit": 280.0,
+      "absolute_margin": 20.24735597658389,
+      "normalized_margin": 0.07231198563065674,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R4",
+      "metric": "clip_loss_max",
+      "unit": "",
+      "value": 0.00011387781314731843,
+      "nearest_limit": "max",
+      "limit": 0.001,
+      "absolute_margin": 0.0008861221868526816,
+      "normalized_margin": 0.8861221868526815,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R3",
+      "metric": "defocus_waves",
+      "unit": "waves",
+      "value": 0.0033689293561090057,
+      "nearest_limit": "max",
+      "limit": 0.25,
+      "absolute_margin": 0.246631070643891,
+      "normalized_margin": 0.986524282575564,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R2",
+      "metric": "output_diameter_mm",
+      "unit": "mm",
+      "value": 8.001792069697837,
+      "nearest_limit": "max",
+      "limit": 8.5,
+      "absolute_margin": 0.49820793030216315,
+      "normalized_margin": 0.9964158606043263,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R1",
+      "metric": "magnification",
+      "unit": "",
+      "value": 4.0,
+      "nearest_limit": "max",
+      "limit": 4.2,
+      "absolute_margin": 0.20000000000000018,
+      "normalized_margin": 1.0,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R8",
+      "metric": "min_beam_clearance_mm",
+      "unit": "mm",
+      "value": 2.5244919576105556,
+      "nearest_limit": "min",
+      "limit": 0.5,
+      "absolute_margin": 2.0244919576105556,
+      "normalized_margin": 4.048983915221111,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R5",
+      "metric": "buildable",
+      "unit": "",
+      "value": 1,
+      "nearest_limit": null,
+      "limit": null,
+      "absolute_margin": null,
+      "normalized_margin": null,
+      "normalized_by": "pass or fail, no margin",
+      "applicable": false
+     }
+    ],
+    "violated": [],
+    "not_evaluable": [],
+    "bounds_and_fixed": [],
+    "engine_errors": [],
+    "metrics": {
+     "magnification": 4.0,
+     "output_diameter_mm": 8.001792069697837,
+     "defocus_waves": 0.0033689293561090057,
+     "divergence_mrad": 0.08467042972488834,
+     "clip_loss_max": 0.00011387781314731843,
+     "buildable": 1,
+     "tube_length_mm": 259.7526440234161,
+     "tube_outer_diameter_mm": 29.968000000000004,
+     "min_beam_clearance_mm": 2.5244919576105556
+    },
+    "second_monte_carlo": null,
+    "ok": true
+   },
+   "performance": [
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "unit": "",
+     "before": 4.0,
+     "after": 4.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "unit": "mm",
+     "before": 8.161813604234819,
+     "after": 8.001792069697837,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "unit": "waves",
+     "before": 0.7706139520369548,
+     "after": 0.0033689293561090057,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R4",
+     "metric": "clip_loss_max",
+     "unit": "",
+     "before": 0.00016201644753898316,
+     "after": 0.00011387781314731843,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R5",
+     "metric": "buildable",
+     "unit": "",
+     "before": 1,
+     "after": 1,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R6",
+     "metric": "tube_length_mm",
+     "unit": "mm",
+     "before": 264.0726440234161,
+     "after": 259.7526440234161,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R7",
+     "metric": "tube_outer_diameter_mm",
+     "unit": "mm",
+     "before": 34.25,
+     "after": 29.968000000000004,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R8",
+     "metric": "min_beam_clearance_mm",
+     "unit": "mm",
+     "before": 2.4057195694527107,
+     "after": 2.5244919576105556,
+     "met_before": true,
+     "met_after": true
+    }
+   ],
+   "changed_parameters": 5,
+   "exchanged_parts": 0,
+   "smallest_margin": {
+    "id": "R7",
+    "metric": "tube_outer_diameter_mm",
+    "margin": 0.03329032258064505
+   },
+   "nominal_feasibility": true,
+   "manufacturing": {
+    "state": "not assessed",
+    "yield": null,
+    "wilson95": null,
+    "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+   },
+   "unmet_preferences": [],
+   "notes": [],
+   "trade_offs": [
+    "5 instead of 2 changed parameters",
+    "more margin in R7 tube_outer_diameter_mm: 29.97 mm instead of 30.9 mm"
+   ]
+  },
+  {
+   "design": {
+    "wavelength_nm": 1064.0,
+    "input_diameter_mm": 2.0,
+    "f1_mm": -50.0,
+    "f2_mm": 200.0,
+    "spacing_mm": 150.0,
+    "lens1_diameter_mm": 12.7,
+    "lens2_diameter_mm": 19.05,
+    "edge1_mm": 4.0,
+    "edge2_mm": 4.0,
+    "wall_mm": 3.07375,
+    "tube_wall_mm": 2.5
+   },
+   "changes": {
+    "f1_mm": {
+     "from": 50.0,
+     "to": -50.0,
+     "unit": "mm",
+     "kind": "exchanged part"
+    },
+    "spacing_mm": {
+     "from": 254.0,
+     "to": 150.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "wall_mm": {
+     "from": 5.0,
+     "to": 3.07375,
+     "unit": "mm",
+     "kind": "adjusted value"
+    }
+   },
+   "basis": "further solution",
+   "verification": {
+    "requirements": [
+     {
+      "id": "R1",
+      "metric": "magnification",
+      "min": 3.8,
+      "max": 4.2,
+      "unit": "",
+      "value": 4.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R2",
+      "metric": "output_diameter_mm",
+      "min": 7.5,
+      "max": 8.5,
+      "unit": "mm",
+      "value": 8.000645191333291,
+      "met": true,
+      "margin": 0.998709617333418
+     },
+     {
+      "id": "R3",
+      "metric": "defocus_waves",
+      "min": null,
+      "max": 0.25,
+      "unit": "waves",
+      "value": 0.002021357613661739,
+      "met": true,
+      "margin": 0.9919145695453531
+     },
+     {
+      "id": "R4",
+      "metric": "clip_loss_max",
+      "min": null,
+      "max": 0.001,
+      "unit": "",
+      "value": 0.00011358171778298802,
+      "met": true,
+      "margin": 0.886418282217012
+     },
+     {
+      "id": "R5",
+      "metric": "buildable",
+      "min": 1.0,
+      "max": null,
+      "unit": "",
+      "value": 1,
+      "met": true,
+      "margin": 0.0
+     },
+     {
+      "id": "R6",
+      "metric": "tube_length_mm",
+      "min": null,
+      "max": 280.0,
+      "unit": "mm",
+      "value": 159.95482884473637,
+      "met": true,
+      "margin": 0.42873275412594153
+     },
+     {
+      "id": "R7",
+      "metric": "tube_outer_diameter_mm",
+      "min": null,
+      "max": 31.0,
+      "unit": "mm",
+      "value": 30.397500000000004,
+      "met": true,
+      "margin": 0.0194354838709676
+     },
+     {
+      "id": "R8",
+      "metric": "min_beam_clearance_mm",
+      "min": 0.5,
+      "max": null,
+      "unit": "mm",
+      "value": 2.5236865595336817,
+      "met": true,
+      "margin": 4.047373119067363
+     }
+    ],
+    "margins": [
+     {
+      "id": "R7",
+      "metric": "tube_outer_diameter_mm",
+      "unit": "mm",
+      "value": 30.397500000000004,
+      "nearest_limit": "max",
+      "limit": 31.0,
+      "absolute_margin": 0.6024999999999956,
+      "normalized_margin": 0.0194354838709676,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R6",
+      "metric": "tube_length_mm",
+      "unit": "mm",
+      "value": 159.95482884473637,
+      "nearest_limit": "max",
+      "limit": 280.0,
+      "absolute_margin": 120.04517115526363,
+      "normalized_margin": 0.42873275412594153,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R4",
+      "metric": "clip_loss_max",
+      "unit": "",
+      "value": 0.00011358171778298802,
+      "nearest_limit": "max",
+      "limit": 0.001,
+      "absolute_margin": 0.0008864182822170121,
+      "normalized_margin": 0.886418282217012,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R3",
+      "metric": "defocus_waves",
+      "unit": "waves",
+      "value": 0.002021357613661739,
+      "nearest_limit": "max",
+      "limit": 0.25,
+      "absolute_margin": 0.24797864238633827,
+      "normalized_margin": 0.9919145695453531,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R2",
+      "metric": "output_diameter_mm",
+      "unit": "mm",
+      "value": 8.000645191333291,
+      "nearest_limit": "max",
+      "limit": 8.5,
+      "absolute_margin": 0.499354808666709,
+      "normalized_margin": 0.998709617333418,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R1",
+      "metric": "magnification",
+      "unit": "",
+      "value": 4.0,
+      "nearest_limit": "max",
+      "limit": 4.2,
+      "absolute_margin": 0.20000000000000018,
+      "normalized_margin": 1.0,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R8",
+      "metric": "min_beam_clearance_mm",
+      "unit": "mm",
+      "value": 2.5236865595336817,
+      "nearest_limit": "min",
+      "limit": 0.5,
+      "absolute_margin": 2.0236865595336817,
+      "normalized_margin": 4.047373119067363,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R5",
+      "metric": "buildable",
+      "unit": "",
+      "value": 1,
+      "nearest_limit": null,
+      "limit": null,
+      "absolute_margin": null,
+      "normalized_margin": null,
+      "normalized_by": "pass or fail, no margin",
+      "applicable": false
+     }
+    ],
+    "violated": [],
+    "not_evaluable": [],
+    "bounds_and_fixed": [],
+    "engine_errors": [],
+    "metrics": {
+     "magnification": 4.0,
+     "output_diameter_mm": 8.000645191333291,
+     "defocus_waves": 0.002021357613661739,
+     "divergence_mrad": 0.08467042972488831,
+     "clip_loss_max": 0.00011358171778298802,
+     "buildable": 1,
+     "tube_length_mm": 159.95482884473637,
+     "tube_outer_diameter_mm": 30.397500000000004,
+     "min_beam_clearance_mm": 2.5236865595336817
+    },
+    "second_monte_carlo": null,
+    "ok": true
+   },
+   "performance": [
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "unit": "",
+     "before": 4.0,
+     "after": 4.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "unit": "mm",
+     "before": 8.161813604234819,
+     "after": 8.000645191333291,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "unit": "waves",
+     "before": 0.7706139520369548,
+     "after": 0.002021357613661739,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R4",
+     "metric": "clip_loss_max",
+     "unit": "",
+     "before": 0.00016201644753898316,
+     "after": 0.00011358171778298802,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R5",
+     "metric": "buildable",
+     "unit": "",
+     "before": 1,
+     "after": 1,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R6",
+     "metric": "tube_length_mm",
+     "unit": "mm",
+     "before": 264.0726440234161,
+     "after": 159.95482884473637,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R7",
+     "metric": "tube_outer_diameter_mm",
+     "unit": "mm",
+     "before": 34.25,
+     "after": 30.397500000000004,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R8",
+     "metric": "min_beam_clearance_mm",
+     "unit": "mm",
+     "before": 2.4057195694527107,
+     "after": 2.5236865595336817,
+     "met_before": true,
+     "met_after": true
+    }
+   ],
+   "changed_parameters": 3,
+   "exchanged_parts": 1,
+   "smallest_margin": {
+    "id": "R7",
+    "metric": "tube_outer_diameter_mm",
+    "margin": 0.0194354838709676
+   },
+   "nominal_feasibility": true,
+   "manufacturing": {
+    "state": "not assessed",
+    "yield": null,
+    "wilson95": null,
+    "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+   },
+   "unmet_preferences": [],
+   "notes": [],
+   "trade_offs": [
+    "3 instead of 2 changed parameters",
+    "1 instead of 0 exchanged parts",
+    "more margin in R6 tube_length_mm: 160 mm instead of 260.1 mm"
+   ]
+  }
+ ],
+ "relaxed_alternatives": [],
+ "unresolved": [],
+ "limits": [],
+ "search": {
+  "ended_by": "solution found",
+  "infeasibility_proven": false
+ },
+ "original_outside_bounds": [],
+ "rejected_by_verification": [],
+ "stopped_by": null,
+ "trace": [
+  {
+   "n": 1,
+   "stage": "diagnosis",
+   "changes": {},
+   "failed": [
+    "R3",
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.161813604234819,
+    "defocus_waves": 0.7706139520369548,
+    "divergence_mrad": 0.4103194083389822,
+    "clip_loss_max": 0.00016201644753898316,
+    "buildable": 1,
+    "tube_length_mm": 264.0726440234161,
+    "tube_outer_diameter_mm": 34.25,
+    "min_beam_clearance_mm": 2.4057195694527107
+   }
+  },
+  {
+   "n": 2,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 34.25,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 3,
+   "stage": "diagnosis",
+   "changes": {
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.161813604234819,
+    "defocus_waves": 0.7706139520369548,
+    "divergence_mrad": 0.4103194083389822,
+    "clip_loss_max": 0.00016201644753898316,
+    "buildable": 1,
+    "tube_length_mm": 264.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.4057195694527107
+   }
+  },
+  {
+   "n": 4,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_wall_mm": 0.825
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.161813604234819,
+    "defocus_waves": 0.7706139520369548,
+    "divergence_mrad": 0.4103194083389822,
+    "clip_loss_max": 0.00016201644753898316,
+    "buildable": 1,
+    "tube_length_mm": 264.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000002,
+    "min_beam_clearance_mm": 2.4057195694527107
+   }
+  },
+  {
+   "n": 5,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 6,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "tube_wall_mm": 0.825
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000002,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 7,
+   "stage": "verification",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 8,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 2.16,
+    "spacing_mm": 250.0,
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R2"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.641422644917084,
+    "defocus_waves": 0.002888313919843774,
+    "divergence_mrad": 0.07839854604156325,
+    "clip_loss_max": 0.0004155572795029142,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.0446002558150362
+   }
+  },
+  {
+   "n": 9,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.84,
+    "spacing_mm": 250.0,
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R2"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.3623012943070965,
+    "defocus_waves": 0.003980304059672851,
+    "divergence_mrad": 0.09203307578792208,
+    "clip_loss_max": 2.1958840372428806e-05,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 3.004353337168757
+   }
+  },
+  {
+   "n": 10,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 270.0,
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R6"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.801900253208885,
+    "defocus_waves": 4.140432167051093,
+    "divergence_mrad": 2.00350977039614,
+    "clip_loss_max": 0.0005505619313498251,
+    "buildable": 1,
+    "tube_length_mm": 280.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 1.9306051863811997
+   }
+  },
+  {
+   "n": 11,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 230.0,
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R2",
+    "R3"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.20168533351057,
+    "defocus_waves": 3.3815989976119707,
+    "divergence_mrad": 2.000645113307488,
+    "clip_loss_max": 1.3536435067763073e-05,
+    "buildable": 1,
+    "tube_length_mm": 240.07264402341607,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 3.110868017199307
+   }
+  },
+  {
+   "n": 12,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "lens1_diameter_mm": 19.05,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.1383528736897,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.524498171394223
+   }
+  },
+  {
+   "n": 13,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "lens2_diameter_mm": 25.4,
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 3.732559931449477e-08,
+    "buildable": 1,
+    "tube_length_mm": 260.05670117806,
+    "tube_outer_diameter_mm": 37.25,
+    "min_beam_clearance_mm": 3.8499583541925206
+   }
+  },
+  {
+   "n": 14,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "lens2_diameter_mm": 12.7,
+    "wall_mm": 3.325
+   },
+   "failed": [
+    "R4",
+    "R8"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.02798154436078434,
+    "buildable": 1,
+    "tube_length_mm": 260.08855256644097,
+    "tube_outer_diameter_mm": 24.55,
+    "min_beam_clearance_mm": -0.6505035831397918
+   }
+  },
+  {
+   "n": 15,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 4.32,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.23264402341607,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5245006463492596
+   }
+  },
+  {
+   "n": 16,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.9126440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.524492222137922
+   }
+  },
+  {
+   "n": 17,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 4.32,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5244924865723144
+   }
+  },
+  {
+   "n": 18,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.7526440234161,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5244919576105556
+   }
+  },
+  {
+   "n": 19,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.591
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.7526440234161,
+    "tube_outer_diameter_mm": 31.432000000000002,
+    "min_beam_clearance_mm": 2.5244919576105556
+   }
+  },
+  {
+   "n": 20,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.059
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.7526440234161,
+    "tube_outer_diameter_mm": 30.368000000000002,
+    "min_beam_clearance_mm": 2.5244919576105556
+   }
+  },
+  {
+   "n": 21,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.059,
+    "tube_wall_mm": 2.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.7526440234161,
+    "tube_outer_diameter_mm": 30.768,
+    "min_beam_clearance_mm": 2.5244919576105556
+   }
+  },
+  {
+   "n": 22,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.059,
+    "tube_wall_mm": 2.3
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.7526440234161,
+    "tube_outer_diameter_mm": 29.968000000000004,
+    "min_beam_clearance_mm": 2.5244919576105556
+   }
+  },
+  {
+   "n": 23,
+   "stage": "verification",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 3.68,
+    "edge2_mm": 3.68,
+    "wall_mm": 3.059,
+    "tube_wall_mm": 2.3
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.7526440234161,
+    "tube_outer_diameter_mm": 29.968000000000004,
+    "min_beam_clearance_mm": 2.5244919576105556
+   }
+  },
+  {
+   "n": 24,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "edge1_mm": 2.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 4.107432015822016e-05,
+    "buildable": 1,
+    "tube_length_mm": 258.0726440234161,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.8356259177258525
+   }
+  },
+  {
+   "n": 25,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 2.10375,
+    "spacing_mm": 250.0,
+    "edge1_mm": 2.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.416539825131773,
+    "defocus_waves": 0.0030448341199759044,
+    "divergence_mrad": 0.08049476385016127,
+    "clip_loss_max": 0.0002725977393858527,
+    "buildable": 1,
+    "tube_length_mm": 258.0726440234161,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.213292959867636
+   }
+  },
+  {
+   "n": 26,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "edge1_mm": 2.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 4.107432015822016e-05,
+    "buildable": 1,
+    "tube_length_mm": 258.0726440234161,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.8356259177258525
+   }
+  },
+  {
+   "n": 27,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "edge1_mm": 2.0,
+    "edge2_mm": 2.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 4.107432015822016e-05,
+    "buildable": 1,
+    "tube_length_mm": 258.0726440234161,
+    "tube_outer_diameter_mm": 34.25,
+    "min_beam_clearance_mm": 2.8356259177258525
+   }
+  },
+  {
+   "n": 28,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "edge1_mm": 2.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 4.107432015822016e-05,
+    "buildable": 1,
+    "tube_length_mm": 259.0726440234161,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.8356279000134896
+   }
+  },
+  {
+   "n": 29,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 4.107432015822016e-05,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.8356591904961235
+   }
+  },
+  {
+   "n": 30,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "wall_mm": 1.65
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.738827816971961,
+    "defocus_waves": 0.6935256478114931,
+    "divergence_mrad": 0.39132165493912213,
+    "clip_loss_max": 6.0797049441866516e-05,
+    "buildable": 1,
+    "tube_length_mm": 264.0726440234161,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.7230430391326355
+   }
+  },
+  {
+   "n": 31,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 32,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 4.1625
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 32.575,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 33,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 3.74375
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 31.737500000000004,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 34,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 3.534375
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 31.31875,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 35,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 3.07375
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 30.397500000000004,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 36,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge1_mm": 2.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 258.0726440234161,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.52446808380649
+   }
+  },
+  {
+   "n": 37,
+   "stage": "search",
+   "changes": {
+    "edge1_mm": 2.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.161813604234819,
+    "defocus_waves": 0.7706139520369548,
+    "divergence_mrad": 0.4103194083389822,
+    "clip_loss_max": 0.00016201644753898316,
+    "buildable": 1,
+    "tube_length_mm": 262.0726440234161,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.4050908414247094
+   }
+  },
+  {
+   "n": 38,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 259.0726440234161,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.5244947964980953
+   }
+  },
+  {
+   "n": 39,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 40,
+   "stage": "search",
+   "changes": {
+    "spacing_mm": 250.0,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.00011387781314731843,
+    "buildable": 1,
+    "tube_length_mm": 260.0726440234161,
+    "tube_outer_diameter_mm": 31.250000000000004,
+    "min_beam_clearance_mm": 2.5244964430507397
+   }
+  },
+  {
+   "n": 41,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 4.092739580773582e-05,
+    "buildable": 1,
+    "tube_length_mm": 158.95482884473637,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.834712116752182
+   }
+  },
+  {
+   "n": 42,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 2.10375,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.415554369504749,
+    "defocus_waves": 0.001826900471983836,
+    "divergence_mrad": 0.08049476385016124,
+    "clip_loss_max": 0.0002720742278480949,
+    "buildable": 1,
+    "tube_length_mm": 158.95482884473637,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.2126237165344627
+   }
+  },
+  {
+   "n": 43,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 4.092739580773582e-05,
+    "buildable": 1,
+    "tube_length_mm": 158.95482884473637,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.834712116752182
+   }
+  },
+  {
+   "n": 44,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "edge2_mm": 2.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 4.092739580773582e-05,
+    "buildable": 1,
+    "tube_length_mm": 158.95482884473637,
+    "tube_outer_diameter_mm": 34.25,
+    "min_beam_clearance_mm": 2.834712116752182
+   }
+  },
+  {
+   "n": 45,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 4.092739580773582e-05,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.83470900115423
+   }
+  },
+  {
+   "n": 46,
+   "stage": "search",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "wall_mm": 1.65
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R4",
+    "R8"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 11.530627985098599,
+    "defocus_waves": 26.715502415903586,
+    "divergence_mrad": 9.86097167246333,
+    "clip_loss_max": 0.012614186593595866,
+    "buildable": 1,
+    "tube_length_mm": 263.95482884473637,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": -0.09429000040670026
+   }
+  },
+  {
+   "n": 47,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 1.65
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 27.550000000000004,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 48,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 3.325
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 30.900000000000006,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 49,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 4.1625
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 32.575,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 50,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 3.74375
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 31.737500000000004,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 51,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 3.534375
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 31.31875,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 52,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 3.07375
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 30.397500000000004,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 53,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 158.95482884473637,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.523689215121983
+   }
+  },
+  {
+   "n": 54,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "edge2_mm": 2.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R4",
+    "R8"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 12.161217098229624,
+    "defocus_waves": 29.71798237308959,
+    "divergence_mrad": 10.400402012271433,
+    "clip_loss_max": 0.019620195923124317,
+    "buildable": 1,
+    "tube_length_mm": 262.95482884473637,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": -0.5808852684341164
+   }
+  },
+  {
+   "n": 55,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 1.65,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 24.550000000000004,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 56,
+   "stage": "search",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "tube_wall_mm": 1.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 31.250000000000004,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  },
+  {
+   "n": 57,
+   "stage": "verification",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "wall_mm": 3.07375
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.00011358171778298802,
+    "buildable": 1,
+    "tube_length_mm": 159.95482884473637,
+    "tube_outer_diameter_mm": 30.397500000000004,
+    "min_beam_clearance_mm": 2.5236865595336817
+   }
+  }
+ ],
+ "evaluations": 57,
+ "reproducible": true,
+ "semantic_sha256": "a1158932f7ffd76705dc0fef3fcfcd00664dbf5bdab3f301e86affa58f78834e",
+ "result_sha256": "fce3dbadad5fd5f962cc5d9c900c68628db1c48ff0a76a7c9dac920088a00889"
+}

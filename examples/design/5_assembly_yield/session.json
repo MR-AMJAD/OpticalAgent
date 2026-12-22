@@ -1,0 +1,293 @@
+{
+  "budget": 10000,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.4"
+  },
+  "error": null,
+  "events": [
+    {
+      "event": "interpreted",
+      "provider": "deterministic",
+      "spec_digest": "d5f603e0b60cae4f7402e08397e143edded6325eb378592b96b287902de36d1a"
+    },
+    {
+      "event": "provide",
+      "field": "focal_tolerance_rel",
+      "measured": false,
+      "previous": null,
+      "spec_digest": "a47841f6818a5879016f352d594e3a2e70b8cf026fb5ebffb2e3e5883fc21f2d",
+      "unit": "%",
+      "value": 1.0
+    },
+    {
+      "event": "provide",
+      "field": "beam_tolerance_mm",
+      "measured": false,
+      "previous": null,
+      "spec_digest": "2d3a0ec9ddd30cbe417368f45adb1557ff8f8c86a96e0ca9533d24007d9c338d",
+      "unit": "mm",
+      "value": 0.2
+    },
+    {
+      "event": "provide",
+      "field": "separation_tolerance_mm",
+      "measured": false,
+      "previous": null,
+      "spec_digest": "cdf9e5e4a08d70c9c09024917c660b493cbe8837d8e07fad792edcc1efec626f",
+      "unit": "mm",
+      "value": 0.5
+    },
+    {
+      "event": "confirm",
+      "spec_digest": "cdf9e5e4a08d70c9c09024917c660b493cbe8837d8e07fad792edcc1efec626f"
+    },
+    {
+      "event": "executed",
+      "result_digest": "2fbd39352c525e9d4ed37736e9e67a4e1e5de0b78328929cf9b9afbe8b7a498f",
+      "status": "feasible"
+    }
+  ],
+  "package_version": "0.9.0",
+  "provider": "deterministic",
+  "result": {
+    "budget": 10000,
+    "calculated": {
+      "passed": [
+        2000,
+        ""
+      ],
+      "samples": [
+        2000,
+        ""
+      ],
+      "yield": [
+        1.0,
+        ""
+      ],
+      "yield_wilson95_high": [
+        1.0,
+        ""
+      ],
+      "yield_wilson95_low": [
+        0.9980829526885622,
+        ""
+      ]
+    },
+    "candidates": [
+      {
+        "passed": 2000,
+        "rank": 1,
+        "samples": 2000,
+        "seed": 7,
+        "wilson95_high": 1.0,
+        "wilson95_low": 0.9980829526885622,
+        "yield": 1.0
+      },
+      {
+        "passed": 2000,
+        "rank": 2,
+        "samples": 2000,
+        "seed": 1000010,
+        "wilson95_high": 1.0,
+        "wilson95_low": 0.9980829526885622,
+        "yield": 1.0
+      }
+    ],
+    "checks": [],
+    "engine": "scan_tolerance",
+    "evaluations": 4009,
+    "exhaustive": true,
+    "failure_counts": {
+      "fov_full_um": 0,
+      "pupil_walk_pct": 0,
+      "transmission": 0
+    },
+    "limits": {
+      "fov_full_um": [
+        200.0,
+        null
+      ],
+      "pupil_walk_pct": [
+        null,
+        10.0
+      ],
+      "transmission": [
+        0.75,
+        null
+      ]
+    },
+    "method": "Monte Carlo over normally distributed tolerances (tolerance = 3 sigma) of the reference scan microscope, yield with Wilson 95 % interval",
+    "origin": "public-core",
+    "reasons": [],
+    "references": [
+      "Wilson, J. Am. Stat. Assoc. 22, 209 (1927)"
+    ],
+    "result_digest": "2fbd39352c525e9d4ed37736e9e67a4e1e5de0b78328929cf9b9afbe8b7a498f",
+    "selected": {
+      "passed": 2000,
+      "rank": 1,
+      "samples": 2000,
+      "seed": 7,
+      "wilson95_high": 1.0,
+      "wilson95_low": 0.9980829526885622,
+      "yield": 1.0
+    },
+    "sensitivity_top": [
+      {
+        "derivative": -0.09458606681747583,
+        "effect_at_tolerance": -0.018917213363495167,
+        "margin_fraction": 0.13370442648050893,
+        "metric": "transmission",
+        "parameter": "beam_diameter_galvo_mm"
+      },
+      {
+        "derivative": -1.0866723677022743,
+        "effect_at_tolerance": -2.445012827330117,
+        "margin_fraction": 0.054942527754818164,
+        "metric": "fov_full_um",
+        "parameter": "tube_lens_f_mm"
+      },
+      {
+        "derivative": 3.260017070497649,
+        "effect_at_tolerance": 2.4450128028732365,
+        "margin_fraction": 0.054942527205241155,
+        "metric": "fov_full_um",
+        "parameter": "scan_lens_f_mm"
+      },
+      {
+        "derivative": 0.5803185865340232,
+        "effect_at_tolerance": 0.2901592932670116,
+        "margin_fraction": 0.054159949685114936,
+        "metric": "pupil_walk_pct",
+        "parameter": "galvo_separation_mm"
+      },
+      {
+        "derivative": -0.0021428104636135436,
+        "effect_at_tolerance": -0.0048213235431304735,
+        "margin_fraction": 0.03407649355243791,
+        "metric": "transmission",
+        "parameter": "tube_lens_f_mm"
+      },
+      {
+        "derivative": 0.006428226455912345,
+        "effect_at_tolerance": 0.004821169841934259,
+        "margin_fraction": 0.034075407212188186,
+        "metric": "transmission",
+        "parameter": "scan_lens_f_mm"
+      }
+    ],
+    "spec_digest": "cdf9e5e4a08d70c9c09024917c660b493cbe8837d8e07fad792edcc1efec626f",
+    "status": "feasible",
+    "validity": [
+      "first-order reference scan microscope (synthetic reference parameters)",
+      "tolerances are user inputs or editable assumptions, independent and normally distributed",
+      "no compensators"
+    ],
+    "verification": {
+      "checks": [
+        {
+          "engine_passed": 2000,
+          "name": "yield recomputed from stored per-sample metrics and limits",
+          "pass": true,
+          "recomputed_passed": 2000
+        },
+        {
+          "name": "engine recompute_yield consistent",
+          "pass": true
+        },
+        {
+          "name": "independent second seed agrees within 4.5 standard errors",
+          "pass": true,
+          "yield_seed_a": 1.0,
+          "yield_seed_b": 1.0,
+          "z": 0.0
+        }
+      ],
+      "pass": true
+    }
+  },
+  "schema": "opticalagent.design_session/1",
+  "spec": {
+    "ambiguities": [],
+    "convention_dependent": {},
+    "conversions": [],
+    "infeasible": [],
+    "items": {
+      "beam_tolerance_mm": {
+        "name": "beam_tolerance_mm",
+        "note": "",
+        "source": "user input",
+        "status": "requirement",
+        "unit": "mm",
+        "value": 0.2
+      },
+      "focal_tolerance_rel": {
+        "name": "focal_tolerance_rel",
+        "note": "converted from 1.0 %",
+        "source": "user input",
+        "status": "requirement",
+        "unit": "",
+        "value": 0.01
+      },
+      "max_walk_pct": {
+        "name": "max_walk_pct",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "%",
+        "value": 10.0
+      },
+      "min_fov_um": {
+        "name": "min_fov_um",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "um",
+        "value": 200.0
+      },
+      "min_transmission": {
+        "name": "min_transmission",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 0.75
+      },
+      "samples": {
+        "name": "samples",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 2000
+      },
+      "seed": {
+        "name": "seed",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 7
+      },
+      "separation_tolerance_mm": {
+        "name": "separation_tolerance_mm",
+        "note": "",
+        "source": "user input",
+        "status": "requirement",
+        "unit": "mm",
+        "value": 0.5
+      }
+    },
+    "missing": [],
+    "refused": [],
+    "task": "assembly_yield",
+    "task_candidates": [
+      "assembly_yield"
+    ],
+    "text": "Estimate assembly yield for a microscope with specified manufacturing tolerances.",
+    "unsupported": []
+  },
+  "state": "completed",
+  "text": "Estimate assembly yield for a microscope with specified manufacturing tolerances."
+}

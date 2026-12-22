@@ -1,0 +1,116 @@
+# Tests of OpticalAgent and opticalagent-core on GitHub-hosted runners.  The three libraries are taken from their own
+# repositories, because the packages are installed from source and are not on PyPI.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Python ${{ matrix.python }} on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: OpticalAgent
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/ThreePhotonSim
+          path: ThreePhotonSim
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/WavefrontLab
+          path: WavefrontLab
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/OptoMechanicalDesigner
+          path: OptoMechanicalDesigner
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install the five packages from source
+        run: python OpticalAgent/tools/install_local.py
+      - name: Tests of opticalagent-core
+        working-directory: OpticalAgent/packages/opticalagent-core
+        run: python -m unittest discover -s tests -v
+      - name: Tests of OpticalAgent
+        working-directory: OpticalAgent
+        run: python -m unittest discover -s tests -v
+
+  core-alone:
+    name: opticalagent-core alone, Python 3.12 on ubuntu-latest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: OpticalAgent
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install the core only
+        run: python -m pip install ./OpticalAgent/packages/opticalagent-core
+      - name: Tests of opticalagent-core
+        working-directory: OpticalAgent/packages/opticalagent-core
+        run: python -m unittest discover -s tests -v
+
+  oldest-numpy:
+    name: numpy 1.26 with scipy, Python 3.12 on ubuntu-latest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          path: OpticalAgent
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/ThreePhotonSim
+          path: ThreePhotonSim
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/WavefrontLab
+          path: WavefrontLab
+      - uses: actions/checkout@v6
+        with:
+          repository: MR-AMJAD/OptoMechanicalDesigner
+          path: OptoMechanicalDesigner
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Install with numpy 1.26 and scipy
+        run: |
+          python -m pip install "numpy==1.26.4" scipy
+          python OpticalAgent/tools/install_local.py
+      - name: Tests of OpticalAgent
+        working-directory: OpticalAgent
+        run: python -m unittest discover -s tests -v
+
+  build:
+    name: Build source and wheel distributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Build both distributions of this repository
+        run: |
+          python -m pip install build
+          python -m build --outdir dist packages/opticalagent-core
+          python -m build --outdir dist .
+      - uses: actions/upload-artifact@v6
+        with:
+          name: distributions
+          path: dist/

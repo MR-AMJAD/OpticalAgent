@@ -1,0 +1,86 @@
+Redesign of a scan design: corrected
+A verified correction meets every requirement inside the stated bounds.
+Failed requirements of the original design: R5
+Supported cause: Tube lens aperture is too small (tube_lens_ca_mm)
+
+Recommended correction: 5 changed parameter(s), 1 exchanged part(s)
+  beam_diameter_galvo_mm: 4.25 -> 6.0528 mm (adjusted value)
+  tube_lens_f_mm: 225 -> 150 mm (exchanged part)
+  scan_half_angle_deg: 2.5 -> 1.5841 deg (adjusted value)
+  relay_spacing_mm: 300 -> 225 mm (adjusted value)
+  tube_to_objective_mm: 225 -> 150 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 na_margin                         >= 0.001                  0.383       0.383 
+  R2 pupil_fill                        0.75 to 0.85            0.79887      0.7585 
+  R3 fov_full_um (um)                  >= 230                    244.5       232.3 
+  R4 pupil_walk_pct (%)                <= 5                     2.9016      1.2252 
+  R5 transmission                      >= 0.85                 0.69538!    0.85029 
+  R6 exit_defocus_waves (waves)        <= 0.25              9.0385e-15           0 
+  R7 pupil_conjugate_shift_mm (mm)     <= 10                         0           0 
+  R8 telecentricity_mrad (mrad)        <= 5                          0           0 
+  R9 relay_length_mm (mm)              <= 670                      600         450 
+  Smallest margin: R5 transmission, 0.2 %
+  Note: beam_diameter_galvo_mm belongs to the beam that enters the system: another part of the setup must provide the new value.
+
+Alternative 1: 7 changed parameter(s), 2 exchanged part(s)
+  beam_diameter_galvo_mm: 4.25 -> 4.8108 mm (adjusted value)
+  scan_lens_f_mm: 75 -> 60 mm (exchanged part)
+  tube_lens_f_mm: 225 -> 150 mm (exchanged part)
+  scan_half_angle_deg: 2.5 -> 2.0351 deg (adjusted value)
+  galvo_to_scan_lens_mm: 75 -> 60 mm (adjusted value)
+  relay_spacing_mm: 300 -> 210 mm (adjusted value)
+  tube_to_objective_mm: 225 -> 150 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 na_margin                         >= 0.001                  0.383       0.383 
+  R2 pupil_fill                        0.75 to 0.85            0.79887     0.75357 
+  R3 fov_full_um (um)                  >= 230                    244.5      238.79 
+  R4 pupil_walk_pct (%)                <= 5                     2.9016      1.9679 
+  R5 transmission                      >= 0.85                 0.69538!    0.85088 
+  R6 exit_defocus_waves (waves)        <= 0.25              9.0385e-15           0 
+  R7 pupil_conjugate_shift_mm (mm)     <= 10                         0           0 
+  R8 telecentricity_mrad (mrad)        <= 5                          0           0 
+  R9 relay_length_mm (mm)              <= 670                      600         420 
+  Smallest margin: R5 transmission, 0.6 %
+  Note: beam_diameter_galvo_mm belongs to the beam that enters the system: another part of the setup must provide the new value.
+  Trade-off: 7 instead of 5 changed parameters
+  Trade-off: 2 instead of 1 exchanged parts
+  Trade-off: less margin in R2 pupil_fill: 0.7536 instead of 0.7585
+  Trade-off: more margin in R3 fov_full_um: 238.8 um instead of 232.3 um
+  Trade-off: less margin in R4 pupil_walk_pct: 1.968 % instead of 1.225 %
+  Trade-off: more margin in R9 relay_length_mm: 420 mm instead of 450 mm
+
+Alternative 2: 8 changed parameter(s), 3 exchanged part(s)
+  beam_diameter_galvo_mm: 4.25 -> 8 mm (adjusted value)
+  scan_lens_f_mm: 75 -> 100 mm (exchanged part)
+  tube_lens_f_mm: 225 -> 150 mm (exchanged part)
+  scan_lens_ca_mm: 15 -> 22.9 mm (exchanged part)
+  scan_half_angle_deg: 2.5 -> 1.1882 deg (adjusted value)
+  galvo_to_scan_lens_mm: 75 -> 100 mm (adjusted value)
+  relay_spacing_mm: 300 -> 250 mm (adjusted value)
+  tube_to_objective_mm: 225 -> 150 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 na_margin                         >= 0.001                  0.383       0.383 
+  R2 pupil_fill                        0.75 to 0.85            0.79887     0.75188 
+  R3 fov_full_um (um)                  >= 230                    244.5       232.3 
+  R4 pupil_walk_pct (%)                <= 5                     2.9016      0.6892 
+  R5 transmission                      >= 0.85                 0.69538!    0.85708 
+  R6 exit_defocus_waves (waves)        <= 0.25              9.0385e-15           0 
+  R7 pupil_conjugate_shift_mm (mm)     <= 10                         0  2.1316e-14 
+  R8 telecentricity_mrad (mrad)        <= 5                          0           0 
+  R9 relay_length_mm (mm)              <= 670                      600         500 
+  Smallest margin: R3 fov_full_um, 1.0 %
+  Note: beam_diameter_galvo_mm belongs to the beam that enters the system: another part of the setup must provide the new value.
+  Trade-off: 8 instead of 5 changed parameters
+  Trade-off: 3 instead of 1 exchanged parts
+  Trade-off: less margin in R2 pupil_fill: 0.7519 instead of 0.7585
+  Trade-off: more margin in R4 pupil_walk_pct: 0.6892 % instead of 1.225 %
+  Trade-off: more margin in R5 transmission: 0.8571 instead of 0.8503
+  Trade-off: less margin in R9 relay_length_mm: 500 mm instead of 450 mm
+
+Calculated designs: diagnosis 12, search 138, verification 4, alternatives 13. Evaluations: 167
+An exclamation mark shows a requirement that is not met. The original design is unchanged.
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  Losses of the three apertures are independent.
+  Mirror outlines and lens aberrations are not modelled.

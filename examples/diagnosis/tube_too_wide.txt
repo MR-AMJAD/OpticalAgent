@@ -1,0 +1,22 @@
+Diagnosis of a expander_tube design: ambiguous
+Several explanations restore all requirements; the calculation alone cannot separate them.
+Possible contributing factor, not supported: Tube wall is too thick for the outer diameter (tube_wall_mm): another explanation with similar evidence
+
+R7 tube_outer_diameter_mm: 3.25 mm above the limit (10.5 %)
+  Outer diameter of the lens tube: 34.25 mm, required <= 31 mm. The largest lens, the cell wall, the tube wall and the radial clearances add up. Cell wall is too thick for the outer diameter. Test: changing wall_mm from 5 mm to 3.325 mm restores every failed requirement in the recalculation. Basis: ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+5.00 mm).
+  Sensitivity (% per %): lens2_diameter_mm +0.556, wall_mm +0.292, tube_wall_mm +0.146
+
+Other explanations that are also sufficient:
+  Tube wall is too thick for the outer diameter: tube_wall_mm 2.5 -> 0.825 mm (ordered by the outer diameter this wall adds beyond the engine's 2.5 mm reference wall (+0.00 mm))
+
+Corrective candidates (recalculated):
+  wall_mm 5 -> 3.325 mm: meets all requirements
+  tube_wall_mm 2.5 -> 0.825 mm: meets all requirements; not allowed: tube_wall_mm = 0.825 is outside 1 to 8
+
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  The input waist is at lens 1.
+  Lenses are equi-curved envelopes of index 1.5; the seat covers 1 mm of the lens radius.
+  Threads, stress and thermal effects are not modelled.
+Evaluations: 23

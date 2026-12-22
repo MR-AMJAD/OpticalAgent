@@ -1,0 +1,19 @@
+Diagnosis of a expander design: identified
+The failed requirements are explained by the causes below.
+
+R3 defocus_waves: 0.9155 waves above the limit (366.2 %)
+  Wavefront sag of the output beam at its 1/e2 radius (afocality): 1.166 waves, required <= 0.25 waves. A spacing error leaves the output beam converging or diverging; its curvature is about error / f2^2 and the wavefront sag grows with the square of the beam radius. Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +6 mm instead of 0. Test: changing spacing_mm from 256 mm to 250 mm restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2.
+  Sensitivity (% per %): spacing_mm +43.8, f2_mm -34.2, f1_mm -10.5
+
+R4 divergence_mrad: 0.4974 mrad above the limit (452.2 %)
+  Far-field half angle of the output beam: 0.6074 mrad, required <= 0.11 mrad. The far-field angle is lambda / (pi w0): it grows when the output waist is smaller, through a smaller beam or a residual curvature. Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +6 mm instead of 0. Test: changing spacing_mm from 256 mm to 250 mm restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2.
+  Sensitivity (% per %): spacing_mm +41.7, f2_mm -33.6, f1_mm -9.11
+
+Corrective candidates (recalculated):
+  spacing_mm 256 -> 250 mm: meets all requirements
+
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  The input waist is at lens 1.
+Evaluations: 14

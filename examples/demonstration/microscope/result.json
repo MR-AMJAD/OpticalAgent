@@ -1,0 +1,5979 @@
+{
+ "schema": "opticalagent.redesign/2",
+ "kind": "scan",
+ "status": "corrected",
+ "statement": "A verified correction meets every requirement inside the stated bounds.",
+ "case": {
+  "kind": "scan",
+  "design": {
+   "wavelength_nm": 1300.0,
+   "objective_NA": 0.95,
+   "objective_magnification": 25.0,
+   "tube_reference_mm": 210.0,
+   "n_medium": 1.333,
+   "beam_diameter_galvo_mm": 4.25,
+   "scan_lens_f_mm": 75.0,
+   "tube_lens_f_mm": 225.0,
+   "scan_lens_ca_mm": 15.0,
+   "tube_lens_ca_mm": 30.0,
+   "scan_half_angle_deg": 2.5,
+   "galvo_separation_mm": 14.0,
+   "galvo_to_scan_lens_mm": 75.0,
+   "relay_spacing_mm": 312.0,
+   "tube_to_objective_mm": 225.0
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "metric": "na_margin",
+    "min": 0.001,
+    "max": null,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R2",
+    "metric": "pupil_fill",
+    "min": 0.75,
+    "max": 0.85,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R3",
+    "metric": "fov_full_um",
+    "min": 230.0,
+    "max": null,
+    "units": "um",
+    "hard": true
+   },
+   {
+    "id": "R4",
+    "metric": "pupil_walk_pct",
+    "min": null,
+    "max": 5.0,
+    "units": "%",
+    "hard": true
+   },
+   {
+    "id": "R5",
+    "metric": "transmission",
+    "min": 0.94,
+    "max": null,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R6",
+    "metric": "exit_defocus_waves",
+    "min": null,
+    "max": 0.25,
+    "units": "waves",
+    "hard": true
+   },
+   {
+    "id": "R7",
+    "metric": "pupil_conjugate_shift_mm",
+    "min": null,
+    "max": 10.0,
+    "units": "mm",
+    "hard": true
+   },
+   {
+    "id": "R8",
+    "metric": "telecentricity_mrad",
+    "min": null,
+    "max": 5.0,
+    "units": "mrad",
+    "hard": true
+   },
+   {
+    "id": "R9",
+    "metric": "relay_length_mm",
+    "min": null,
+    "max": 670.0,
+    "units": "mm",
+    "hard": true
+   }
+  ],
+  "adjustable": {
+   "beam_diameter_galvo_mm": {
+    "min": 1.0,
+    "max": 8.0
+   },
+   "scan_lens_f_mm": {
+    "values": [
+     40.0,
+     50.0,
+     60.0,
+     75.0,
+     100.0,
+     125.0,
+     150.0,
+     200.0,
+     225.0,
+     250.0,
+     300.0
+    ]
+   },
+   "tube_lens_f_mm": {
+    "values": [
+     40.0,
+     50.0,
+     60.0,
+     75.0,
+     100.0,
+     125.0,
+     150.0,
+     200.0,
+     225.0,
+     250.0,
+     300.0
+    ]
+   },
+   "scan_lens_ca_mm": {
+    "values": [
+     5.0,
+     7.5,
+     11.4,
+     15.0,
+     22.9,
+     30.0,
+     45.7
+    ]
+   },
+   "tube_lens_ca_mm": {
+    "values": [
+     5.0,
+     7.5,
+     11.4,
+     15.0,
+     22.9,
+     30.0,
+     45.7
+    ]
+   },
+   "scan_half_angle_deg": {
+    "min": 0.5,
+    "max": 8.0
+   },
+   "galvo_separation_mm": {
+    "min": 3.0,
+    "max": 25.0
+   },
+   "galvo_to_scan_lens_mm": {
+    "min": 10.0,
+    "max": 400.0
+   },
+   "relay_spacing_mm": {
+    "min": 50.0,
+    "max": 700.0
+   },
+   "tube_to_objective_mm": {
+    "min": 10.0,
+    "max": 400.0
+   }
+  }
+ },
+ "case_sha256": "8054eb1625ecdcac31d535152fbc8fb77a3e6d2fc6f39cdeb19ce6e6dbf00c53",
+ "settings": {
+  "max_evaluations": 300,
+  "alternatives": 3,
+  "relax": true,
+  "ranking": "fewest_changes"
+ },
+ "diagnosis": {
+  "schema": "opticalagent.diagnosis/2",
+  "kind": "scan",
+  "status": "identified",
+  "design": {
+   "wavelength_nm": 1300.0,
+   "objective_NA": 0.95,
+   "objective_magnification": 25.0,
+   "tube_reference_mm": 210.0,
+   "n_medium": 1.333,
+   "beam_diameter_galvo_mm": 4.25,
+   "scan_lens_f_mm": 75.0,
+   "tube_lens_f_mm": 225.0,
+   "scan_lens_ca_mm": 15.0,
+   "tube_lens_ca_mm": 30.0,
+   "scan_half_angle_deg": 2.5,
+   "galvo_separation_mm": 14.0,
+   "galvo_to_scan_lens_mm": 75.0,
+   "relay_spacing_mm": 312.0,
+   "tube_to_objective_mm": 225.0
+  },
+  "valid": true,
+  "engine_errors": [],
+  "metrics": {
+   "na_margin": 0.383,
+   "pupil_fill": 0.798872180451128,
+   "fov_full_um": 244.50128028766753,
+   "pupil_walk_pct": 8.124460211475684,
+   "transmission": 0.9388352074455834,
+   "exit_defocus_waves": 3.7051282051282017,
+   "pupil_conjugate_shift_mm": 0.0,
+   "telecentricity_mrad": 0.0,
+   "relay_length_mm": 612.0
+  },
+  "details": {
+   "transmission_scan_lens": 0.9954802207510097,
+   "transmission_tube_lens": 0.9980945930407604,
+   "transmission_pupil": 0.9448982169561089,
+   "back_aperture_diameter_mm": 15.959999999999999,
+   "relay_magnification": 3.0,
+   "chief_ray_height_scan_lens_mm": 4.630942320541138,
+   "chief_ray_height_tube_lens_mm": 4.630942320541138,
+   "beam_diameter_tube_lens_mm": 13.43
+  },
+  "failed": [
+   "R4",
+   "R5",
+   "R6"
+  ],
+  "not_evaluable": [],
+  "findings": {
+   "contradictory_specifications": [],
+   "demonstrated_violations": [
+    {
+     "requirement": "R4",
+     "metric": "pupil_walk_pct",
+     "value": 8.124460211475684,
+     "min": null,
+     "max": 5.0,
+     "unit": "%",
+     "relative": 0.6248920422951368,
+     "direction": "above"
+    },
+    {
+     "requirement": "R5",
+     "metric": "transmission",
+     "value": 0.9388352074455834,
+     "min": 0.94,
+     "max": null,
+     "unit": "",
+     "relative": 0.001239141015336802,
+     "direction": "below"
+    },
+    {
+     "requirement": "R6",
+     "metric": "exit_defocus_waves",
+     "value": 3.7051282051282017,
+     "min": null,
+     "max": 0.25,
+     "unit": "waves",
+     "relative": 13.820512820512807,
+     "direction": "above"
+    }
+   ],
+   "supported_root_causes": [
+    {
+     "id": "C1",
+     "cause": "relay_spacing_error",
+     "title": "Relay spacing departs from the afocal spacing",
+     "parameters": [
+      "relay_spacing_mm"
+     ],
+     "evidence": 3.0,
+     "certainty": "identified",
+     "explains": [
+      "R6"
+     ]
+    },
+    {
+     "id": "C2",
+     "cause": "mirror_separation_excess",
+     "title": "Scan mirrors are too far apart",
+     "parameters": [
+      "galvo_separation_mm"
+     ],
+     "evidence": 2.0,
+     "certainty": "identified",
+     "explains": [
+      "R4",
+      "R5"
+     ]
+    }
+   ],
+   "possible_contributing_factors": [],
+   "unresolved_causes": [],
+   "compensating_adjustments": []
+  },
+  "margins": [
+   {
+    "id": "R6",
+    "metric": "exit_defocus_waves",
+    "unit": "waves",
+    "value": 3.7051282051282017,
+    "nearest_limit": "max",
+    "limit": 0.25,
+    "absolute_margin": -3.4551282051282017,
+    "normalized_margin": -13.820512820512807,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R4",
+    "metric": "pupil_walk_pct",
+    "unit": "%",
+    "value": 8.124460211475684,
+    "nearest_limit": "max",
+    "limit": 5.0,
+    "absolute_margin": -3.124460211475684,
+    "normalized_margin": -0.6248920422951368,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R5",
+    "metric": "transmission",
+    "unit": "",
+    "value": 0.9388352074455834,
+    "nearest_limit": "min",
+    "limit": 0.94,
+    "absolute_margin": -0.0011647925544165938,
+    "normalized_margin": -0.019413209240276546,
+    "normalized_by": "the room between the limit and 1",
+    "applicable": true
+   },
+   {
+    "id": "R3",
+    "metric": "fov_full_um",
+    "unit": "um",
+    "value": 244.50128028766753,
+    "nearest_limit": "min",
+    "limit": 230.0,
+    "absolute_margin": 14.501280287667527,
+    "normalized_margin": 0.06304904472898924,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R9",
+    "metric": "relay_length_mm",
+    "unit": "mm",
+    "value": 612.0,
+    "nearest_limit": "max",
+    "limit": 670.0,
+    "absolute_margin": 58.0,
+    "normalized_margin": 0.08656716417910448,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R2",
+    "metric": "pupil_fill",
+    "unit": "",
+    "value": 0.798872180451128,
+    "nearest_limit": "min",
+    "limit": 0.75,
+    "absolute_margin": 0.048872180451127956,
+    "normalized_margin": 0.9774436090225593,
+    "normalized_by": "half of the allowed range",
+    "applicable": true
+   },
+   {
+    "id": "R7",
+    "metric": "pupil_conjugate_shift_mm",
+    "unit": "mm",
+    "value": 0.0,
+    "nearest_limit": "max",
+    "limit": 10.0,
+    "absolute_margin": 10.0,
+    "normalized_margin": 1.0,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R8",
+    "metric": "telecentricity_mrad",
+    "unit": "mrad",
+    "value": 0.0,
+    "nearest_limit": "max",
+    "limit": 5.0,
+    "absolute_margin": 5.0,
+    "normalized_margin": 1.0,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R1",
+    "metric": "na_margin",
+    "unit": "",
+    "value": 0.383,
+    "nearest_limit": "min",
+    "limit": 0.001,
+    "absolute_margin": 0.382,
+    "normalized_margin": 382.0,
+    "normalized_by": "the limit",
+    "applicable": true
+   }
+  ],
+  "diagnoses": [
+   {
+    "requirement": "R4",
+    "metric": "pupil_walk_pct",
+    "required": {
+     "min": null,
+     "max": 5.0,
+     "unit": "%"
+    },
+    "calculated": {
+     "value": 8.124460211475684,
+     "unit": "%"
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 5.0,
+     "absolute": 3.124460211475684,
+     "relative": 0.6248920422951368,
+     "unit": "%"
+    },
+    "symptom": "beam displacement at the back aperture in the scan corner, over its diameter",
+    "root_cause_supported": true,
+    "causes": [
+     "C2"
+    ],
+    "explanation": "Beam displacement at the back aperture in the scan corner, over its diameter: 8.124 %, required <= 5 %. A mirror away from the imaged plane moves the beam at the back aperture by magnification x distance x tan(scan angle); a pupil imaging error adds to it. Scan mirrors are too far apart. Test: changing galvo_separation_mm from 14 mm to 8.185 mm together with the other causes restores every failed requirement in the recalculation. Basis: the walk is proportional to the mirror separation.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "relay_spacing_error",
+        "mirror_separation_excess"
+       ],
+       "titles": [
+        "Relay spacing departs from the afocal spacing",
+        "Scan mirrors are too far apart"
+       ],
+       "changes": {
+        "relay_spacing_mm": {
+         "from": 312.0,
+         "to": 300.0,
+         "unit": "mm"
+        },
+        "galvo_separation_mm": {
+         "from": 14.0,
+         "to": 8.185159169844873,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R4",
+        "R5",
+        "R6"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R4": {
+         "metric": "pupil_walk_pct",
+         "before": 8.124460211475684,
+         "after": 4.74999999999999
+        },
+        "R5": {
+         "metric": "transmission",
+         "before": 0.9388352074455834,
+         "after": 0.9472330939312102
+        },
+        "R6": {
+         "metric": "exit_defocus_waves",
+         "before": 3.7051282051282017,
+         "after": 9.038493111008966e-15
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "relay_spacing_mm": {
+        "from": 312.0,
+        "to": 300.0,
+        "unit": "mm"
+       },
+       "galvo_separation_mm": {
+        "from": 14.0,
+        "to": 8.185159169844873,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "Losses of the three apertures are independent.",
+     "Mirror outlines and lens aberrations are not modelled."
+    ]
+   },
+   {
+    "requirement": "R5",
+    "metric": "transmission",
+    "required": {
+     "min": 0.94,
+     "max": null,
+     "unit": ""
+    },
+    "calculated": {
+     "value": 0.9388352074455834,
+     "unit": ""
+    },
+    "violation": {
+     "direction": "below",
+     "limit": 0.94,
+     "absolute": 0.0011647925544165938,
+     "relative": 0.001239141015336802,
+     "unit": ""
+    },
+    "symptom": "power fraction through scan lens, tube lens and back aperture in the scan corner",
+    "root_cause_supported": true,
+    "causes": [
+     "C2"
+    ],
+    "explanation": "Power fraction through scan lens, tube lens and back aperture in the scan corner: 0.9388, required >= 0.94. Scan lens, tube lens and back aperture each block part of the displaced beam in the scan corner. Scan mirrors are too far apart. Test: changing galvo_separation_mm from 14 mm to 8.185 mm together with the other causes restores every failed requirement in the recalculation. Basis: the walk is proportional to the mirror separation.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "relay_spacing_error",
+        "mirror_separation_excess"
+       ],
+       "titles": [
+        "Relay spacing departs from the afocal spacing",
+        "Scan mirrors are too far apart"
+       ],
+       "changes": {
+        "relay_spacing_mm": {
+         "from": 312.0,
+         "to": 300.0,
+         "unit": "mm"
+        },
+        "galvo_separation_mm": {
+         "from": 14.0,
+         "to": 8.185159169844873,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R4",
+        "R5",
+        "R6"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R4": {
+         "metric": "pupil_walk_pct",
+         "before": 8.124460211475684,
+         "after": 4.74999999999999
+        },
+        "R5": {
+         "metric": "transmission",
+         "before": 0.9388352074455834,
+         "after": 0.9472330939312102
+        },
+        "R6": {
+         "metric": "exit_defocus_waves",
+         "before": 3.7051282051282017,
+         "after": 9.038493111008966e-15
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "relay_spacing_mm": {
+        "from": 312.0,
+        "to": 300.0,
+        "unit": "mm"
+       },
+       "galvo_separation_mm": {
+        "from": 14.0,
+        "to": 8.185159169844873,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "Losses of the three apertures are independent.",
+     "Mirror outlines and lens aberrations are not modelled."
+    ]
+   },
+   {
+    "requirement": "R6",
+    "metric": "exit_defocus_waves",
+    "required": {
+     "min": null,
+     "max": 0.25,
+     "unit": "waves"
+    },
+    "calculated": {
+     "value": 3.7051282051282017,
+     "unit": "waves"
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 0.25,
+     "absolute": 3.4551282051282017,
+     "relative": 13.820512820512807,
+     "unit": "waves"
+    },
+    "symptom": "wavefront sag of the beam at the back aperture (afocality)",
+    "root_cause_supported": true,
+    "causes": [
+     "C1"
+    ],
+    "explanation": "Wavefront sag of the beam at the back aperture (afocality): 3.705 waves, required <= 0.25 waves. The beam at the back aperture is collimated only if scan and tube lens are f_scan + f_tube apart. Relay spacing departs from the afocal spacing. relay_spacing_mm - (scan_lens_f_mm + tube_lens_f_mm) is +12 mm instead of 0. Test: changing relay_spacing_mm from 312 mm to 300 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal relay needs scan lens to tube lens = f_scan + f_tube.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "relay_spacing_error",
+        "mirror_separation_excess"
+       ],
+       "titles": [
+        "Relay spacing departs from the afocal spacing",
+        "Scan mirrors are too far apart"
+       ],
+       "changes": {
+        "relay_spacing_mm": {
+         "from": 312.0,
+         "to": 300.0,
+         "unit": "mm"
+        },
+        "galvo_separation_mm": {
+         "from": 14.0,
+         "to": 8.185159169844873,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R4",
+        "R5",
+        "R6"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R4": {
+         "metric": "pupil_walk_pct",
+         "before": 8.124460211475684,
+         "after": 4.74999999999999
+        },
+        "R5": {
+         "metric": "transmission",
+         "before": 0.9388352074455834,
+         "after": 0.9472330939312102
+        },
+        "R6": {
+         "metric": "exit_defocus_waves",
+         "before": 3.7051282051282017,
+         "after": 9.038493111008966e-15
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "relay_spacing_mm": {
+        "from": 312.0,
+        "to": 300.0,
+        "unit": "mm"
+       },
+       "galvo_separation_mm": {
+        "from": 14.0,
+        "to": 8.185159169844873,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "Losses of the three apertures are independent.",
+     "Mirror outlines and lens aberrations are not modelled."
+    ]
+   }
+  ],
+  "root_causes": [
+   {
+    "id": "C1",
+    "cause": "relay_spacing_error",
+    "title": "Relay spacing departs from the afocal spacing",
+    "parameters": [
+     "relay_spacing_mm"
+    ],
+    "evidence": 3.0,
+    "basis": "an afocal relay needs scan lens to tube lens = f_scan + f_tube",
+    "departure": {
+     "quantity": "relay_spacing_mm - (scan_lens_f_mm + tube_lens_f_mm)",
+     "value": 12.0,
+     "expected": 0.0,
+     "unit": "mm"
+    },
+    "certainty": "identified",
+    "explains": [
+     "R6"
+    ],
+    "explanation": "Relay spacing departs from the afocal spacing. relay_spacing_mm - (scan_lens_f_mm + tube_lens_f_mm) is +12 mm instead of 0. Test: changing relay_spacing_mm from 312 mm to 300 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal relay needs scan lens to tube lens = f_scan + f_tube."
+   },
+   {
+    "id": "C2",
+    "cause": "mirror_separation_excess",
+    "title": "Scan mirrors are too far apart",
+    "parameters": [
+     "galvo_separation_mm"
+    ],
+    "evidence": 2.0,
+    "basis": "the walk is proportional to the mirror separation",
+    "departure": null,
+    "certainty": "identified",
+    "explains": [
+     "R4",
+     "R5"
+    ],
+    "explanation": "Scan mirrors are too far apart. Test: changing galvo_separation_mm from 14 mm to 8.185 mm together with the other causes restores every failed requirement in the recalculation. Basis: the walk is proportional to the mirror separation."
+   }
+  ],
+  "alternative_explanations": [],
+  "limits": [],
+  "partial_changes": [],
+  "corrective_candidates": [
+   {
+    "causes": [
+     "relay_spacing_error",
+     "mirror_separation_excess"
+    ],
+    "titles": [
+     "Relay spacing departs from the afocal spacing",
+     "Scan mirrors are too far apart"
+    ],
+    "changes": {
+     "relay_spacing_mm": {
+      "from": 312.0,
+      "to": 300.0,
+      "unit": "mm"
+     },
+     "galvo_separation_mm": {
+      "from": 14.0,
+      "to": 8.185159169844873,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": true,
+    "restores": [
+     "R4",
+     "R5",
+     "R6"
+    ],
+    "breaks": [],
+    "still_failed": [],
+    "metrics": {
+     "R4": {
+      "metric": "pupil_walk_pct",
+      "before": 8.124460211475684,
+      "after": 4.74999999999999
+     },
+     "R5": {
+      "metric": "transmission",
+      "before": 0.9388352074455834,
+      "after": 0.9472330939312102
+     },
+     "R6": {
+      "metric": "exit_defocus_waves",
+      "before": 3.7051282051282017,
+      "after": 9.038493111008966e-15
+     }
+    },
+    "engine_errors": []
+   }
+  ],
+  "departures_without_effect": [],
+  "tested_causes": [
+   {
+    "causes": [
+     "relay_spacing_error"
+    ],
+    "titles": [
+     "Relay spacing departs from the afocal spacing"
+    ],
+    "changes": {
+     "relay_spacing_mm": {
+      "from": 312.0,
+      "to": 300.0,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R6"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R4",
+     "R5"
+    ],
+    "metrics": {
+     "R4": {
+      "metric": "pupil_walk_pct",
+      "before": 8.124460211475684,
+      "after": 8.124460211475682
+     },
+     "R5": {
+      "metric": "transmission",
+      "before": 0.9388352074455834,
+      "after": 0.9396155679470983
+     },
+     "R6": {
+      "metric": "exit_defocus_waves",
+      "before": 3.7051282051282017,
+      "after": 9.038493111008966e-15
+     }
+    },
+    "engine_errors": [],
+    "evidence": 3.0,
+    "basis": "an afocal relay needs scan lens to tube lens = f_scan + f_tube"
+   },
+   {
+    "causes": [
+     "mirror_separation_excess"
+    ],
+    "titles": [
+     "Scan mirrors are too far apart"
+    ],
+    "changes": {
+     "galvo_separation_mm": {
+      "from": 14.0,
+      "to": 8.185159169844871,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R4",
+     "R5"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R6"
+    ],
+    "metrics": {
+     "R4": {
+      "metric": "pupil_walk_pct",
+      "before": 8.124460211475684,
+      "after": 4.74999999999999
+     },
+     "R5": {
+      "metric": "transmission",
+      "before": 0.9388352074455834,
+      "after": 0.9464464069951405
+     },
+     "R6": {
+      "metric": "exit_defocus_waves",
+      "before": 3.7051282051282017,
+      "after": 3.7051282051282017
+     }
+    },
+    "engine_errors": [],
+    "evidence": 2.0,
+    "basis": "the walk is proportional to the mirror separation"
+   },
+   {
+    "causes": [
+     "aperture_undersized"
+    ],
+    "titles": [
+     "Scan lens aperture is too small"
+    ],
+    "changes": {
+     "scan_lens_ca_mm": {
+      "from": 15.0,
+      "to": 22.9,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R5"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R4",
+     "R6"
+    ],
+    "metrics": {
+     "R4": {
+      "metric": "pupil_walk_pct",
+      "before": 8.124460211475684,
+      "after": 8.124460211475684
+     },
+     "R5": {
+      "metric": "transmission",
+      "before": 0.9388352074455834,
+      "after": 0.9430978012143479
+     },
+     "R6": {
+      "metric": "exit_defocus_waves",
+      "before": 3.7051282051282017,
+      "after": 3.7051282051282017
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.5018079116995962,
+    "basis": "ordered by the power this lens blocks (0.45 %)"
+   },
+   {
+    "causes": [
+     "aperture_undersized"
+    ],
+    "titles": [
+     "Tube lens aperture is too small"
+    ],
+    "changes": {
+     "tube_lens_ca_mm": {
+      "from": 30.0,
+      "to": 45.7,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R5"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R4",
+     "R6"
+    ],
+    "metrics": {
+     "R4": {
+      "metric": "pupil_walk_pct",
+      "before": 8.124460211475684,
+      "after": 8.124460211475684
+     },
+     "R5": {
+      "metric": "transmission",
+      "before": 0.9388352074455834,
+      "after": 0.9406274239226005
+     },
+     "R6": {
+      "metric": "exit_defocus_waves",
+      "before": 3.7051282051282017,
+      "after": 3.7051282051282017
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.5007621627836958,
+    "basis": "ordered by the power this lens blocks (0.19 %)"
+   },
+   {
+    "causes": [
+     "scan_angle_error"
+    ],
+    "titles": [
+     "Scan angle is larger than the field needs"
+    ],
+    "changes": {
+     "scan_half_angle_deg": {
+      "from": 2.5,
+      "to": 2.3988812075156174,
+      "unit": "deg"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R5"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R4",
+     "R6"
+    ],
+    "metrics": {
+     "R4": {
+      "metric": "pupil_walk_pct",
+      "before": 8.124460211475684,
+      "after": 7.795453518156211
+     },
+     "R5": {
+      "metric": "transmission",
+      "before": 0.9388352074455834,
+      "after": 0.9417851743579297
+     },
+     "R6": {
+      "metric": "exit_defocus_waves",
+      "before": 3.7051282051282017,
+      "after": 3.7051282051282017
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.0630490447289893,
+    "basis": "the field is 1.06 times its minimum"
+   }
+  ],
+  "sensitivities": [],
+  "assumptions": [
+   "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+   "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+   "Losses of the three apertures are independent.",
+   "Mirror outlines and lens aberrations are not modelled."
+  ],
+  "search_complete": true,
+  "evaluations": 33
+ },
+ "recommended": {
+  "design": {
+   "wavelength_nm": 1300.0,
+   "objective_NA": 0.95,
+   "objective_magnification": 25.0,
+   "tube_reference_mm": 210.0,
+   "n_medium": 1.333,
+   "beam_diameter_galvo_mm": 4.25,
+   "scan_lens_f_mm": 75.0,
+   "tube_lens_f_mm": 225.0,
+   "scan_lens_ca_mm": 15.0,
+   "tube_lens_ca_mm": 30.0,
+   "scan_half_angle_deg": 2.5,
+   "galvo_separation_mm": 8.185159169844873,
+   "galvo_to_scan_lens_mm": 75.0,
+   "relay_spacing_mm": 300.0,
+   "tube_to_objective_mm": 225.0
+  },
+  "changes": {
+   "galvo_separation_mm": {
+    "from": 14.0,
+    "to": 8.185159169844873,
+    "unit": "mm",
+    "kind": "adjusted value"
+   },
+   "relay_spacing_mm": {
+    "from": 312.0,
+    "to": 300.0,
+    "unit": "mm",
+    "kind": "adjusted value"
+   }
+  },
+  "basis": "diagnosis",
+  "verification": {
+   "requirements": [
+    {
+     "id": "R1",
+     "metric": "na_margin",
+     "min": 0.001,
+     "max": null,
+     "unit": "",
+     "value": 0.383,
+     "met": true,
+     "margin": 382.0
+    },
+    {
+     "id": "R2",
+     "metric": "pupil_fill",
+     "min": 0.75,
+     "max": 0.85,
+     "unit": "",
+     "value": 0.798872180451128,
+     "met": true,
+     "margin": 0.9774436090225593
+    },
+    {
+     "id": "R3",
+     "metric": "fov_full_um",
+     "min": 230.0,
+     "max": null,
+     "unit": "um",
+     "value": 244.50128028766753,
+     "met": true,
+     "margin": 0.06304904472898924
+    },
+    {
+     "id": "R4",
+     "metric": "pupil_walk_pct",
+     "min": null,
+     "max": 5.0,
+     "unit": "%",
+     "value": 4.74999999999999,
+     "met": true,
+     "margin": 0.05000000000000195
+    },
+    {
+     "id": "R5",
+     "metric": "transmission",
+     "min": 0.94,
+     "max": null,
+     "unit": "",
+     "value": 0.9472330939312102,
+     "met": true,
+     "margin": 0.12055156552017154
+    },
+    {
+     "id": "R6",
+     "metric": "exit_defocus_waves",
+     "min": null,
+     "max": 0.25,
+     "unit": "waves",
+     "value": 9.038493111008966e-15,
+     "met": true,
+     "margin": 0.9999999999999638
+    },
+    {
+     "id": "R7",
+     "metric": "pupil_conjugate_shift_mm",
+     "min": null,
+     "max": 10.0,
+     "unit": "mm",
+     "value": 0.0,
+     "met": true,
+     "margin": 1.0
+    },
+    {
+     "id": "R8",
+     "metric": "telecentricity_mrad",
+     "min": null,
+     "max": 5.0,
+     "unit": "mrad",
+     "value": 0.0,
+     "met": true,
+     "margin": 1.0
+    },
+    {
+     "id": "R9",
+     "metric": "relay_length_mm",
+     "min": null,
+     "max": 670.0,
+     "unit": "mm",
+     "value": 600.0,
+     "met": true,
+     "margin": 0.1044776119402985
+    }
+   ],
+   "margins": [
+    {
+     "id": "R4",
+     "metric": "pupil_walk_pct",
+     "unit": "%",
+     "value": 4.74999999999999,
+     "nearest_limit": "max",
+     "limit": 5.0,
+     "absolute_margin": 0.25000000000000977,
+     "normalized_margin": 0.05000000000000195,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R3",
+     "metric": "fov_full_um",
+     "unit": "um",
+     "value": 244.50128028766753,
+     "nearest_limit": "min",
+     "limit": 230.0,
+     "absolute_margin": 14.501280287667527,
+     "normalized_margin": 0.06304904472898924,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R9",
+     "metric": "relay_length_mm",
+     "unit": "mm",
+     "value": 600.0,
+     "nearest_limit": "max",
+     "limit": 670.0,
+     "absolute_margin": 70.0,
+     "normalized_margin": 0.1044776119402985,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R5",
+     "metric": "transmission",
+     "unit": "",
+     "value": 0.9472330939312102,
+     "nearest_limit": "min",
+     "limit": 0.94,
+     "absolute_margin": 0.007233093931210299,
+     "normalized_margin": 0.12055156552017154,
+     "normalized_by": "the room between the limit and 1",
+     "applicable": true
+    },
+    {
+     "id": "R2",
+     "metric": "pupil_fill",
+     "unit": "",
+     "value": 0.798872180451128,
+     "nearest_limit": "min",
+     "limit": 0.75,
+     "absolute_margin": 0.048872180451127956,
+     "normalized_margin": 0.9774436090225593,
+     "normalized_by": "half of the allowed range",
+     "applicable": true
+    },
+    {
+     "id": "R6",
+     "metric": "exit_defocus_waves",
+     "unit": "waves",
+     "value": 9.038493111008966e-15,
+     "nearest_limit": "max",
+     "limit": 0.25,
+     "absolute_margin": 0.24999999999999095,
+     "normalized_margin": 0.9999999999999638,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R7",
+     "metric": "pupil_conjugate_shift_mm",
+     "unit": "mm",
+     "value": 0.0,
+     "nearest_limit": "max",
+     "limit": 10.0,
+     "absolute_margin": 10.0,
+     "normalized_margin": 1.0,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R8",
+     "metric": "telecentricity_mrad",
+     "unit": "mrad",
+     "value": 0.0,
+     "nearest_limit": "max",
+     "limit": 5.0,
+     "absolute_margin": 5.0,
+     "normalized_margin": 1.0,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R1",
+     "metric": "na_margin",
+     "unit": "",
+     "value": 0.383,
+     "nearest_limit": "min",
+     "limit": 0.001,
+     "absolute_margin": 0.382,
+     "normalized_margin": 382.0,
+     "normalized_by": "the limit",
+     "applicable": true
+    }
+   ],
+   "violated": [],
+   "not_evaluable": [],
+   "bounds_and_fixed": [],
+   "engine_errors": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9472330939312102,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   },
+   "second_monte_carlo": null,
+   "ok": true
+  },
+  "performance": [
+   {
+    "id": "R1",
+    "metric": "na_margin",
+    "unit": "",
+    "before": 0.383,
+    "after": 0.383,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R2",
+    "metric": "pupil_fill",
+    "unit": "",
+    "before": 0.798872180451128,
+    "after": 0.798872180451128,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R3",
+    "metric": "fov_full_um",
+    "unit": "um",
+    "before": 244.50128028766753,
+    "after": 244.50128028766753,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R4",
+    "metric": "pupil_walk_pct",
+    "unit": "%",
+    "before": 8.124460211475684,
+    "after": 4.74999999999999,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R5",
+    "metric": "transmission",
+    "unit": "",
+    "before": 0.9388352074455834,
+    "after": 0.9472330939312102,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R6",
+    "metric": "exit_defocus_waves",
+    "unit": "waves",
+    "before": 3.7051282051282017,
+    "after": 9.038493111008966e-15,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R7",
+    "metric": "pupil_conjugate_shift_mm",
+    "unit": "mm",
+    "before": 0.0,
+    "after": 0.0,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R8",
+    "metric": "telecentricity_mrad",
+    "unit": "mrad",
+    "before": 0.0,
+    "after": 0.0,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R9",
+    "metric": "relay_length_mm",
+    "unit": "mm",
+    "before": 612.0,
+    "after": 600.0,
+    "met_before": true,
+    "met_after": true
+   }
+  ],
+  "changed_parameters": 2,
+  "exchanged_parts": 0,
+  "smallest_margin": {
+   "id": "R4",
+   "metric": "pupil_walk_pct",
+   "margin": 0.05000000000000195
+  },
+  "nominal_feasibility": true,
+  "manufacturing": {
+   "state": "not assessed",
+   "yield": null,
+   "wilson95": null,
+   "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+  },
+  "unmet_preferences": [],
+  "notes": []
+ },
+ "alternatives": [
+  {
+   "design": {
+    "wavelength_nm": 1300.0,
+    "objective_NA": 0.95,
+    "objective_magnification": 25.0,
+    "tube_reference_mm": 210.0,
+    "n_medium": 1.333,
+    "beam_diameter_galvo_mm": 4.25,
+    "scan_lens_f_mm": 75.0,
+    "tube_lens_f_mm": 225.0,
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.5,
+    "galvo_separation_mm": 7.530346436257283,
+    "galvo_to_scan_lens_mm": 75.0,
+    "relay_spacing_mm": 300.0,
+    "tube_to_objective_mm": 225.0
+   },
+   "changes": {
+    "scan_lens_ca_mm": {
+     "from": 15.0,
+     "to": 22.9,
+     "unit": "mm",
+     "kind": "exchanged part"
+    },
+    "tube_lens_ca_mm": {
+     "from": 30.0,
+     "to": 45.7,
+     "unit": "mm",
+     "kind": "exchanged part"
+    },
+    "galvo_separation_mm": {
+     "from": 14.0,
+     "to": 7.530346436257283,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "relay_spacing_mm": {
+     "from": 312.0,
+     "to": 300.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    }
+   },
+   "basis": "more margin",
+   "verification": {
+    "requirements": [
+     {
+      "id": "R1",
+      "metric": "na_margin",
+      "min": 0.001,
+      "max": null,
+      "unit": "",
+      "value": 0.383,
+      "met": true,
+      "margin": 382.0
+     },
+     {
+      "id": "R2",
+      "metric": "pupil_fill",
+      "min": 0.75,
+      "max": 0.85,
+      "unit": "",
+      "value": 0.798872180451128,
+      "met": true,
+      "margin": 0.9774436090225593
+     },
+     {
+      "id": "R3",
+      "metric": "fov_full_um",
+      "min": 230.0,
+      "max": null,
+      "unit": "um",
+      "value": 244.50128028766753,
+      "met": true,
+      "margin": 0.06304904472898924
+     },
+     {
+      "id": "R4",
+      "metric": "pupil_walk_pct",
+      "min": null,
+      "max": 5.0,
+      "unit": "%",
+      "value": 4.369999999999994,
+      "met": true,
+      "margin": 0.12600000000000122
+     },
+     {
+      "id": "R5",
+      "metric": "transmission",
+      "min": 0.94,
+      "max": null,
+      "unit": "",
+      "value": 0.9531601375453418,
+      "met": true,
+      "margin": 0.2193356257556972
+     },
+     {
+      "id": "R6",
+      "metric": "exit_defocus_waves",
+      "min": null,
+      "max": 0.25,
+      "unit": "waves",
+      "value": 9.038493111008966e-15,
+      "met": true,
+      "margin": 0.9999999999999638
+     },
+     {
+      "id": "R7",
+      "metric": "pupil_conjugate_shift_mm",
+      "min": null,
+      "max": 10.0,
+      "unit": "mm",
+      "value": 0.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R8",
+      "metric": "telecentricity_mrad",
+      "min": null,
+      "max": 5.0,
+      "unit": "mrad",
+      "value": 0.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R9",
+      "metric": "relay_length_mm",
+      "min": null,
+      "max": 670.0,
+      "unit": "mm",
+      "value": 600.0,
+      "met": true,
+      "margin": 0.1044776119402985
+     }
+    ],
+    "margins": [
+     {
+      "id": "R3",
+      "metric": "fov_full_um",
+      "unit": "um",
+      "value": 244.50128028766753,
+      "nearest_limit": "min",
+      "limit": 230.0,
+      "absolute_margin": 14.501280287667527,
+      "normalized_margin": 0.06304904472898924,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R9",
+      "metric": "relay_length_mm",
+      "unit": "mm",
+      "value": 600.0,
+      "nearest_limit": "max",
+      "limit": 670.0,
+      "absolute_margin": 70.0,
+      "normalized_margin": 0.1044776119402985,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R4",
+      "metric": "pupil_walk_pct",
+      "unit": "%",
+      "value": 4.369999999999994,
+      "nearest_limit": "max",
+      "limit": 5.0,
+      "absolute_margin": 0.6300000000000061,
+      "normalized_margin": 0.12600000000000122,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R5",
+      "metric": "transmission",
+      "unit": "",
+      "value": 0.9531601375453418,
+      "nearest_limit": "min",
+      "limit": 0.94,
+      "absolute_margin": 0.013160137545341843,
+      "normalized_margin": 0.2193356257556972,
+      "normalized_by": "the room between the limit and 1",
+      "applicable": true
+     },
+     {
+      "id": "R2",
+      "metric": "pupil_fill",
+      "unit": "",
+      "value": 0.798872180451128,
+      "nearest_limit": "min",
+      "limit": 0.75,
+      "absolute_margin": 0.048872180451127956,
+      "normalized_margin": 0.9774436090225593,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R6",
+      "metric": "exit_defocus_waves",
+      "unit": "waves",
+      "value": 9.038493111008966e-15,
+      "nearest_limit": "max",
+      "limit": 0.25,
+      "absolute_margin": 0.24999999999999095,
+      "normalized_margin": 0.9999999999999638,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R7",
+      "metric": "pupil_conjugate_shift_mm",
+      "unit": "mm",
+      "value": 0.0,
+      "nearest_limit": "max",
+      "limit": 10.0,
+      "absolute_margin": 10.0,
+      "normalized_margin": 1.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R8",
+      "metric": "telecentricity_mrad",
+      "unit": "mrad",
+      "value": 0.0,
+      "nearest_limit": "max",
+      "limit": 5.0,
+      "absolute_margin": 5.0,
+      "normalized_margin": 1.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R1",
+      "metric": "na_margin",
+      "unit": "",
+      "value": 0.383,
+      "nearest_limit": "min",
+      "limit": 0.001,
+      "absolute_margin": 0.382,
+      "normalized_margin": 382.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     }
+    ],
+    "violated": [],
+    "not_evaluable": [],
+    "bounds_and_fixed": [],
+    "engine_errors": [],
+    "metrics": {
+     "na_margin": 0.383,
+     "pupil_fill": 0.798872180451128,
+     "fov_full_um": 244.50128028766753,
+     "pupil_walk_pct": 4.369999999999994,
+     "transmission": 0.9531601375453418,
+     "exit_defocus_waves": 9.038493111008966e-15,
+     "pupil_conjugate_shift_mm": 0.0,
+     "telecentricity_mrad": 0.0,
+     "relay_length_mm": 600.0
+    },
+    "second_monte_carlo": null,
+    "ok": true
+   },
+   "performance": [
+    {
+     "id": "R1",
+     "metric": "na_margin",
+     "unit": "",
+     "before": 0.383,
+     "after": 0.383,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R2",
+     "metric": "pupil_fill",
+     "unit": "",
+     "before": 0.798872180451128,
+     "after": 0.798872180451128,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R3",
+     "metric": "fov_full_um",
+     "unit": "um",
+     "before": 244.50128028766753,
+     "after": 244.50128028766753,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R4",
+     "metric": "pupil_walk_pct",
+     "unit": "%",
+     "before": 8.124460211475684,
+     "after": 4.369999999999994,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R5",
+     "metric": "transmission",
+     "unit": "",
+     "before": 0.9388352074455834,
+     "after": 0.9531601375453418,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R6",
+     "metric": "exit_defocus_waves",
+     "unit": "waves",
+     "before": 3.7051282051282017,
+     "after": 9.038493111008966e-15,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R7",
+     "metric": "pupil_conjugate_shift_mm",
+     "unit": "mm",
+     "before": 0.0,
+     "after": 0.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R8",
+     "metric": "telecentricity_mrad",
+     "unit": "mrad",
+     "before": 0.0,
+     "after": 0.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R9",
+     "metric": "relay_length_mm",
+     "unit": "mm",
+     "before": 612.0,
+     "after": 600.0,
+     "met_before": true,
+     "met_after": true
+    }
+   ],
+   "changed_parameters": 4,
+   "exchanged_parts": 2,
+   "smallest_margin": {
+    "id": "R3",
+    "metric": "fov_full_um",
+    "margin": 0.06304904472898924
+   },
+   "nominal_feasibility": true,
+   "manufacturing": {
+    "state": "not assessed",
+    "yield": null,
+    "wilson95": null,
+    "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+   },
+   "unmet_preferences": [],
+   "notes": [],
+   "trade_offs": [
+    "4 instead of 2 changed parameters",
+    "2 instead of 0 exchanged parts",
+    "more margin in R4 pupil_walk_pct: 4.37 % instead of 4.75 %",
+    "more margin in R5 transmission: 0.9532 instead of 0.9472"
+   ]
+  },
+  {
+   "design": {
+    "wavelength_nm": 1300.0,
+    "objective_NA": 0.95,
+    "objective_magnification": 25.0,
+    "tube_reference_mm": 210.0,
+    "n_medium": 1.333,
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "scan_lens_f_mm": 75.0,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 15.0,
+    "tube_lens_ca_mm": 30.0,
+    "scan_half_angle_deg": 2.5,
+    "galvo_separation_mm": 8.259375,
+    "galvo_to_scan_lens_mm": 75.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "changes": {
+    "beam_diameter_galvo_mm": {
+     "from": 4.25,
+     "to": 4.787999999999999,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "tube_lens_f_mm": {
+     "from": 225.0,
+     "to": 200.0,
+     "unit": "mm",
+     "kind": "exchanged part"
+    },
+    "galvo_separation_mm": {
+     "from": 14.0,
+     "to": 8.259375,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "relay_spacing_mm": {
+     "from": 312.0,
+     "to": 275.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "tube_to_objective_mm": {
+     "from": 225.0,
+     "to": 200.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    }
+   },
+   "basis": "further solution",
+   "verification": {
+    "requirements": [
+     {
+      "id": "R1",
+      "metric": "na_margin",
+      "min": 0.001,
+      "max": null,
+      "unit": "",
+      "value": 0.383,
+      "met": true,
+      "margin": 382.0
+     },
+     {
+      "id": "R2",
+      "metric": "pupil_fill",
+      "min": 0.75,
+      "max": 0.85,
+      "unit": "",
+      "value": 0.7999999999999998,
+      "met": true,
+      "margin": 0.9999999999999967
+     },
+     {
+      "id": "R3",
+      "metric": "fov_full_um",
+      "min": 230.0,
+      "max": null,
+      "unit": "um",
+      "value": 275.06394032362596,
+      "met": true,
+      "margin": 0.19593017532011286
+     },
+     {
+      "id": "R4",
+      "metric": "pupil_walk_pct",
+      "min": null,
+      "max": 5.0,
+      "unit": "%",
+      "value": 4.260505622803616,
+      "met": true,
+      "margin": 0.1478988754392768
+     },
+     {
+      "id": "R5",
+      "metric": "transmission",
+      "min": 0.94,
+      "max": null,
+      "unit": "",
+      "value": 0.9415596081598534,
+      "met": true,
+      "margin": 0.025993469330890875
+     },
+     {
+      "id": "R6",
+      "metric": "exit_defocus_waves",
+      "min": null,
+      "max": 0.25,
+      "unit": "waves",
+      "value": 1.0197035523654777e-14,
+      "met": true,
+      "margin": 0.9999999999999593
+     },
+     {
+      "id": "R7",
+      "metric": "pupil_conjugate_shift_mm",
+      "min": null,
+      "max": 10.0,
+      "unit": "mm",
+      "value": 0.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R8",
+      "metric": "telecentricity_mrad",
+      "min": null,
+      "max": 5.0,
+      "unit": "mrad",
+      "value": 0.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R9",
+      "metric": "relay_length_mm",
+      "min": null,
+      "max": 670.0,
+      "unit": "mm",
+      "value": 550.0,
+      "met": true,
+      "margin": 0.1791044776119403
+     }
+    ],
+    "margins": [
+     {
+      "id": "R5",
+      "metric": "transmission",
+      "unit": "",
+      "value": 0.9415596081598534,
+      "nearest_limit": "min",
+      "limit": 0.94,
+      "absolute_margin": 0.001559608159853454,
+      "normalized_margin": 0.025993469330890875,
+      "normalized_by": "the room between the limit and 1",
+      "applicable": true
+     },
+     {
+      "id": "R4",
+      "metric": "pupil_walk_pct",
+      "unit": "%",
+      "value": 4.260505622803616,
+      "nearest_limit": "max",
+      "limit": 5.0,
+      "absolute_margin": 0.739494377196384,
+      "normalized_margin": 0.1478988754392768,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R9",
+      "metric": "relay_length_mm",
+      "unit": "mm",
+      "value": 550.0,
+      "nearest_limit": "max",
+      "limit": 670.0,
+      "absolute_margin": 120.0,
+      "normalized_margin": 0.1791044776119403,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R3",
+      "metric": "fov_full_um",
+      "unit": "um",
+      "value": 275.06394032362596,
+      "nearest_limit": "min",
+      "limit": 230.0,
+      "absolute_margin": 45.06394032362596,
+      "normalized_margin": 0.19593017532011286,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R6",
+      "metric": "exit_defocus_waves",
+      "unit": "waves",
+      "value": 1.0197035523654777e-14,
+      "nearest_limit": "max",
+      "limit": 0.25,
+      "absolute_margin": 0.2499999999999898,
+      "normalized_margin": 0.9999999999999593,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R2",
+      "metric": "pupil_fill",
+      "unit": "",
+      "value": 0.7999999999999998,
+      "nearest_limit": "min",
+      "limit": 0.75,
+      "absolute_margin": 0.04999999999999982,
+      "normalized_margin": 0.9999999999999967,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R7",
+      "metric": "pupil_conjugate_shift_mm",
+      "unit": "mm",
+      "value": 0.0,
+      "nearest_limit": "max",
+      "limit": 10.0,
+      "absolute_margin": 10.0,
+      "normalized_margin": 1.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R8",
+      "metric": "telecentricity_mrad",
+      "unit": "mrad",
+      "value": 0.0,
+      "nearest_limit": "max",
+      "limit": 5.0,
+      "absolute_margin": 5.0,
+      "normalized_margin": 1.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R1",
+      "metric": "na_margin",
+      "unit": "",
+      "value": 0.383,
+      "nearest_limit": "min",
+      "limit": 0.001,
+      "absolute_margin": 0.382,
+      "normalized_margin": 382.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     }
+    ],
+    "violated": [],
+    "not_evaluable": [],
+    "bounds_and_fixed": [],
+    "engine_errors": [],
+    "metrics": {
+     "na_margin": 0.383,
+     "pupil_fill": 0.7999999999999998,
+     "fov_full_um": 275.06394032362596,
+     "pupil_walk_pct": 4.260505622803616,
+     "transmission": 0.9415596081598534,
+     "exit_defocus_waves": 1.0197035523654777e-14,
+     "pupil_conjugate_shift_mm": 0.0,
+     "telecentricity_mrad": 0.0,
+     "relay_length_mm": 550.0
+    },
+    "second_monte_carlo": null,
+    "ok": true
+   },
+   "performance": [
+    {
+     "id": "R1",
+     "metric": "na_margin",
+     "unit": "",
+     "before": 0.383,
+     "after": 0.383,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R2",
+     "metric": "pupil_fill",
+     "unit": "",
+     "before": 0.798872180451128,
+     "after": 0.7999999999999998,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R3",
+     "metric": "fov_full_um",
+     "unit": "um",
+     "before": 244.50128028766753,
+     "after": 275.06394032362596,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R4",
+     "metric": "pupil_walk_pct",
+     "unit": "%",
+     "before": 8.124460211475684,
+     "after": 4.260505622803616,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R5",
+     "metric": "transmission",
+     "unit": "",
+     "before": 0.9388352074455834,
+     "after": 0.9415596081598534,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R6",
+     "metric": "exit_defocus_waves",
+     "unit": "waves",
+     "before": 3.7051282051282017,
+     "after": 1.0197035523654777e-14,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R7",
+     "metric": "pupil_conjugate_shift_mm",
+     "unit": "mm",
+     "before": 0.0,
+     "after": 0.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R8",
+     "metric": "telecentricity_mrad",
+     "unit": "mrad",
+     "before": 0.0,
+     "after": 0.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R9",
+     "metric": "relay_length_mm",
+     "unit": "mm",
+     "before": 612.0,
+     "after": 550.0,
+     "met_before": true,
+     "met_after": true
+    }
+   ],
+   "changed_parameters": 5,
+   "exchanged_parts": 1,
+   "smallest_margin": {
+    "id": "R5",
+    "metric": "transmission",
+    "margin": 0.025993469330890875
+   },
+   "nominal_feasibility": true,
+   "manufacturing": {
+    "state": "not assessed",
+    "yield": null,
+    "wilson95": null,
+    "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+   },
+   "unmet_preferences": [],
+   "notes": [
+    "beam_diameter_galvo_mm belongs to the beam that enters the system: another part of the setup must provide the new value."
+   ],
+   "trade_offs": [
+    "5 instead of 2 changed parameters",
+    "1 instead of 0 exchanged parts",
+    "more margin in R2 pupil_fill: 0.8 instead of 0.7989",
+    "more margin in R3 fov_full_um: 275.1 um instead of 244.5 um",
+    "more margin in R4 pupil_walk_pct: 4.261 % instead of 4.75 %",
+    "less margin in R5 transmission: 0.9416 instead of 0.9472",
+    "more margin in R9 relay_length_mm: 550 mm instead of 600 mm"
+   ]
+  },
+  {
+   "design": {
+    "wavelength_nm": 1300.0,
+    "objective_NA": 0.95,
+    "objective_magnification": 25.0,
+    "tube_reference_mm": 210.0,
+    "n_medium": 1.333,
+    "beam_diameter_galvo_mm": 3.8304,
+    "scan_lens_f_mm": 75.0,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 15.0,
+    "tube_lens_ca_mm": 30.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 6.50625,
+    "galvo_to_scan_lens_mm": 75.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "changes": {
+    "beam_diameter_galvo_mm": {
+     "from": 4.25,
+     "to": 3.8304,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "tube_lens_f_mm": {
+     "from": 225.0,
+     "to": 250.0,
+     "unit": "mm",
+     "kind": "exchanged part"
+    },
+    "scan_half_angle_deg": {
+     "from": 2.5,
+     "to": 2.616819593663872,
+     "unit": "deg",
+     "kind": "adjusted value"
+    },
+    "galvo_separation_mm": {
+     "from": 14.0,
+     "to": 6.50625,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "relay_spacing_mm": {
+     "from": 312.0,
+     "to": 325.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "tube_to_objective_mm": {
+     "from": 225.0,
+     "to": 250.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    }
+   },
+   "basis": "further solution",
+   "verification": {
+    "requirements": [
+     {
+      "id": "R1",
+      "metric": "na_margin",
+      "min": 0.001,
+      "max": null,
+      "unit": "",
+      "value": 0.383,
+      "met": true,
+      "margin": 382.0
+     },
+     {
+      "id": "R2",
+      "metric": "pupil_fill",
+      "min": 0.75,
+      "max": 0.85,
+      "unit": "",
+      "value": 0.8,
+      "met": true,
+      "margin": 0.9999999999999989
+     },
+     {
+      "id": "R3",
+      "metric": "fov_full_um",
+      "min": 230.0,
+      "max": null,
+      "unit": "um",
+      "value": 230.3476601712647,
+      "met": true,
+      "margin": 0.0015115659620204022
+     },
+     {
+      "id": "R4",
+      "metric": "pupil_walk_pct",
+      "min": null,
+      "max": 5.0,
+      "unit": "%",
+      "value": 4.391520111238208,
+      "met": true,
+      "margin": 0.12169597775235844
+     },
+     {
+      "id": "R5",
+      "metric": "transmission",
+      "min": 0.94,
+      "max": null,
+      "unit": "",
+      "value": 0.9480498527035658,
+      "met": true,
+      "margin": 0.13416421172609722
+     },
+     {
+      "id": "R6",
+      "metric": "exit_defocus_waves",
+      "min": null,
+      "max": 0.25,
+      "unit": "waves",
+      "value": 8.157628418923826e-15,
+      "met": true,
+      "margin": 0.9999999999999674
+     },
+     {
+      "id": "R7",
+      "metric": "pupil_conjugate_shift_mm",
+      "min": null,
+      "max": 10.0,
+      "unit": "mm",
+      "value": 0.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R8",
+      "metric": "telecentricity_mrad",
+      "min": null,
+      "max": 5.0,
+      "unit": "mrad",
+      "value": 0.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R9",
+      "metric": "relay_length_mm",
+      "min": null,
+      "max": 670.0,
+      "unit": "mm",
+      "value": 650.0,
+      "met": true,
+      "margin": 0.029850746268656716
+     }
+    ],
+    "margins": [
+     {
+      "id": "R3",
+      "metric": "fov_full_um",
+      "unit": "um",
+      "value": 230.3476601712647,
+      "nearest_limit": "min",
+      "limit": 230.0,
+      "absolute_margin": 0.3476601712646925,
+      "normalized_margin": 0.0015115659620204022,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R9",
+      "metric": "relay_length_mm",
+      "unit": "mm",
+      "value": 650.0,
+      "nearest_limit": "max",
+      "limit": 670.0,
+      "absolute_margin": 20.0,
+      "normalized_margin": 0.029850746268656716,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R4",
+      "metric": "pupil_walk_pct",
+      "unit": "%",
+      "value": 4.391520111238208,
+      "nearest_limit": "max",
+      "limit": 5.0,
+      "absolute_margin": 0.6084798887617922,
+      "normalized_margin": 0.12169597775235844,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R5",
+      "metric": "transmission",
+      "unit": "",
+      "value": 0.9480498527035658,
+      "nearest_limit": "min",
+      "limit": 0.94,
+      "absolute_margin": 0.00804985270356584,
+      "normalized_margin": 0.13416421172609722,
+      "normalized_by": "the room between the limit and 1",
+      "applicable": true
+     },
+     {
+      "id": "R6",
+      "metric": "exit_defocus_waves",
+      "unit": "waves",
+      "value": 8.157628418923826e-15,
+      "nearest_limit": "max",
+      "limit": 0.25,
+      "absolute_margin": 0.24999999999999184,
+      "normalized_margin": 0.9999999999999674,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R2",
+      "metric": "pupil_fill",
+      "unit": "",
+      "value": 0.8,
+      "nearest_limit": "max",
+      "limit": 0.85,
+      "absolute_margin": 0.04999999999999993,
+      "normalized_margin": 0.9999999999999989,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R7",
+      "metric": "pupil_conjugate_shift_mm",
+      "unit": "mm",
+      "value": 0.0,
+      "nearest_limit": "max",
+      "limit": 10.0,
+      "absolute_margin": 10.0,
+      "normalized_margin": 1.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R8",
+      "metric": "telecentricity_mrad",
+      "unit": "mrad",
+      "value": 0.0,
+      "nearest_limit": "max",
+      "limit": 5.0,
+      "absolute_margin": 5.0,
+      "normalized_margin": 1.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R1",
+      "metric": "na_margin",
+      "unit": "",
+      "value": 0.383,
+      "nearest_limit": "min",
+      "limit": 0.001,
+      "absolute_margin": 0.382,
+      "normalized_margin": 382.0,
+      "normalized_by": "the limit",
+      "applicable": true
+     }
+    ],
+    "violated": [],
+    "not_evaluable": [],
+    "bounds_and_fixed": [],
+    "engine_errors": [],
+    "metrics": {
+     "na_margin": 0.383,
+     "pupil_fill": 0.8,
+     "fov_full_um": 230.3476601712647,
+     "pupil_walk_pct": 4.391520111238208,
+     "transmission": 0.9480498527035658,
+     "exit_defocus_waves": 8.157628418923826e-15,
+     "pupil_conjugate_shift_mm": 0.0,
+     "telecentricity_mrad": 0.0,
+     "relay_length_mm": 650.0
+    },
+    "second_monte_carlo": null,
+    "ok": true
+   },
+   "performance": [
+    {
+     "id": "R1",
+     "metric": "na_margin",
+     "unit": "",
+     "before": 0.383,
+     "after": 0.383,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R2",
+     "metric": "pupil_fill",
+     "unit": "",
+     "before": 0.798872180451128,
+     "after": 0.8,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R3",
+     "metric": "fov_full_um",
+     "unit": "um",
+     "before": 244.50128028766753,
+     "after": 230.3476601712647,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R4",
+     "metric": "pupil_walk_pct",
+     "unit": "%",
+     "before": 8.124460211475684,
+     "after": 4.391520111238208,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R5",
+     "metric": "transmission",
+     "unit": "",
+     "before": 0.9388352074455834,
+     "after": 0.9480498527035658,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R6",
+     "metric": "exit_defocus_waves",
+     "unit": "waves",
+     "before": 3.7051282051282017,
+     "after": 8.157628418923826e-15,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R7",
+     "metric": "pupil_conjugate_shift_mm",
+     "unit": "mm",
+     "before": 0.0,
+     "after": 0.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R8",
+     "metric": "telecentricity_mrad",
+     "unit": "mrad",
+     "before": 0.0,
+     "after": 0.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R9",
+     "metric": "relay_length_mm",
+     "unit": "mm",
+     "before": 612.0,
+     "after": 650.0,
+     "met_before": true,
+     "met_after": true
+    }
+   ],
+   "changed_parameters": 6,
+   "exchanged_parts": 1,
+   "smallest_margin": {
+    "id": "R3",
+    "metric": "fov_full_um",
+    "margin": 0.0015115659620204022
+   },
+   "nominal_feasibility": true,
+   "manufacturing": {
+    "state": "not assessed",
+    "yield": null,
+    "wilson95": null,
+    "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+   },
+   "unmet_preferences": [],
+   "notes": [
+    "beam_diameter_galvo_mm belongs to the beam that enters the system: another part of the setup must provide the new value."
+   ],
+   "trade_offs": [
+    "6 instead of 2 changed parameters",
+    "1 instead of 0 exchanged parts",
+    "more margin in R2 pupil_fill: 0.8 instead of 0.7989",
+    "less margin in R3 fov_full_um: 230.3 um instead of 244.5 um",
+    "more margin in R4 pupil_walk_pct: 4.392 % instead of 4.75 %",
+    "less margin in R9 relay_length_mm: 650 mm instead of 600 mm"
+   ]
+  }
+ ],
+ "relaxed_alternatives": [],
+ "unresolved": [],
+ "limits": [],
+ "search": {
+  "ended_by": "solution found",
+  "infeasibility_proven": false
+ },
+ "original_outside_bounds": [],
+ "rejected_by_verification": [],
+ "stopped_by": null,
+ "trace": [
+  {
+   "n": 1,
+   "stage": "diagnosis",
+   "changes": {},
+   "failed": [
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475684,
+    "transmission": 0.9388352074455834,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 2,
+   "stage": "diagnosis",
+   "changes": {
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475682,
+    "transmission": 0.9396155679470983,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 3,
+   "stage": "diagnosis",
+   "changes": {
+    "galvo_separation_mm": 8.185159169844871
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9464464069951405,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 4,
+   "stage": "diagnosis",
+   "changes": {
+    "galvo_separation_mm": 6.892765616711471
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 3.9999999999999987,
+    "transmission": 0.9475770542070947,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 5,
+   "stage": "diagnosis",
+   "changes": {
+    "galvo_separation_mm": 5.169574212533603
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 2.999999999999999,
+    "transmission": 0.9487774434768849,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 6,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 22.9
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475684,
+    "transmission": 0.9430978012143479,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 7,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 30.0
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475684,
+    "transmission": 0.9430978013177477,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 8,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 45.7
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475684,
+    "transmission": 0.9430978013177477,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 9,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_lens_ca_mm": 45.7
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475684,
+    "transmission": 0.9406274239226005,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 10,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_half_angle_deg": 2.3988812075156174
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 7.795453518156211,
+    "transmission": 0.9417851743579297,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 11,
+   "stage": "diagnosis",
+   "changes": {
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9472330939312102,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 12,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475682,
+    "transmission": 0.9438817047868775,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 13,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 30.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475682,
+    "transmission": 0.9438817048903633,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 14,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 45.7,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475682,
+    "transmission": 0.9438817048903633,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 15,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_lens_ca_mm": 45.7,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475682,
+    "transmission": 0.9406274739207501,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 16,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_half_angle_deg": 2.3988812075156174,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 7.795453518156208,
+    "transmission": 0.9424630708538934,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 17,
+   "stage": "diagnosis",
+   "changes": {
+    "galvo_separation_mm": 8.185159169844871,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9472330939312102,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 18,
+   "stage": "diagnosis",
+   "changes": {
+    "galvo_separation_mm": 6.892765616711471,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 3.9999999999999987,
+    "transmission": 0.9483646809379424,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 19,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_half_angle_deg": 2.3988812075156174,
+    "galvo_separation_mm": 8.53061336907678
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 4.749999999999996,
+    "transmission": 0.948481689487202,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 20,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_half_angle_deg": 2.3988812075156174,
+    "galvo_separation_mm": 7.183674416064658
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 3.9999999999999964,
+    "transmission": 0.9496147680956495,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 21,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_half_angle_deg": 2.3988812075156174,
+    "galvo_separation_mm": 5.387755812048493
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 2.9999999999999942,
+    "transmission": 0.9508177387385067,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 22,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "galvo_separation_mm": 8.185159169844871
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9507435578954607,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 23,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "galvo_separation_mm": 6.892765616711471
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 3.9999999999999987,
+    "transmission": 0.9518793385852842,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 24,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "galvo_separation_mm": 5.169574212533603
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 2.999999999999999,
+    "transmission": 0.9530851779828294,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 25,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "scan_half_angle_deg": 2.3988812075156174
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 7.795453518156211,
+    "transmission": 0.944309989201949,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 26,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 30.0,
+    "galvo_separation_mm": 8.185159169844871
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9507435579996987,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 27,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 30.0,
+    "galvo_separation_mm": 6.892765616711471
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 3.9999999999999987,
+    "transmission": 0.9518793386896467,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 28,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 30.0,
+    "galvo_separation_mm": 5.169574212533603
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 2.999999999999999,
+    "transmission": 0.9530851780873241,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 29,
+   "stage": "diagnosis",
+   "changes": {
+    "scan_lens_ca_mm": 30.0,
+    "scan_half_angle_deg": 2.3988812075156174
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 7.795453518156211,
+    "transmission": 0.9443099892346096,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 30,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 8.185159169844871
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9482531530904915,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 31,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 6.892765616711471
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 3.9999999999999987,
+    "transmission": 0.9493859586839666,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 32,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 5.169574212533603
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 2.999999999999999,
+    "transmission": 0.9505886394713853,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 33,
+   "stage": "diagnosis",
+   "changes": {
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.3988812075156174
+   },
+   "failed": [
+    "R4",
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 234.6,
+    "pupil_walk_pct": 7.795453518156211,
+    "transmission": 0.9433043369799375,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 34,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 8.185159169844873
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9464464069951405,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 35,
+   "stage": "verification",
+   "changes": {
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9472330939312102,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 36,
+   "stage": "alternatives",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.59,
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R2",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8627819548872182,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9176433625803995,
+    "exit_defocus_waves": 1.0542498364680856e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 37,
+   "stage": "alternatives",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.91,
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R2"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7349624060150378,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9697680148270308,
+    "exit_defocus_waves": 7.650180569157989e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 38,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9515338166264578,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 39,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.74999999999999,
+    "transmission": 0.9525585577929753,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 40,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.7,
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 264.08929611389067,
+    "pupil_walk_pct": 5.130542282089843,
+    "transmission": 0.9519042586595119,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 41,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.3,
+    "galvo_separation_mm": 8.185159169844873,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 224.91923421627422,
+    "pupil_walk_pct": 4.369573694134917,
+    "transmission": 0.9531607892531682,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 42,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 8.839971903432463,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 5.129999999999993,
+    "transmission": 0.9519052395304196,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 43,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.369999999999994,
+    "transmission": 0.9531601375453418,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 44,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "galvo_to_scan_lens_mm": 81.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4",
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.221419056966885,
+    "transmission": 0.9446146684212179,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 54.000000000000064,
+    "telecentricity_mrad": 3.4928754326809677,
+    "relay_length_mm": 606.0
+   }
+  },
+  {
+   "n": 45,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "galvo_to_scan_lens_mm": 69.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4",
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.22141905696687,
+    "transmission": 0.9446145939262824,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 53.99999999999996,
+    "telecentricity_mrad": 3.492875432680963,
+    "relay_length_mm": 594.0
+   }
+  },
+  {
+   "n": 46,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "relay_spacing_mm": 324.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.369999999999994,
+    "transmission": 0.9531598871779391,
+    "exit_defocus_waves": 7.410256410256412,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 624.0
+   }
+  },
+  {
+   "n": 47,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "relay_spacing_mm": 276.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7988721804511278,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.369999999999994,
+    "transmission": 0.9531601492133874,
+    "exit_defocus_waves": 7.4102564102564115,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 576.0
+   }
+  },
+  {
+   "n": 48,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "relay_spacing_mm": 300.0,
+    "tube_to_objective_mm": 243.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.948253690952866,
+    "transmission": 0.9522241868334301,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 18.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 618.0
+   }
+  },
+  {
+   "n": 49,
+   "stage": "alternatives",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "relay_spacing_mm": 300.0,
+    "tube_to_objective_mm": 207.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.9482536909528605,
+    "transmission": 0.95222418683343,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 18.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 582.0
+   }
+  },
+  {
+   "n": 50,
+   "stage": "verification",
+   "changes": {
+    "scan_lens_ca_mm": 22.9,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 7.530346436257283,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.369999999999994,
+    "transmission": 0.9531601375453418,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 51,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.035219999999999,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.3753898371093927,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 1.654077322129781,
+    "transmission": 0.9686692598404495,
+    "exit_defocus_waves": 8.148029751109716e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 52,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.035219999999999,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.3753898371093927,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 1.654077322129781,
+    "transmission": 0.9672998350329479,
+    "exit_defocus_waves": 8.148029751109716e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 53,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.035219999999999,
+    "scan_half_angle_deg": 2.3753898371093927,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 1.654077322129781,
+    "transmission": 0.9668705261876741,
+    "exit_defocus_waves": 8.148029751109716e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 54,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.035219999999999,
+    "scan_half_angle_deg": 2.3753898371093927,
+    "galvo_separation_mm": 3.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 1.654077322129781,
+    "transmission": 0.9664731496200476,
+    "exit_defocus_waves": 3.3401026560820464,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 55,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.035219999999999,
+    "scan_half_angle_deg": 2.3753898371093927,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 7.719027503272325,
+    "transmission": 0.9581227772641192,
+    "exit_defocus_waves": 8.148029751109716e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 56,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.035219999999999,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 1.7409557596019285,
+    "transmission": 0.9652611903018148,
+    "exit_defocus_waves": 8.148029751109716e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 57,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 1.7409557596019285,
+    "transmission": 0.9505858887876993,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 58,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 8.5,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.9327079855388005,
+    "transmission": 0.9469271720354284,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 59,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 11.25,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 6.528584098507248,
+    "transmission": 0.9437427920921804,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 60,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 9.875,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 5.730646042023025,
+    "transmission": 0.9454506788009261,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 61,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 9.1875,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 5.331677013780911,
+    "transmission": 0.9462176053002869,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 62,
+   "stage": "search",
+   "changes": {
+    "galvo_separation_mm": 7.675,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 4.453945151648281,
+    "transmission": 0.9477035686211855,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 63,
+   "stage": "search",
+   "changes": {
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.3753898371093927,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 1.654077322129781,
+    "transmission": 0.955980771457924,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 64,
+   "stage": "search",
+   "changes": {
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 1.7409557596019285,
+    "transmission": 0.9559302025896058,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 65,
+   "stage": "search",
+   "changes": {
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 8.124460211475682,
+    "transmission": 0.9448982052211167,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 66,
+   "stage": "search",
+   "changes": {
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 1.7409557596019285,
+    "transmission": 0.9559301517780543,
+    "exit_defocus_waves": 3.7051282051282017,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 612.0
+   }
+  },
+  {
+   "n": 67,
+   "stage": "search",
+   "changes": {
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 300.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.798872180451128,
+    "fov_full_um": 244.50128028766753,
+    "pupil_walk_pct": 1.7409557596019285,
+    "transmission": 0.9516096090964582,
+    "exit_defocus_waves": 9.038493111008966e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 600.0
+   }
+  },
+  {
+   "n": 68,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9684541471297229,
+    "exit_defocus_waves": 7.333226775998746e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 69,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 1.3069252915593328,
+    "transmission": 0.9688232536609966,
+    "exit_defocus_waves": 9.166533469998433e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 70,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.96807696046048,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 71,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9659905906638785,
+    "exit_defocus_waves": 7.333226775998746e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 72,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9652546369203169,
+    "exit_defocus_waves": 7.333226775998746e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 73,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 3.681395431185855,
+    "transmission": 0.9638441893924594,
+    "exit_defocus_waves": 7.333226775998746e-15,
+    "pupil_conjugate_shift_mm": 25.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 625.0
+   }
+  },
+  {
+   "n": 74,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9656176517967183,
+    "exit_defocus_waves": 2.930940080712002,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 637.0
+   }
+  },
+  {
+   "n": 75,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.638967546365944,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 9.529663584286823,
+    "transmission": 0.9517341404744246,
+    "exit_defocus_waves": 7.333226775998746e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 76,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.6316979999999996,
+    "tube_lens_f_mm": 250.0,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585,
+    "fov_full_um": 220.05115225890077,
+    "pupil_walk_pct": 1.9343952884465876,
+    "transmission": 0.9669718656816486,
+    "exit_defocus_waves": 7.333226775998746e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 77,
+   "stage": "search",
+   "changes": {
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R2",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8876357560568088,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.908345282235192,
+    "exit_defocus_waves": 1.0042770123343296e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 78,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9501399389869709,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 79,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.569483773182972,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 226.175242825283,
+    "pupil_walk_pct": 1.9882300982897647,
+    "transmission": 0.95161777501014,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 80,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.6042256597744577,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 229.23753695384363,
+    "pupil_walk_pct": 2.015149690726872,
+    "transmission": 0.9509392429937061,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 81,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.621596603070201,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.76874722060077,
+    "pupil_walk_pct": 2.0286100425370326,
+    "transmission": 0.9505558558838053,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 82,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.6129111314223294,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.00313679084587,
+    "pupil_walk_pct": 2.0218798200732984,
+    "transmission": 0.9507514639980857,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 83,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 2.0249084086400955,
+    "transmission": 0.9506644269936203,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 84,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 8.5,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 5.737240491146944,
+    "transmission": 0.9456798735228412,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 85,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 5.75,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 3.8810744498935166,
+    "transmission": 0.9487796555153678,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 86,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 7.125,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 4.809157470520236,
+    "transmission": 0.9473839313516191,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 87,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 7.8125,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 5.273198980833594,
+    "transmission": 0.9465707827617367,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 88,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 6.50625,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 4.391520111238208,
+    "transmission": 0.9480498527035658,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 89,
+   "stage": "search",
+   "changes": {
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R2",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8876357560568088,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9201575910239962,
+    "exit_defocus_waves": 1.0042770123343296e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 90,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9553462988035374,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 91,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 220.05115225890077,
+    "pupil_walk_pct": 1.9343952884465876,
+    "transmission": 0.9554199955792758,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 92,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 9.529663584286823,
+    "transmission": 0.9399956274317527,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 93,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9553463151019059,
+    "exit_defocus_waves": 3.260436480000003,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 637.0
+   }
+  },
+  {
+   "n": 94,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 3.681395431185855,
+    "transmission": 0.9537259929003832,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 25.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 625.0
+   }
+  },
+  {
+   "n": 95,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.638967546365944,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 2.042070768061458,
+    "transmission": 0.9514799632281197,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  },
+  {
+   "n": 96,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 1.3069252915593328,
+    "transmission": 0.9677466049258002,
+    "exit_defocus_waves": 9.166533469998433e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 97,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 1.3069252915593328,
+    "transmission": 0.9675008111532758,
+    "exit_defocus_waves": 9.166533469998433e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 98,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 3.330266208083446,
+    "transmission": 0.9660911357046439,
+    "exit_defocus_waves": 9.166533469998433e-15,
+    "pupil_conjugate_shift_mm": 25.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 575.0
+   }
+  },
+  {
+   "n": 99,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 1.3069252915593328,
+    "transmission": 0.9657444899725304,
+    "exit_defocus_waves": 13.034228724320197,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 587.0
+   }
+  },
+  {
+   "n": 100,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "scan_half_angle_deg": 2.111711492951947,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 6.098984693943568,
+    "transmission": 0.9620987989760155,
+    "exit_defocus_waves": 9.166533469998433e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 101,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.5396225,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 1.5475162307572694,
+    "transmission": 0.960897090819053,
+    "exit_defocus_waves": 9.166533469998433e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 102,
+   "stage": "search",
+   "changes": {
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R2"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7101086048454469,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 1.5475162307572694,
+    "transmission": 0.976106632660515,
+    "exit_defocus_waves": 8.034216098674635e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 103,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 1.5475162307572694,
+    "transmission": 0.9442508862575923,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 104,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 8.5,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 4.384629320478936,
+    "transmission": 0.9413752698964094,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 105,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 11.25,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 5.803185865339776,
+    "transmission": 0.938879585801043,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 106,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 9.875,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 5.093907592909357,
+    "transmission": 0.9402173110522617,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 107,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 9.1875,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 4.739268456694145,
+    "transmission": 0.940818608953431,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 108,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 8.259375,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 4.260505622803616,
+    "transmission": 0.9415596081598534,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 109,
+   "stage": "search",
+   "changes": {
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R2"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7101086048454469,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 1.3069252915593328,
+    "transmission": 0.9808518390822805,
+    "exit_defocus_waves": 8.034216098674635e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 110,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.111711492951947,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 232.3,
+    "pupil_walk_pct": 1.3069252915593328,
+    "transmission": 0.9557697359855216,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 111,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 1.5475162307572694,
+    "transmission": 0.9556516907947549,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 112,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 7.221742410200609,
+    "transmission": 0.9469510344418126,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 113,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 1.5475162307572694,
+    "transmission": 0.9556501013114698,
+    "exit_defocus_waves": 14.499537230769228,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 587.0
+   }
+  },
+  {
+   "n": 114,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0
+   },
+   "failed": [
+    "R7"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 3.9433325248474076,
+    "transmission": 0.9533797444111554,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 25.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 575.0
+   }
+  },
+  {
+   "n": 115,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 1.5475162307572694,
+    "transmission": 0.9452844621816342,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 116,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.9679984903662389,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 117,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.9675688714424314,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 118,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277818,
+    "transmission": 0.9663370273814857,
+    "exit_defocus_waves": 7.515230976184622,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 597.0
+   }
+  },
+  {
+   "n": 119,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4",
+    "R5",
+    "R7",
+    "R8"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 25.973861492376617,
+    "transmission": 0.8336335693913267,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 210.9375,
+    "telecentricity_mrad": 12.963169642857144,
+    "relay_length_mm": 585.0
+   }
+  },
+  {
+   "n": 120,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 12.060980473863006,
+    "transmission": 0.945285162445694,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 121,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.228176,
+    "scan_lens_f_mm": 60.0,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7585000000000001,
+    "fov_full_um": 195.60102423013402,
+    "pupil_walk_pct": 2.1761946995024113,
+    "transmission": 0.9681740037695995,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 122,
+   "stage": "search",
+   "changes": {
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R2",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.9985902255639099,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.8552765954362246,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 123,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.9539137547826624,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 124,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.734140635200352,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 213.94693108001005,
+    "pupil_walk_pct": 2.380305416209561,
+    "transmission": 0.9544726298207408,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 125,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.8512109528005283,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 223.1225317077224,
+    "pupil_walk_pct": 2.4823902264981075,
+    "transmission": 0.9542302519366818,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 126,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.909746111600616,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 227.71102757074792,
+    "pupil_walk_pct": 2.5334403701009163,
+    "transmission": 0.954083834895189,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 127,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.9390136910006603,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.00545361124912,
+    "pupil_walk_pct": 2.5589674234862017,
+    "transmission": 0.95400216381442,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 128,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.943403827910667,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.34962786786744,
+    "pupil_walk_pct": 2.5627965966508404,
+    "transmission": 0.9539893544895919,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 129,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.943403827910667,
+    "galvo_separation_mm": 8.5,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.34962786786744,
+    "pupil_walk_pct": 7.261257023844053,
+    "transmission": 0.945913427654839,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 130,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.943403827910667,
+    "galvo_separation_mm": 5.75,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.34962786786744,
+    "pupil_walk_pct": 4.912026810247451,
+    "transmission": 0.9509463342155925,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 131,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.943403827910667,
+    "galvo_separation_mm": 7.125,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.34962786786744,
+    "pupil_walk_pct": 6.086641917045757,
+    "transmission": 0.948684395966646,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 132,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.943403827910667,
+    "galvo_separation_mm": 6.4375,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.34962786786744,
+    "pupil_walk_pct": 5.499334363646609,
+    "transmission": 0.94987818046633,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 133,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_half_angle_deg": 2.943403827910667,
+    "galvo_separation_mm": 5.3375,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.34962786786744,
+    "pupil_walk_pct": 4.559642278207963,
+    "transmission": 0.9515275326477707,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 134,
+   "stage": "search",
+   "changes": {
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R2",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.9985902255639099,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.863977240355381,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 135,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.9549139586437336,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 136,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R3"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 195.60102423013402,
+    "pupil_walk_pct": 2.1761946995024113,
+    "transmission": 0.9552489100783914,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 137,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 12.060980473863006,
+    "transmission": 0.9298878170159075,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 138,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [
+    "R4",
+    "R5",
+    "R7",
+    "R8"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 25.973861492376617,
+    "transmission": 0.8193283713717288,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 210.9375,
+    "telecentricity_mrad": 12.963169642857144,
+    "relay_length_mm": 585.0
+   }
+  },
+  {
+   "n": 139,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "scan_lens_ca_mm": 45.7,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0
+   },
+   "failed": [
+    "R6"
+   ],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277818,
+    "transmission": 0.9549136911688834,
+    "exit_defocus_waves": 8.360093538461546,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 597.0
+   }
+  },
+  {
+   "n": 140,
+   "stage": "search",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.4048000000000003,
+    "scan_lens_f_mm": 60.0,
+    "tube_lens_ca_mm": 45.7,
+    "scan_half_angle_deg": 2.968281270400704,
+    "galvo_separation_mm": 3.0,
+    "galvo_to_scan_lens_mm": 60.0,
+    "relay_spacing_mm": 285.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 232.30000000000004,
+    "pupil_walk_pct": 2.5844958158277835,
+    "transmission": 0.954742621866472,
+    "exit_defocus_waves": 0.0,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 570.0
+   }
+  },
+  {
+   "n": 141,
+   "stage": "verification",
+   "changes": {
+    "beam_diameter_galvo_mm": 4.787999999999999,
+    "tube_lens_f_mm": 200.0,
+    "galvo_separation_mm": 8.259375,
+    "relay_spacing_mm": 275.0,
+    "tube_to_objective_mm": 200.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.7999999999999998,
+    "fov_full_um": 275.06394032362596,
+    "pupil_walk_pct": 4.260505622803616,
+    "transmission": 0.9415596081598534,
+    "exit_defocus_waves": 1.0197035523654777e-14,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 550.0
+   }
+  },
+  {
+   "n": 142,
+   "stage": "verification",
+   "changes": {
+    "beam_diameter_galvo_mm": 3.8304,
+    "tube_lens_f_mm": 250.0,
+    "scan_half_angle_deg": 2.616819593663872,
+    "galvo_separation_mm": 6.50625,
+    "relay_spacing_mm": 325.0,
+    "tube_to_objective_mm": 250.0
+   },
+   "failed": [],
+   "metrics": {
+    "na_margin": 0.383,
+    "pupil_fill": 0.8,
+    "fov_full_um": 230.3476601712647,
+    "pupil_walk_pct": 4.391520111238208,
+    "transmission": 0.9480498527035658,
+    "exit_defocus_waves": 8.157628418923826e-15,
+    "pupil_conjugate_shift_mm": 0.0,
+    "telecentricity_mrad": 0.0,
+    "relay_length_mm": 650.0
+   }
+  }
+ ],
+ "evaluations": 142,
+ "reproducible": true,
+ "semantic_sha256": "1e9e17412ff93231fa1fbde60942c13206b826f05df8e24b8c880e28777eab63",
+ "result_sha256": "1db01d4e5d2477a448c1ef72767521a796185377f021087478d895769cdf311a"
+}

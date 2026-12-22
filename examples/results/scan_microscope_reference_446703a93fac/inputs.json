@@ -1,0 +1,20 @@
+{
+  "engine": "scan_microscope",
+  "inputs": {
+    "beam_diameter_galvo_mm": 5.0,
+    "galvo_separation_mm": 8.0,
+    "max_walk_pct": 10.0,
+    "min_fov_um": 200.0,
+    "min_transmission": 0.75,
+    "n_medium": 1.333,
+    "objective_NA": 0.95,
+    "objective_magnification": 25.0,
+    "scan_half_angle_deg": 2.5,
+    "scan_lens_ca_mm": 22.0,
+    "scan_lens_f_mm": 75.0,
+    "tube_lens_ca_mm": 45.0,
+    "tube_lens_f_mm": 225.0,
+    "tube_reference_mm": 210.0,
+    "wavelength_nm": 1300.0
+  }
+}

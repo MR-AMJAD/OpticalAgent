@@ -1,0 +1,17 @@
+{
+  "core_version": "0.9.0",
+  "engine": "scan_tolerance",
+  "engine_source_sha256": "a2ffc549a55c983e8e478a428d767ea730298ff68b42c467b60a3b717ba66939",
+  "files": {
+    "inputs.json": "af6b305e1c4a4814e9750eca1f3f5a65883831f22ab9a8b3d1200719307c19c7",
+    "outputs.json": "f32c6e476f2e60d2b2e97d3460171d501419cb294829ec77f42f5d6f2bf28414"
+  },
+  "inputs_digest": "034c8b827e2df9fd047d8038918e528101c98f60ac3276e7a0392ee405734966",
+  "origin": "public-core",
+  "outputs_digest": "9bb6d228a1d8e975167adb481481dce8273d24a50adab50edf955ac1d17f2149",
+  "package": "opticalagent",
+  "package_version": "0.9.0",
+  "platform": "Windows",
+  "python": "3.12.4",
+  "schema": "opticalagent.run/1"
+}

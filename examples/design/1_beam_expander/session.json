@@ -1,0 +1,293 @@
+{
+  "budget": 10000,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.4"
+  },
+  "error": null,
+  "events": [
+    {
+      "event": "interpreted",
+      "provider": "deterministic",
+      "spec_digest": "873821a58729008178a082f65acf0cccfc96a5fb30604067fe0695cdc2617973"
+    },
+    {
+      "event": "confirm",
+      "spec_digest": "873821a58729008178a082f65acf0cccfc96a5fb30604067fe0695cdc2617973"
+    },
+    {
+      "event": "executed",
+      "result_digest": "1552085198466971047988f305638ed88d9043f50c9c6818a694685bb6d938a2",
+      "status": "feasible"
+    }
+  ],
+  "package_version": "0.9.0",
+  "provider": "deterministic",
+  "result": {
+    "budget": 10000,
+    "calculated": {
+      "beam_diameter_at_L2_mm": [
+        12.000028664404093,
+        "mm"
+      ],
+      "f1_mm": [
+        -20.0,
+        "mm"
+      ],
+      "f2_mm": [
+        80.0,
+        "mm"
+      ],
+      "input_rayleigh_range_mm": [
+        6862.702398618481,
+        "mm"
+      ],
+      "lens_spacing_mm": [
+        60.0,
+        "mm"
+      ],
+      "magnification": [
+        4.0,
+        ""
+      ],
+      "output_diameter_mm": [
+        12.000028664404093,
+        "mm"
+      ],
+      "output_waist_mm": [
+        6.0,
+        "mm"
+      ]
+    },
+    "candidates": [
+      {
+        "diameter_error_pct": 0.0002388700341082739,
+        "f1_mm": -20.0,
+        "f2_mm": 80.0,
+        "feasible": true,
+        "kind": "galilean",
+        "length_mm": 60.0,
+        "max_clip_loss": 0.0006868206061354696,
+        "output_diameter_mm": 12.000028664404093,
+        "rank": 1,
+        "reasons": [],
+        "spacing_mm": 60.0
+      },
+      {
+        "diameter_error_pct": 0.0003732341775419812,
+        "f1_mm": -25.0,
+        "f2_mm": 100.0,
+        "feasible": true,
+        "kind": "galilean",
+        "length_mm": 75.0,
+        "max_clip_loss": 0.0006868340491117045,
+        "output_diameter_mm": 12.000044788101304,
+        "rank": 2,
+        "reasons": [],
+        "spacing_mm": 75.0
+      },
+      {
+        "diameter_error_pct": 0.0005374567743521297,
+        "f1_mm": -30.0,
+        "f2_mm": 120.0,
+        "feasible": true,
+        "kind": "galilean",
+        "length_mm": 90.0,
+        "max_clip_loss": 0.0006868504796751915,
+        "output_diameter_mm": 12.000064494812921,
+        "rank": 3,
+        "reasons": [],
+        "spacing_mm": 90.0
+      },
+      {
+        "diameter_error_pct": 0.0006635264636623006,
+        "f1_mm": 20.0,
+        "f2_mm": 80.0,
+        "feasible": true,
+        "kind": "keplerian",
+        "length_mm": 100.0,
+        "max_clip_loss": 0.0006868630932305175,
+        "output_diameter_mm": 12.00007962317564,
+        "rank": 4,
+        "reasons": [],
+        "spacing_mm": 100.0
+      },
+      {
+        "diameter_error_pct": 0.0010367581646741897,
+        "f1_mm": 25.0,
+        "f2_mm": 100.0,
+        "feasible": true,
+        "kind": "keplerian",
+        "length_mm": 125.0,
+        "max_clip_loss": 0.0006869004369780924,
+        "output_diameter_mm": 12.000124410979762,
+        "rank": 5,
+        "reasons": [],
+        "spacing_mm": 125.0
+      }
+    ],
+    "checks": [
+      {
+        "limit": "<= 2",
+        "limit_origin": "assumption (tolerance)",
+        "name": "output_diameter_error_pct",
+        "pass": true,
+        "unit": "%",
+        "value": 0.0002388700341082739
+      },
+      {
+        "limit": "<= 0.001",
+        "limit_origin": "engine default",
+        "name": "max_clip_loss",
+        "pass": true,
+        "unit": "",
+        "value": 0.0006868206061354696
+      }
+    ],
+    "engine": "beam_expander",
+    "evaluations": 21,
+    "exhaustive": true,
+    "method": "screen library pairs by afocal magnification, evaluate each by q-parameter propagation",
+    "origin": "public-core",
+    "reasons": [],
+    "references": [
+      "Kogelnik and Li, Appl. Opt. 5, 1550 (1966)"
+    ],
+    "result_digest": "1552085198466971047988f305638ed88d9043f50c9c6818a694685bb6d938a2",
+    "selected": {
+      "beam_diameter_at_L2_mm": 12.000028664404093,
+      "clip_loss_L1": 2.8679750088880877e-13,
+      "clip_loss_L2": 0.0006868206061354696,
+      "diameter_error_rel": 2.388700341082739e-06,
+      "exit_curvature_per_mm": 1.99057648518208e-08,
+      "f1_mm": -20.0,
+      "f2_mm": 80.0,
+      "feasible": true,
+      "kind": "galilean",
+      "length_mm": 60.0,
+      "magnification": 4.0,
+      "output_diameter_mm": 12.000028664404093,
+      "reasons": [],
+      "spacing_mm": 60.0,
+      "verification": {
+        "afocal_C_element": 0.0,
+        "matrix_max_abs_diff": 6.938893903907228e-18,
+        "output_waist_distance_mm": -240.00000000555568,
+        "output_waist_mm": 6.0,
+        "w_L1_q_vs_closed_form_rel": 0.0
+      }
+    },
+    "spec_digest": "873821a58729008178a082f65acf0cccfc96a5fb30604067fe0695cdc2617973",
+    "status": "feasible",
+    "validity": [
+      "TEM00 Gaussian beam (M2 = 1)",
+      "thin lenses, paraxial propagation",
+      "lens focal lengths and apertures from a synthetic reference library, not a vendor catalogue"
+    ],
+    "verification": {
+      "checks": [
+        {
+          "engine": 12.000028664404093,
+          "independent": 12.000028664404093,
+          "name": "output diameter: engine vs ABCD-matrix q transform",
+          "pass": true,
+          "rel_diff": 0.0
+        },
+        {
+          "name": "afocal condition |C| of the two-lens matrix",
+          "pass": true,
+          "value": 0.0
+        },
+        {
+          "gaussian": 4.000009554801364,
+          "geometric": 4.0,
+          "name": "geometric magnification |f2/f1| vs diameter ratio",
+          "pass": true,
+          "rel_diff": 2.388700341082739e-06
+        },
+        {
+          "engine_pair": [
+            -20.0,
+            80.0
+          ],
+          "name": "registered beam_expander engine selects the same pair",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "schema": "opticalagent.design_session/1",
+  "spec": {
+    "ambiguities": [],
+    "convention_dependent": {
+      "input_diameter_mm": 3.0,
+      "output_diameter_mm": 12.0
+    },
+    "conversions": [],
+    "infeasible": [],
+    "items": {
+      "input_diameter_mm": {
+        "name": "input_diameter_mm",
+        "note": "radius/diameter not stated; see size_convention",
+        "source": "stated: '3 mm'",
+        "status": "requirement",
+        "unit": "mm",
+        "value": 3.0
+      },
+      "kinds": {
+        "name": "kinds",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": [
+          "keplerian",
+          "galilean"
+        ]
+      },
+      "output_diameter_mm": {
+        "name": "output_diameter_mm",
+        "note": "radius/diameter not stated; see size_convention",
+        "source": "stated: '12 mm'",
+        "status": "requirement",
+        "unit": "mm",
+        "value": 12.0
+      },
+      "size_convention": {
+        "name": "size_convention",
+        "note": "",
+        "source": "convention: beam sizes stated without 'radius' or 'diameter' are read as 1/e2 diameters",
+        "status": "assumption",
+        "unit": "",
+        "value": "1/e2 diameter"
+      },
+      "tolerance_rel": {
+        "name": "tolerance_rel",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": 0.02
+      },
+      "wavelength_nm": {
+        "name": "wavelength_nm",
+        "note": "",
+        "source": "stated: '1030 nm'",
+        "status": "requirement",
+        "unit": "nm",
+        "value": 1030.0
+      }
+    },
+    "missing": [],
+    "refused": [],
+    "task": "beam_expander",
+    "task_candidates": [
+      "beam_expander"
+    ],
+    "text": "Design a Gaussian beam expander for a 1030 nm laser with a 3 mm input beam and a 12 mm output beam.",
+    "unsupported": []
+  },
+  "state": "completed",
+  "text": "Design a Gaussian beam expander for a 1030 nm laser with a 3 mm input beam and a 12 mm output beam."
+}

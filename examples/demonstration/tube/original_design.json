@@ -1,0 +1,13 @@
+{
+ "wavelength_nm": 1064.0,
+ "input_diameter_mm": 2.0,
+ "f1_mm": 50.0,
+ "f2_mm": 200.0,
+ "spacing_mm": 254.0,
+ "lens1_diameter_mm": 12.7,
+ "lens2_diameter_mm": 19.05,
+ "edge1_mm": 4.0,
+ "edge2_mm": 4.0,
+ "wall_mm": 5.0,
+ "tube_wall_mm": 2.5
+}

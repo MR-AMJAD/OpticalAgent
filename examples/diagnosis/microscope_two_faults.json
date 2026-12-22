@@ -1,0 +1,163 @@
+{
+ "kind": "scan",
+ "design": {
+  "wavelength_nm": 1300.0,
+  "objective_NA": 0.95,
+  "objective_magnification": 25.0,
+  "tube_reference_mm": 210.0,
+  "n_medium": 1.333,
+  "beam_diameter_galvo_mm": 4.25,
+  "scan_lens_f_mm": 75.0,
+  "tube_lens_f_mm": 225.0,
+  "scan_lens_ca_mm": 15.0,
+  "tube_lens_ca_mm": 30.0,
+  "scan_half_angle_deg": 2.5,
+  "galvo_separation_mm": 14.0,
+  "galvo_to_scan_lens_mm": 75.0,
+  "relay_spacing_mm": 312.0,
+  "tube_to_objective_mm": 225.0
+ },
+ "adjustable": {
+  "beam_diameter_galvo_mm": {
+   "min": 1,
+   "max": 8
+  },
+  "scan_lens_f_mm": {
+   "values": [
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    225.0,
+    250.0,
+    300.0
+   ]
+  },
+  "tube_lens_f_mm": {
+   "values": [
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    225.0,
+    250.0,
+    300.0
+   ]
+  },
+  "scan_lens_ca_mm": {
+   "values": [
+    5.0,
+    7.5,
+    11.4,
+    15.0,
+    22.9,
+    30.0,
+    45.7
+   ]
+  },
+  "tube_lens_ca_mm": {
+   "values": [
+    5.0,
+    7.5,
+    11.4,
+    15.0,
+    22.9,
+    30.0,
+    45.7
+   ]
+  },
+  "scan_half_angle_deg": {
+   "min": 0.5,
+   "max": 8
+  },
+  "galvo_separation_mm": {
+   "min": 3,
+   "max": 25
+  },
+  "galvo_to_scan_lens_mm": {
+   "min": 10,
+   "max": 400
+  },
+  "relay_spacing_mm": {
+   "min": 50,
+   "max": 700
+  },
+  "tube_to_objective_mm": {
+   "min": 10,
+   "max": 400
+  }
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "metric": "na_margin",
+   "min": 0.001,
+   "max": null,
+   "units": ""
+  },
+  {
+   "id": "R2",
+   "metric": "pupil_fill",
+   "min": 0.75,
+   "max": 0.85,
+   "units": ""
+  },
+  {
+   "id": "R3",
+   "metric": "fov_full_um",
+   "min": 230,
+   "max": null,
+   "units": "um"
+  },
+  {
+   "id": "R4",
+   "metric": "pupil_walk_pct",
+   "min": null,
+   "max": 5,
+   "units": "%"
+  },
+  {
+   "id": "R5",
+   "metric": "transmission",
+   "min": 0.94,
+   "max": null,
+   "units": ""
+  },
+  {
+   "id": "R6",
+   "metric": "exit_defocus_waves",
+   "min": null,
+   "max": 0.25,
+   "units": "waves"
+  },
+  {
+   "id": "R7",
+   "metric": "pupil_conjugate_shift_mm",
+   "min": null,
+   "max": 10,
+   "units": "mm"
+  },
+  {
+   "id": "R8",
+   "metric": "telecentricity_mrad",
+   "min": null,
+   "max": 5,
+   "units": "mrad"
+  },
+  {
+   "id": "R9",
+   "metric": "relay_length_mm",
+   "min": null,
+   "max": 670,
+   "units": "mm"
+  }
+ ]
+}

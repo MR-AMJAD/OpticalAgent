@@ -1,0 +1,7 @@
+kind,manufacturer,part_number,description,source_url,retrieved,efl_mm,bfl_mm,diameter_mm,clear_aperture_mm,center_thickness_mm,edge_thickness_mm,radii_mm,glasses,design_wavelengths_nm,coating_type,coating_range_nm,efl_tolerance_rel,damage_threshold,gdd_fs2,accepts_diameter_mm,thread_depth_mm,length_mm
+plano_concave,Thorlabs,LC1715-C,,https://www.thorlabs.com/n-bk7-plano-concave-lenses-ar-coating-1050---1700-nm,,,,,,,,,,,,,,,,,,
+plano_convex,Thorlabs,LA1131-C,,https://www.thorlabs.com/n-bk7-plano-convex-lenses-ar-coating-1050---1700-nm,,,,,,,,,,,,,,,,,,
+plano_convex,Thorlabs,LA1951-C,,https://www.thorlabs.com/n-bk7-plano-convex-lenses-ar-coating-1050---1700-nm,,,,,,,,,,,,,,,,,,
+plano_convex,Thorlabs,LA1509-C,,https://www.thorlabs.com/n-bk7-plano-convex-lenses-ar-coating-1050---1700-nm,,,,,,,,,,,,,,,,,,
+plano_convex,Thorlabs,LA1708-C,,https://www.thorlabs.com/n-bk7-plano-convex-lenses-ar-coating-1050---1700-nm,,,,,,,,,,,,,,,,,,
+mounting_tube,Thorlabs,SM1L40,,https://www.thorlabs.com/1-inch-lens-tubes,,,,,,,,,,,,,,,,,,

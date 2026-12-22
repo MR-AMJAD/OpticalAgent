@@ -1,0 +1,2 @@
+{"engine": "beam_expander", "description": "Synthetic reference: 1030 nm, 3 mm to 12 mm (1/e^2) expander from the generic lens library",
+ "inputs": {"wavelength_nm": 1030, "input_diameter_mm": 3.0, "output_diameter_mm": 12.0, "tolerance_rel": 0.02}}

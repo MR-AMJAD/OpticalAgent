@@ -1,0 +1,1 @@
+Design a 4x beam expander at 1064 nm with a 2 mm input beam, minimum clipping, and a maximum optical length of 300 mm.

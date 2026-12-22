@@ -1,0 +1,2538 @@
+{
+ "schema": "opticalagent.redesign/2",
+ "kind": "expander",
+ "status": "corrected",
+ "statement": "A verified correction meets every requirement inside the stated bounds.",
+ "case": {
+  "kind": "expander",
+  "design": {
+   "wavelength_nm": 1064.0,
+   "input_diameter_mm": 2.0,
+   "f1_mm": 50.0,
+   "f2_mm": 200.0,
+   "spacing_mm": 256.0,
+   "ca1_mm": 7.5,
+   "ca2_mm": 11.4
+  },
+  "requirements": [
+   {
+    "id": "R1",
+    "metric": "magnification",
+    "min": 3.8,
+    "max": 4.2,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R2",
+    "metric": "output_diameter_mm",
+    "min": 7.5,
+    "max": 8.5,
+    "units": "mm",
+    "hard": true
+   },
+   {
+    "id": "R3",
+    "metric": "defocus_waves",
+    "min": null,
+    "max": 0.25,
+    "units": "waves",
+    "hard": true
+   },
+   {
+    "id": "R4",
+    "metric": "divergence_mrad",
+    "min": null,
+    "max": 0.11,
+    "units": "mrad",
+    "hard": true
+   },
+   {
+    "id": "R5",
+    "metric": "clip_loss_max",
+    "min": null,
+    "max": 0.001,
+    "units": "",
+    "hard": true
+   },
+   {
+    "id": "R6",
+    "metric": "length_mm",
+    "min": null,
+    "max": 280.0,
+    "units": "mm",
+    "hard": true
+   }
+  ],
+  "adjustable": {
+   "input_diameter_mm": {
+    "min": 0.5,
+    "max": 8.0
+   },
+   "f1_mm": {
+    "values": [
+     -50.0,
+     -25.0,
+     20.0,
+     25.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     75.0,
+     100.0,
+     125.0,
+     150.0,
+     200.0,
+     250.0,
+     300.0
+    ]
+   },
+   "f2_mm": {
+    "values": [
+     20.0,
+     25.0,
+     30.0,
+     40.0,
+     50.0,
+     60.0,
+     75.0,
+     100.0,
+     125.0,
+     150.0,
+     200.0,
+     250.0,
+     300.0
+    ]
+   },
+   "spacing_mm": {
+    "min": 5.0,
+    "max": 900.0
+   },
+   "ca1_mm": {
+    "values": [
+     5.0,
+     7.5,
+     11.4,
+     15.0,
+     22.9,
+     30.0,
+     45.7
+    ]
+   },
+   "ca2_mm": {
+    "values": [
+     5.0,
+     7.5,
+     11.4,
+     15.0,
+     22.9,
+     30.0,
+     45.7
+    ]
+   }
+  }
+ },
+ "case_sha256": "28f4a8ce83b10fdc94dc00bf6a0ca2a525ef2bbf427ed048488eec6654656953",
+ "settings": {
+  "max_evaluations": 300,
+  "alternatives": 3,
+  "relax": true,
+  "ranking": "fewest_changes"
+ },
+ "diagnosis": {
+  "schema": "opticalagent.diagnosis/2",
+  "kind": "expander",
+  "status": "identified",
+  "design": {
+   "wavelength_nm": 1064.0,
+   "input_diameter_mm": 2.0,
+   "f1_mm": 50.0,
+   "f2_mm": 200.0,
+   "spacing_mm": 256.0,
+   "ca1_mm": 7.5,
+   "ca2_mm": 11.4
+  },
+  "valid": true,
+  "engine_errors": [],
+  "metrics": {
+   "magnification": 4.0,
+   "output_diameter_mm": 8.24182439196104,
+   "defocus_waves": 1.1655178930382812,
+   "divergence_mrad": 0.6074478545904951,
+   "clip_loss_max": 0.02178740875074819,
+   "length_mm": 256.0
+  },
+  "details": {
+   "clip_loss_lens1": 6.101936677605324e-13,
+   "clip_loss_lens2": 0.02178740875074819,
+   "afocal_spacing_mm": 250.0
+  },
+  "failed": [
+   "R3",
+   "R4",
+   "R5"
+  ],
+  "not_evaluable": [],
+  "findings": {
+   "contradictory_specifications": [],
+   "demonstrated_violations": [
+    {
+     "requirement": "R3",
+     "metric": "defocus_waves",
+     "value": 1.1655178930382812,
+     "min": null,
+     "max": 0.25,
+     "unit": "waves",
+     "relative": 3.662071572153125,
+     "direction": "above"
+    },
+    {
+     "requirement": "R4",
+     "metric": "divergence_mrad",
+     "value": 0.6074478545904951,
+     "min": null,
+     "max": 0.11,
+     "unit": "mrad",
+     "relative": 4.5222532235499555,
+     "direction": "above"
+    },
+    {
+     "requirement": "R5",
+     "metric": "clip_loss_max",
+     "value": 0.02178740875074819,
+     "min": null,
+     "max": 0.001,
+     "unit": "",
+     "relative": 20.787408750748188,
+     "direction": "above"
+    }
+   ],
+   "supported_root_causes": [
+    {
+     "id": "C1",
+     "cause": "aperture_undersized",
+     "title": "Lens 2 is too small for the beam",
+     "parameters": [
+      "ca2_mm"
+     ],
+     "evidence": 1.5087149635002992,
+     "certainty": "identified",
+     "explains": [
+      "R5"
+     ]
+    },
+    {
+     "id": "C2",
+     "cause": "relay_spacing_error",
+     "title": "Lens spacing departs from the afocal spacing",
+     "parameters": [
+      "spacing_mm"
+     ],
+     "evidence": 3.0,
+     "certainty": "identified",
+     "explains": [
+      "R3",
+      "R4"
+     ]
+    }
+   ],
+   "possible_contributing_factors": [],
+   "unresolved_causes": [],
+   "compensating_adjustments": []
+  },
+  "margins": [
+   {
+    "id": "R5",
+    "metric": "clip_loss_max",
+    "unit": "",
+    "value": 0.02178740875074819,
+    "nearest_limit": "max",
+    "limit": 0.001,
+    "absolute_margin": -0.02078740875074819,
+    "normalized_margin": -20.787408750748188,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R4",
+    "metric": "divergence_mrad",
+    "unit": "mrad",
+    "value": 0.6074478545904951,
+    "nearest_limit": "max",
+    "limit": 0.11,
+    "absolute_margin": -0.4974478545904951,
+    "normalized_margin": -4.5222532235499555,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R3",
+    "metric": "defocus_waves",
+    "unit": "waves",
+    "value": 1.1655178930382812,
+    "nearest_limit": "max",
+    "limit": 0.25,
+    "absolute_margin": -0.9155178930382812,
+    "normalized_margin": -3.662071572153125,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R6",
+    "metric": "length_mm",
+    "unit": "mm",
+    "value": 256.0,
+    "nearest_limit": "max",
+    "limit": 280.0,
+    "absolute_margin": 24.0,
+    "normalized_margin": 0.08571428571428572,
+    "normalized_by": "the limit",
+    "applicable": true
+   },
+   {
+    "id": "R2",
+    "metric": "output_diameter_mm",
+    "unit": "mm",
+    "value": 8.24182439196104,
+    "nearest_limit": "max",
+    "limit": 8.5,
+    "absolute_margin": 0.2581756080389592,
+    "normalized_margin": 0.5163512160779185,
+    "normalized_by": "half of the allowed range",
+    "applicable": true
+   },
+   {
+    "id": "R1",
+    "metric": "magnification",
+    "unit": "",
+    "value": 4.0,
+    "nearest_limit": "max",
+    "limit": 4.2,
+    "absolute_margin": 0.20000000000000018,
+    "normalized_margin": 1.0,
+    "normalized_by": "half of the allowed range",
+    "applicable": true
+   }
+  ],
+  "diagnoses": [
+   {
+    "requirement": "R3",
+    "metric": "defocus_waves",
+    "required": {
+     "min": null,
+     "max": 0.25,
+     "unit": "waves"
+    },
+    "calculated": {
+     "value": 1.1655178930382812,
+     "unit": "waves"
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 0.25,
+     "absolute": 0.9155178930382812,
+     "relative": 3.662071572153125,
+     "unit": "waves"
+    },
+    "symptom": "wavefront sag of the output beam at its 1/e2 radius (afocality)",
+    "root_cause_supported": true,
+    "causes": [
+     "C2"
+    ],
+    "explanation": "Wavefront sag of the output beam at its 1/e2 radius (afocality): 1.166 waves, required <= 0.25 waves. A spacing error leaves the output beam converging or diverging; its curvature is about error / f2^2 and the wavefront sag grows with the square of the beam radius. Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +6 mm instead of 0. Test: changing spacing_mm from 256 mm to 250 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "aperture_undersized",
+        "relay_spacing_error"
+       ],
+       "titles": [
+        "Lens 2 is too small for the beam",
+        "Lens spacing departs from the afocal spacing"
+       ],
+       "changes": {
+        "ca2_mm": {
+         "from": 11.4,
+         "to": 22.9,
+         "unit": "mm"
+        },
+        "spacing_mm": {
+         "from": 256.0,
+         "to": 250.0,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R3",
+        "R4",
+        "R5"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R3": {
+         "metric": "defocus_waves",
+         "before": 1.1655178930382812,
+         "after": 0.0033689293561090057
+        },
+        "R4": {
+         "metric": "divergence_mrad",
+         "before": 0.6074478545904951,
+         "after": 0.08467042972488834
+        },
+        "R5": {
+         "metric": "clip_loss_max",
+         "before": 0.02178740875074819,
+         "after": 7.692207498303993e-08
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "ca2_mm": {
+        "from": 11.4,
+        "to": 22.9,
+        "unit": "mm"
+       },
+       "spacing_mm": {
+        "from": 256.0,
+        "to": 250.0,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "The input waist is at lens 1."
+    ]
+   },
+   {
+    "requirement": "R4",
+    "metric": "divergence_mrad",
+    "required": {
+     "min": null,
+     "max": 0.11,
+     "unit": "mrad"
+    },
+    "calculated": {
+     "value": 0.6074478545904951,
+     "unit": "mrad"
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 0.11,
+     "absolute": 0.4974478545904951,
+     "relative": 4.5222532235499555,
+     "unit": "mrad"
+    },
+    "symptom": "far-field half angle of the output beam",
+    "root_cause_supported": true,
+    "causes": [
+     "C2"
+    ],
+    "explanation": "Far-field half angle of the output beam: 0.6074 mrad, required <= 0.11 mrad. The far-field angle is lambda / (pi w0): it grows when the output waist is smaller, through a smaller beam or a residual curvature. Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +6 mm instead of 0. Test: changing spacing_mm from 256 mm to 250 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "aperture_undersized",
+        "relay_spacing_error"
+       ],
+       "titles": [
+        "Lens 2 is too small for the beam",
+        "Lens spacing departs from the afocal spacing"
+       ],
+       "changes": {
+        "ca2_mm": {
+         "from": 11.4,
+         "to": 22.9,
+         "unit": "mm"
+        },
+        "spacing_mm": {
+         "from": 256.0,
+         "to": 250.0,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R3",
+        "R4",
+        "R5"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R3": {
+         "metric": "defocus_waves",
+         "before": 1.1655178930382812,
+         "after": 0.0033689293561090057
+        },
+        "R4": {
+         "metric": "divergence_mrad",
+         "before": 0.6074478545904951,
+         "after": 0.08467042972488834
+        },
+        "R5": {
+         "metric": "clip_loss_max",
+         "before": 0.02178740875074819,
+         "after": 7.692207498303993e-08
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "ca2_mm": {
+        "from": 11.4,
+        "to": 22.9,
+        "unit": "mm"
+       },
+       "spacing_mm": {
+        "from": 256.0,
+        "to": 250.0,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "The input waist is at lens 1."
+    ]
+   },
+   {
+    "requirement": "R5",
+    "metric": "clip_loss_max",
+    "required": {
+     "min": null,
+     "max": 0.001,
+     "unit": ""
+    },
+    "calculated": {
+     "value": 0.02178740875074819,
+     "unit": ""
+    },
+    "violation": {
+     "direction": "above",
+     "limit": 0.001,
+     "absolute": 0.02078740875074819,
+     "relative": 20.787408750748188,
+     "unit": ""
+    },
+    "symptom": "largest power fraction blocked by one lens aperture",
+    "root_cause_supported": true,
+    "causes": [
+     "C1"
+    ],
+    "explanation": "Largest power fraction blocked by one lens aperture: 0.02179, required <= 0.001. A centred aperture of radius a blocks exp(-2 a^2 / w^2) of a Gaussian beam of radius w. Lens 2 is too small for the beam. Test: changing ca2_mm from 11.4 mm to 22.9 mm together with the other causes restores every failed requirement in the recalculation. Basis: ordered by the power that this lens blocks.",
+    "evidence": {
+     "controlled_changes": [
+      {
+       "causes": [
+        "aperture_undersized",
+        "relay_spacing_error"
+       ],
+       "titles": [
+        "Lens 2 is too small for the beam",
+        "Lens spacing departs from the afocal spacing"
+       ],
+       "changes": {
+        "ca2_mm": {
+         "from": 11.4,
+         "to": 22.9,
+         "unit": "mm"
+        },
+        "spacing_mm": {
+         "from": 256.0,
+         "to": 250.0,
+         "unit": "mm"
+        }
+       },
+       "allowed": true,
+       "not_allowed_because": [],
+       "sufficient": true,
+       "restores": [
+        "R3",
+        "R4",
+        "R5"
+       ],
+       "breaks": [],
+       "still_failed": [],
+       "metrics": {
+        "R3": {
+         "metric": "defocus_waves",
+         "before": 1.1655178930382812,
+         "after": 0.0033689293561090057
+        },
+        "R4": {
+         "metric": "divergence_mrad",
+         "before": 0.6074478545904951,
+         "after": 0.08467042972488834
+        },
+        "R5": {
+         "metric": "clip_loss_max",
+         "before": 0.02178740875074819,
+         "after": 7.692207498303993e-08
+        }
+       },
+       "engine_errors": []
+      }
+     ],
+     "sensitivities": [],
+     "limits": []
+    },
+    "corrective_parameters": [
+     {
+      "changes": {
+       "ca2_mm": {
+        "from": 11.4,
+        "to": 22.9,
+        "unit": "mm"
+       },
+       "spacing_mm": {
+        "from": 256.0,
+        "to": 250.0,
+        "unit": "mm"
+       }
+      },
+      "sufficient": true,
+      "allowed": true,
+      "breaks": []
+     }
+    ],
+    "assumptions": [
+     "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+     "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+     "The input waist is at lens 1."
+    ]
+   }
+  ],
+  "root_causes": [
+   {
+    "id": "C1",
+    "cause": "aperture_undersized",
+    "title": "Lens 2 is too small for the beam",
+    "parameters": [
+     "ca2_mm"
+    ],
+    "evidence": 1.5087149635002992,
+    "basis": "ordered by the power that this lens blocks",
+    "departure": null,
+    "certainty": "identified",
+    "explains": [
+     "R5"
+    ],
+    "explanation": "Lens 2 is too small for the beam. Test: changing ca2_mm from 11.4 mm to 22.9 mm together with the other causes restores every failed requirement in the recalculation. Basis: ordered by the power that this lens blocks."
+   },
+   {
+    "id": "C2",
+    "cause": "relay_spacing_error",
+    "title": "Lens spacing departs from the afocal spacing",
+    "parameters": [
+     "spacing_mm"
+    ],
+    "evidence": 3.0,
+    "basis": "an afocal pair needs spacing = f1 + f2",
+    "departure": {
+     "quantity": "spacing_mm - (f1_mm + f2_mm)",
+     "value": 6.0,
+     "expected": 0.0,
+     "unit": "mm"
+    },
+    "certainty": "identified",
+    "explains": [
+     "R3",
+     "R4"
+    ],
+    "explanation": "Lens spacing departs from the afocal spacing. spacing_mm - (f1_mm + f2_mm) is +6 mm instead of 0. Test: changing spacing_mm from 256 mm to 250 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal pair needs spacing = f1 + f2."
+   }
+  ],
+  "alternative_explanations": [],
+  "limits": [],
+  "partial_changes": [],
+  "corrective_candidates": [
+   {
+    "causes": [
+     "aperture_undersized",
+     "relay_spacing_error"
+    ],
+    "titles": [
+     "Lens 2 is too small for the beam",
+     "Lens spacing departs from the afocal spacing"
+    ],
+    "changes": {
+     "ca2_mm": {
+      "from": 11.4,
+      "to": 22.9,
+      "unit": "mm"
+     },
+     "spacing_mm": {
+      "from": 256.0,
+      "to": 250.0,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": true,
+    "restores": [
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "breaks": [],
+    "still_failed": [],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 1.1655178930382812,
+      "after": 0.0033689293561090057
+     },
+     "R4": {
+      "metric": "divergence_mrad",
+      "before": 0.6074478545904951,
+      "after": 0.08467042972488834
+     },
+     "R5": {
+      "metric": "clip_loss_max",
+      "before": 0.02178740875074819,
+      "after": 7.692207498303993e-08
+     }
+    },
+    "engine_errors": []
+   }
+  ],
+  "departures_without_effect": [],
+  "tested_causes": [
+   {
+    "causes": [
+     "relay_spacing_error"
+    ],
+    "titles": [
+     "Lens spacing departs from the afocal spacing"
+    ],
+    "changes": {
+     "spacing_mm": {
+      "from": 256.0,
+      "to": 250.0,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R3",
+     "R4"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R5"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 1.1655178930382812,
+      "after": 0.0033689293561090057
+     },
+     "R4": {
+      "metric": "divergence_mrad",
+      "before": 0.6074478545904951,
+      "after": 0.08467042972488834
+     },
+     "R5": {
+      "metric": "clip_loss_max",
+      "before": 0.02178740875074819,
+      "after": 0.017258834866697253
+     }
+    },
+    "engine_errors": [],
+    "evidence": 3.0,
+    "basis": "an afocal pair needs spacing = f1 + f2"
+   },
+   {
+    "causes": [
+     "aperture_undersized"
+    ],
+    "titles": [
+     "Lens 2 is too small for the beam"
+    ],
+    "changes": {
+     "ca2_mm": {
+      "from": 11.4,
+      "to": 22.9,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [
+     "R5"
+    ],
+    "breaks": [],
+    "still_failed": [
+     "R3",
+     "R4"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 1.1655178930382812,
+      "after": 1.1655178930382812
+     },
+     "R4": {
+      "metric": "divergence_mrad",
+      "before": 0.6074478545904951,
+      "after": 0.6074478545904951
+     },
+     "R5": {
+      "metric": "clip_loss_max",
+      "before": 0.02178740875074819,
+      "after": 1.969635572082453e-07
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.5087149635002992,
+    "basis": "ordered by the power that this lens blocks"
+   },
+   {
+    "causes": [
+     "aperture_undersized"
+    ],
+    "titles": [
+     "Lens 1 is too small for the beam"
+    ],
+    "changes": {
+     "ca1_mm": {
+      "from": 7.5,
+      "to": 11.4,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [],
+    "breaks": [],
+    "still_failed": [
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 1.1655178930382812,
+      "after": 1.1655178930382812
+     },
+     "R4": {
+      "metric": "divergence_mrad",
+      "before": 0.6074478545904951,
+      "after": 0.6074478545904951
+     },
+     "R5": {
+      "metric": "clip_loss_max",
+      "before": 0.02178740875074819,
+      "after": 0.02178740875074819
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.500000000000244,
+    "basis": "ordered by the power that this lens blocks"
+   },
+   {
+    "causes": [
+     "beam_diameter_error"
+    ],
+    "titles": [
+     "Input beam has the wrong diameter"
+    ],
+    "changes": {
+     "input_diameter_mm": {
+      "from": 2.0,
+      "to": 1.9413177518810245,
+      "unit": "mm"
+     }
+    },
+    "allowed": true,
+    "not_allowed_because": [],
+    "sufficient": false,
+    "restores": [],
+    "breaks": [],
+    "still_failed": [
+     "R3",
+     "R4",
+     "R5"
+    ],
+    "metrics": {
+     "R3": {
+      "metric": "defocus_waves",
+      "before": 1.1655178930382812,
+      "after": 1.0985866048630109
+     },
+     "R4": {
+      "metric": "divergence_mrad",
+      "before": 0.6074478545904951,
+      "after": 0.5905328981638037
+     },
+     "R5": {
+      "metric": "clip_loss_max",
+      "before": 0.02178740875074819,
+      "after": 0.017231389577492203
+     }
+    },
+    "engine_errors": [],
+    "evidence": 1.1,
+    "basis": "no requirement singles out the beam; it is the change of a single parameter, a different lens also needs a different spacing"
+   }
+  ],
+  "sensitivities": [],
+  "assumptions": [
+   "Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.",
+   "Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.",
+   "The input waist is at lens 1."
+  ],
+  "search_complete": true,
+  "evaluations": 28
+ },
+ "recommended": {
+  "design": {
+   "wavelength_nm": 1064.0,
+   "input_diameter_mm": 2.0,
+   "f1_mm": 50.0,
+   "f2_mm": 200.0,
+   "spacing_mm": 250.0,
+   "ca1_mm": 7.5,
+   "ca2_mm": 15.0
+  },
+  "changes": {
+   "spacing_mm": {
+    "from": 256.0,
+    "to": 250.0,
+    "unit": "mm",
+    "kind": "adjusted value"
+   },
+   "ca2_mm": {
+    "from": 11.4,
+    "to": 15.0,
+    "unit": "mm",
+    "kind": "exchanged part"
+   }
+  },
+  "basis": "diagnosis",
+  "verification": {
+   "requirements": [
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "min": 3.8,
+     "max": 4.2,
+     "unit": "",
+     "value": 4.0,
+     "met": true,
+     "margin": 1.0
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "min": 7.5,
+     "max": 8.5,
+     "unit": "mm",
+     "value": 8.001792069697837,
+     "met": true,
+     "margin": 0.9964158606043263
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "min": null,
+     "max": 0.25,
+     "unit": "waves",
+     "value": 0.0033689293561090057,
+     "met": true,
+     "margin": 0.986524282575564
+    },
+    {
+     "id": "R4",
+     "metric": "divergence_mrad",
+     "min": null,
+     "max": 0.11,
+     "unit": "mrad",
+     "value": 0.08467042972488834,
+     "met": true,
+     "margin": 0.23026882068283333
+    },
+    {
+     "id": "R5",
+     "metric": "clip_loss_max",
+     "min": null,
+     "max": 0.001,
+     "unit": "",
+     "value": 0.0008866139197317302,
+     "met": true,
+     "margin": 0.11338608026826982
+    },
+    {
+     "id": "R6",
+     "metric": "length_mm",
+     "min": null,
+     "max": 280.0,
+     "unit": "mm",
+     "value": 250.0,
+     "met": true,
+     "margin": 0.10714285714285714
+    }
+   ],
+   "margins": [
+    {
+     "id": "R6",
+     "metric": "length_mm",
+     "unit": "mm",
+     "value": 250.0,
+     "nearest_limit": "max",
+     "limit": 280.0,
+     "absolute_margin": 30.0,
+     "normalized_margin": 0.10714285714285714,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R5",
+     "metric": "clip_loss_max",
+     "unit": "",
+     "value": 0.0008866139197317302,
+     "nearest_limit": "max",
+     "limit": 0.001,
+     "absolute_margin": 0.00011338608026826983,
+     "normalized_margin": 0.11338608026826982,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R4",
+     "metric": "divergence_mrad",
+     "unit": "mrad",
+     "value": 0.08467042972488834,
+     "nearest_limit": "max",
+     "limit": 0.11,
+     "absolute_margin": 0.025329570275111665,
+     "normalized_margin": 0.23026882068283333,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "unit": "waves",
+     "value": 0.0033689293561090057,
+     "nearest_limit": "max",
+     "limit": 0.25,
+     "absolute_margin": 0.246631070643891,
+     "normalized_margin": 0.986524282575564,
+     "normalized_by": "the limit",
+     "applicable": true
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "unit": "mm",
+     "value": 8.001792069697837,
+     "nearest_limit": "max",
+     "limit": 8.5,
+     "absolute_margin": 0.49820793030216315,
+     "normalized_margin": 0.9964158606043263,
+     "normalized_by": "half of the allowed range",
+     "applicable": true
+    },
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "unit": "",
+     "value": 4.0,
+     "nearest_limit": "max",
+     "limit": 4.2,
+     "absolute_margin": 0.20000000000000018,
+     "normalized_margin": 1.0,
+     "normalized_by": "half of the allowed range",
+     "applicable": true
+    }
+   ],
+   "violated": [],
+   "not_evaluable": [],
+   "bounds_and_fixed": [],
+   "engine_errors": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.0008866139197317302,
+    "length_mm": 250.0
+   },
+   "second_monte_carlo": null,
+   "ok": true
+  },
+  "performance": [
+   {
+    "id": "R1",
+    "metric": "magnification",
+    "unit": "",
+    "before": 4.0,
+    "after": 4.0,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R2",
+    "metric": "output_diameter_mm",
+    "unit": "mm",
+    "before": 8.24182439196104,
+    "after": 8.001792069697837,
+    "met_before": true,
+    "met_after": true
+   },
+   {
+    "id": "R3",
+    "metric": "defocus_waves",
+    "unit": "waves",
+    "before": 1.1655178930382812,
+    "after": 0.0033689293561090057,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R4",
+    "metric": "divergence_mrad",
+    "unit": "mrad",
+    "before": 0.6074478545904951,
+    "after": 0.08467042972488834,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R5",
+    "metric": "clip_loss_max",
+    "unit": "",
+    "before": 0.02178740875074819,
+    "after": 0.0008866139197317302,
+    "met_before": false,
+    "met_after": true
+   },
+   {
+    "id": "R6",
+    "metric": "length_mm",
+    "unit": "mm",
+    "before": 256.0,
+    "after": 250.0,
+    "met_before": true,
+    "met_after": true
+   }
+  ],
+  "changed_parameters": 2,
+  "exchanged_parts": 1,
+  "smallest_margin": {
+   "id": "R6",
+   "metric": "length_mm",
+   "margin": 0.10714285714285714
+  },
+  "nominal_feasibility": true,
+  "manufacturing": {
+   "state": "not assessed",
+   "yield": null,
+   "wilson95": null,
+   "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+  },
+  "unmet_preferences": [],
+  "notes": []
+ },
+ "alternatives": [
+  {
+   "design": {
+    "wavelength_nm": 1064.0,
+    "input_diameter_mm": 2.0,
+    "f1_mm": -50.0,
+    "f2_mm": 200.0,
+    "spacing_mm": 150.0,
+    "ca1_mm": 7.5,
+    "ca2_mm": 15.0
+   },
+   "changes": {
+    "f1_mm": {
+     "from": 50.0,
+     "to": -50.0,
+     "unit": "mm",
+     "kind": "exchanged part"
+    },
+    "spacing_mm": {
+     "from": 256.0,
+     "to": 150.0,
+     "unit": "mm",
+     "kind": "adjusted value"
+    },
+    "ca2_mm": {
+     "from": 11.4,
+     "to": 15.0,
+     "unit": "mm",
+     "kind": "exchanged part"
+    }
+   },
+   "basis": "further solution",
+   "verification": {
+    "requirements": [
+     {
+      "id": "R1",
+      "metric": "magnification",
+      "min": 3.8,
+      "max": 4.2,
+      "unit": "",
+      "value": 4.0,
+      "met": true,
+      "margin": 1.0
+     },
+     {
+      "id": "R2",
+      "metric": "output_diameter_mm",
+      "min": 7.5,
+      "max": 8.5,
+      "unit": "mm",
+      "value": 8.000645191333291,
+      "met": true,
+      "margin": 0.998709617333418
+     },
+     {
+      "id": "R3",
+      "metric": "defocus_waves",
+      "min": null,
+      "max": 0.25,
+      "unit": "waves",
+      "value": 0.002021357613661739,
+      "met": true,
+      "margin": 0.9919145695453531
+     },
+     {
+      "id": "R4",
+      "metric": "divergence_mrad",
+      "min": null,
+      "max": 0.11,
+      "unit": "mrad",
+      "value": 0.08467042972488831,
+      "met": true,
+      "margin": 0.23026882068283358
+     },
+     {
+      "id": "R5",
+      "metric": "clip_loss_max",
+      "min": null,
+      "max": 0.001,
+      "unit": "",
+      "value": 0.000884829124027471,
+      "met": true,
+      "margin": 0.11517087597252905
+     },
+     {
+      "id": "R6",
+      "metric": "length_mm",
+      "min": null,
+      "max": 280.0,
+      "unit": "mm",
+      "value": 150.0,
+      "met": true,
+      "margin": 0.4642857142857143
+     }
+    ],
+    "margins": [
+     {
+      "id": "R5",
+      "metric": "clip_loss_max",
+      "unit": "",
+      "value": 0.000884829124027471,
+      "nearest_limit": "max",
+      "limit": 0.001,
+      "absolute_margin": 0.00011517087597252905,
+      "normalized_margin": 0.11517087597252905,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R4",
+      "metric": "divergence_mrad",
+      "unit": "mrad",
+      "value": 0.08467042972488831,
+      "nearest_limit": "max",
+      "limit": 0.11,
+      "absolute_margin": 0.025329570275111693,
+      "normalized_margin": 0.23026882068283358,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R6",
+      "metric": "length_mm",
+      "unit": "mm",
+      "value": 150.0,
+      "nearest_limit": "max",
+      "limit": 280.0,
+      "absolute_margin": 130.0,
+      "normalized_margin": 0.4642857142857143,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R3",
+      "metric": "defocus_waves",
+      "unit": "waves",
+      "value": 0.002021357613661739,
+      "nearest_limit": "max",
+      "limit": 0.25,
+      "absolute_margin": 0.24797864238633827,
+      "normalized_margin": 0.9919145695453531,
+      "normalized_by": "the limit",
+      "applicable": true
+     },
+     {
+      "id": "R2",
+      "metric": "output_diameter_mm",
+      "unit": "mm",
+      "value": 8.000645191333291,
+      "nearest_limit": "max",
+      "limit": 8.5,
+      "absolute_margin": 0.499354808666709,
+      "normalized_margin": 0.998709617333418,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     },
+     {
+      "id": "R1",
+      "metric": "magnification",
+      "unit": "",
+      "value": 4.0,
+      "nearest_limit": "max",
+      "limit": 4.2,
+      "absolute_margin": 0.20000000000000018,
+      "normalized_margin": 1.0,
+      "normalized_by": "half of the allowed range",
+      "applicable": true
+     }
+    ],
+    "violated": [],
+    "not_evaluable": [],
+    "bounds_and_fixed": [],
+    "engine_errors": [],
+    "metrics": {
+     "magnification": 4.0,
+     "output_diameter_mm": 8.000645191333291,
+     "defocus_waves": 0.002021357613661739,
+     "divergence_mrad": 0.08467042972488831,
+     "clip_loss_max": 0.000884829124027471,
+     "length_mm": 150.0
+    },
+    "second_monte_carlo": null,
+    "ok": true
+   },
+   "performance": [
+    {
+     "id": "R1",
+     "metric": "magnification",
+     "unit": "",
+     "before": 4.0,
+     "after": 4.0,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R2",
+     "metric": "output_diameter_mm",
+     "unit": "mm",
+     "before": 8.24182439196104,
+     "after": 8.000645191333291,
+     "met_before": true,
+     "met_after": true
+    },
+    {
+     "id": "R3",
+     "metric": "defocus_waves",
+     "unit": "waves",
+     "before": 1.1655178930382812,
+     "after": 0.002021357613661739,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R4",
+     "metric": "divergence_mrad",
+     "unit": "mrad",
+     "before": 0.6074478545904951,
+     "after": 0.08467042972488831,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R5",
+     "metric": "clip_loss_max",
+     "unit": "",
+     "before": 0.02178740875074819,
+     "after": 0.000884829124027471,
+     "met_before": false,
+     "met_after": true
+    },
+    {
+     "id": "R6",
+     "metric": "length_mm",
+     "unit": "mm",
+     "before": 256.0,
+     "after": 150.0,
+     "met_before": true,
+     "met_after": true
+    }
+   ],
+   "changed_parameters": 3,
+   "exchanged_parts": 2,
+   "smallest_margin": {
+    "id": "R5",
+    "metric": "clip_loss_max",
+    "margin": 0.11517087597252905
+   },
+   "nominal_feasibility": true,
+   "manufacturing": {
+    "state": "not assessed",
+    "yield": null,
+    "wilson95": null,
+    "basis": "no manufacturing tolerances are part of this case; the margins are distances of the nominal design to its limits"
+   },
+   "unmet_preferences": [],
+   "notes": [],
+   "trade_offs": [
+    "3 instead of 2 changed parameters",
+    "2 instead of 1 exchanged parts",
+    "more margin in R6 length_mm: 150 mm instead of 250 mm"
+   ]
+  }
+ ],
+ "relaxed_alternatives": [],
+ "unresolved": [],
+ "limits": [],
+ "search": {
+  "ended_by": "solution found",
+  "infeasibility_proven": false
+ },
+ "original_outside_bounds": [],
+ "rejected_by_verification": [],
+ "stopped_by": null,
+ "trace": [
+  {
+   "n": 1,
+   "stage": "diagnosis",
+   "changes": {},
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 0.02178740875074819,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 2,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.017258834866697253,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 3,
+   "stage": "diagnosis",
+   "changes": {
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 0.0013271869431678853,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 4,
+   "stage": "diagnosis",
+   "changes": {
+    "ca2_mm": 22.9
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 1.969635572082453e-07,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 5,
+   "stage": "diagnosis",
+   "changes": {
+    "ca2_mm": 30.0
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 3.1026186721899734e-12,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 6,
+   "stage": "diagnosis",
+   "changes": {
+    "ca2_mm": 45.7
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 6.101936677605324e-13,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 7,
+   "stage": "diagnosis",
+   "changes": {
+    "ca1_mm": 11.4
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 0.02178740875074819,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 8,
+   "stage": "diagnosis",
+   "changes": {
+    "ca1_mm": 15.0
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 0.02178740875074819,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 9,
+   "stage": "diagnosis",
+   "changes": {
+    "ca1_mm": 22.9
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 0.02178740875074819,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 10,
+   "stage": "diagnosis",
+   "changes": {
+    "ca1_mm": 30.0
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 0.02178740875074819,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 11,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 0.017231389577492203,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 12,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca2_mm": 22.9
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 7.692207498303993e-08,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 13,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca2_mm": 30.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 6.179284365615889e-13,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 14,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.0008866139197317302,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 15,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 11.4
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.017258834866697253,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 16,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 15.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.017258834866697253,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 17,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 22.9
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.017258834866697253,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 18,
+   "stage": "diagnosis",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 30.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.017258834866697253,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 19,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9995520829128706,
+    "spacing_mm": 250.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.0000016057568,
+    "defocus_waves": 0.003370438864217872,
+    "divergence_mrad": 0.08468939663881497,
+    "clip_loss_max": 0.017227499398370438,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 20,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "spacing_mm": 250.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.767230523703478,
+    "defocus_waves": 0.0035756799878639534,
+    "divergence_mrad": 0.08722985162305096,
+    "clip_loss_max": 0.013456222920972774,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 21,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 0.0008841743622097385,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 22,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca2_mm": 22.9
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 7.642967233377972e-08,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 23,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca2_mm": 30.0
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 6.111554251151677e-13,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 24,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca2_mm": 45.7
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 1.0860851849204348e-13,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 25,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca1_mm": 11.4
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 0.017231389577492203,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 26,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca1_mm": 15.0
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 0.017231389577492203,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 27,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca1_mm": 22.9
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 0.017231389577492203,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 28,
+   "stage": "diagnosis",
+   "changes": {
+    "input_diameter_mm": 1.9413177518810245,
+    "ca1_mm": 30.0
+   },
+   "failed": [
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000223996631469,
+    "defocus_waves": 1.0985866048630109,
+    "divergence_mrad": 0.5905328981638037,
+    "clip_loss_max": 0.017231389577492203,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 29,
+   "stage": "verification",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.0008866139197317302,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 30,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 2.16,
+    "spacing_mm": 250.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R2",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.641422644917084,
+    "defocus_waves": 0.002888313919843774,
+    "divergence_mrad": 0.07839854604156325,
+    "clip_loss_max": 0.0024147031950858423,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 31,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.84,
+    "spacing_mm": 250.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R2"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.3623012943070965,
+    "defocus_waves": 0.003980304059672851,
+    "divergence_mrad": 0.09203307578792208,
+    "clip_loss_max": 0.0002480079078653819,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 32,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 270.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.801900253208885,
+    "defocus_waves": 4.140432167051093,
+    "divergence_mrad": 2.00350977039614,
+    "clip_loss_max": 0.0030021048567381078,
+    "length_mm": 270.0
+   }
+  },
+  {
+   "n": 33,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 230.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.20168533351057,
+    "defocus_waves": 3.3815989976119707,
+    "divergence_mrad": 2.000645113307488,
+    "clip_loss_max": 0.000170548098989367,
+    "length_mm": 230.0
+   }
+  },
+  {
+   "n": 34,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 11.4,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.0008866139197317302,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 35,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 5.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 0.0008866139197317302,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 36,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 3.0664340184271687e-32,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 37,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 2.10375,
+    "spacing_mm": 250.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.416539825131773,
+    "defocus_waves": 0.0030448341199759044,
+    "divergence_mrad": 0.08049476385016127,
+    "clip_loss_max": 2.4647404254051266e-26,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 38,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 2.584101058319348e-14,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 39,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 0.010940188389754918,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 40,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "spacing_mm": 250.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.587102551070051,
+    "defocus_waves": 0.0037476645269845735,
+    "divergence_mrad": 0.08930302410008,
+    "clip_loss_max": 0.0004026797912831572,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 41,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.8146904739218455,
+    "defocus_waves": 1.0485566697187425,
+    "divergence_mrad": 0.5776007647149327,
+    "clip_loss_max": 0.0006307081280303832,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 42,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 4.659393884399614e-29,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 43,
+   "stage": "alternatives",
+   "changes": {
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.24182439196104,
+    "defocus_waves": 1.1655178930382812,
+    "divergence_mrad": 0.6074478545904951,
+    "clip_loss_max": 1.9703540809290488e-27,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 44,
+   "stage": "alternatives",
+   "changes": {
+    "spacing_mm": 250.0,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.001792069697837,
+    "defocus_waves": 0.0033689293561090057,
+    "divergence_mrad": 0.08467042972488834,
+    "clip_loss_max": 6.101936677605324e-13,
+    "length_mm": 250.0
+   }
+  },
+  {
+   "n": 45,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 2.988497644261584e-32,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 46,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 2.10375,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.415554369504749,
+    "defocus_waves": 0.001826900471983836,
+    "divergence_mrad": 0.08049476385016124,
+    "clip_loss_max": 2.4309354398615763e-26,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 47,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 2.584101058319348e-14,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 48,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 0.010922676250067579,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 49,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 7.585756985519858,
+    "defocus_waves": 0.002248598716187687,
+    "divergence_mrad": 0.08930302410007997,
+    "clip_loss_max": 0.00040156448857320813,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 50,
+   "stage": "alternatives",
+   "changes": {
+    "input_diameter_mm": 1.89625,
+    "f1_mm": -50.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R4",
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 11.606491080563703,
+    "defocus_waves": 27.408481188045805,
+    "divergence_mrad": 10.050622686848776,
+    "clip_loss_max": 0.035419474233259654,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 51,
+   "stage": "alternatives",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.000884829124027471,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 52,
+   "stage": "alternatives",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 4.573053194727695e-29,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 53,
+   "stage": "alternatives",
+   "changes": {
+    "f1_mm": -50.0,
+    "ca1_mm": 45.7,
+    "ca2_mm": 45.7
+   },
+   "failed": [
+    "R2",
+    "R3",
+    "R4"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 12.241228259775403,
+    "defocus_waves": 30.48882616371497,
+    "divergence_mrad": 10.600424184722355,
+    "clip_loss_max": 7.836285364130209e-13,
+    "length_mm": 256.0
+   }
+  },
+  {
+   "n": 54,
+   "stage": "alternatives",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca2_mm": 45.7
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 6.101936677605324e-13,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 55,
+   "stage": "alternatives",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0
+   },
+   "failed": [
+    "R5"
+   ],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.017238758856646257,
+    "length_mm": 150.0
+   }
+  },
+  {
+   "n": 56,
+   "stage": "verification",
+   "changes": {
+    "f1_mm": -50.0,
+    "spacing_mm": 150.0,
+    "ca2_mm": 15.0
+   },
+   "failed": [],
+   "metrics": {
+    "magnification": 4.0,
+    "output_diameter_mm": 8.000645191333291,
+    "defocus_waves": 0.002021357613661739,
+    "divergence_mrad": 0.08467042972488831,
+    "clip_loss_max": 0.000884829124027471,
+    "length_mm": 150.0
+   }
+  }
+ ],
+ "evaluations": 56,
+ "reproducible": true,
+ "semantic_sha256": "0eccdef74e90f2e9f29d52d33e241842e4298af1d52e1d23e0de65efce1c959f",
+ "result_sha256": "e3a9ce0c82d73190889e435ac0a884e64a1936e15a8a1dbd79949e4a3dc8d1e5"
+}

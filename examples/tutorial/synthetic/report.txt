@@ -1,0 +1,88 @@
+BEAM EXPANDER SELECTION
+
+Request: 4x at 1064 nm, input beam 2 mm, at most 300 mm long, configuration any, ranking balanced
+Components: Invented demonstration components: nothing here can be bought.
+Assumed: beam sizes are 1/e^2 intensity diameters
+Assumed: the length limit is applied to the distance between the outer lens surfaces
+Assumed: ideal beam, M^2 = 1
+Assumed: a magnification within 5 % of the request is accepted
+Assumed: at most 0.1 % of the power may be lost at the two clear apertures together
+Assumed: lenses without an antireflection coating are rejected
+
+Outcome: at least one pair meets every checked requirement.
+Recommended: syn:Synthetic/SYN-PCV-24-48-NIR + syn:Synthetic/SYN-PCX-24-192-L1064
+It has the lowest weighted sum of penalties among 12 pairs that meet every checked requirement. Same ranking score: syn:Synthetic/SYN-PCV-24-48-NIR + syn:Synthetic/SYN-PCX-24-192-NIR.
+
+Meets every checked requirement (12):
+1. syn:Synthetic/SYN-PCV-24-48-NIR + syn:Synthetic/SYN-PCX-24-192-L1064
+   galilean, M = +4.000, air gap 140.2 mm, length 145.9 mm, output beam 8.00 mm, clipping 4.7e-07, check: verified
+   lens 1: f = -48.00 mm (calculated: stated at 1064 nm, scaled with the index of N-BK7)
+   lens 2: f = 192.00 mm (calculated: stated at 1064 nm, scaled with the index of N-BK7)
+   lens 1: beam 2.08 mm, clear aperture 21.6 mm (stated)
+   lens 2: beam 8.00 mm, clear aperture 21.6 mm (stated)
+   output half divergence 0.085 mrad, Rayleigh range 47.2 m
+   stated focal length tolerances: magnification 3.92 to 4.08, spacing adjustment +/- 2.4 mm
+   tubes: fits syn:Synthetic/SYN-TUBE-24-260
+   damage, lens 1: no damage threshold in the record
+   damage, lens 2: no damage threshold in the record
+   Suitability for short pulses is not assessed. A coating range alone does not show it. Note: group delay dispersion is missing for syn:Synthetic/SYN-PCV-24-48-NIR and syn:Synthetic/SYN-PCX-24-192-L1064.
+   exact rays: aberration angle at the 1/e^2 radius 0.09 of the diffraction angle
+   missing, lens 1: damage_threshold (unknown), needed for high power, short pulses
+   missing, lens 1: gdd_fs2 (unknown), needed for short pulses
+   missing, lens 2: damage_threshold (unknown), needed for high power, short pulses
+   missing, lens 2: gdd_fs2 (unknown), needed for short pulses
+2. syn:Synthetic/SYN-PCV-24-48-NIR + syn:Synthetic/SYN-PCX-24-192-NIR
+   galilean, M = +4.000, air gap 140.2 mm, length 145.9 mm, output beam 8.00 mm, clipping 4.7e-07, check: verified
+3. syn:Synthetic/SYN-PCV-24-48-NIR + syn:Synthetic/SYN-PCX-36-192-NIR
+   galilean, M = +4.000, air gap 139.6 mm, length 146.3 mm, output beam 8.00 mm, clipping 5.7e-15, check: verified
+4. syn:Synthetic/SYN-PCX-24-48-NIR + syn:Synthetic/SYN-PCX-24-192-L1064
+   keplerian, M = -4.000, air gap 234.8 mm, length 242.7 mm, output beam 8.00 mm, clipping 4.7e-07, check: verified
+   worse: 96.7 mm longer; aberration angle of the edge ray 0.15 instead of 0.09 of the diffraction angle
+   different: Keplerian: inverted beam with a real focus between the lenses, where a pinhole can be placed
+5. syn:Synthetic/SYN-PCX-24-48-NIR + syn:Synthetic/SYN-PCX-24-192-NIR
+   keplerian, M = -4.000, air gap 234.8 mm, length 242.7 mm, output beam 8.00 mm, clipping 4.7e-07, check: verified
+   worse: 96.7 mm longer; aberration angle of the edge ray 0.15 instead of 0.09 of the diffraction angle
+   different: Keplerian: inverted beam with a real focus between the lenses, where a pinhole can be placed
+6. syn:Synthetic/SYN-PCX-24-48-NIR + syn:Synthetic/SYN-PCX-36-192-NIR
+   keplerian, M = -4.000, air gap 234.1 mm, length 243.0 mm, output beam 8.00 mm, clipping 5.7e-15, check: verified
+   worse: 97.1 mm longer; aberration angle of the edge ray 0.15 instead of 0.09 of the diffraction angle
+   different: Keplerian: inverted beam with a real focus between the lenses, where a pinhole can be placed
+   and 6 more
+
+Ranking: sum of the normalised penalties for magnification error, length, clipping, aberration and evidence.
+Weights (equal weights, the default; penalties compare pairs of this result only): magnification 1, length 1, clipping 1, aberration 1, evidence 1
+Penalty times weight, 0 is best:
+   rank   magnification        length      clipping    aberration      evidence       sum
+      1           0.000         0.486         0.000         0.091         0.000     0.577
+      2           0.000         0.486         0.000         0.091         0.000     0.577
+      3           0.000         0.488         0.000         0.091         0.000     0.578
+      4           0.000         0.809         0.000         0.152         0.000     0.960
+      5           0.000         0.809         0.000         0.152         0.000     0.960
+      6           0.000         0.810         0.000         0.151         0.000     0.961
+   magnification: magnification error; a penalty of 1 means the allowed magnification error
+   length: length between the outer surfaces; a penalty of 1 means the length limit; without a limit, the longest pair in the result
+   clipping: summed clipping loss; a penalty of 1 means the clipping limit; a loss below one part per million counts as zero
+   aberration: aberration angle of the exact edge ray; a penalty of 1 means the diffraction angle of the output beam, or more; 0.5 when it is not known
+   evidence: focal lengths taken as stated; a penalty of 1 means both focal lengths taken as stated, none recalculated at this wavelength
+Clipping: 12 pairs lose less than one part per million and count as equal. The lowest calculated loss is 5.7e-15, for syn:Synthetic/SYN-PCV-24-48-NIR + syn:Synthetic/SYN-PCX-36-192-NIR.
+
+Searched: 208 pairs of 19 lenses; 196 outside the magnification tolerance, 12 evaluated, 0 of these rejected.
+
+Nearest other magnifications:
+- syn:Synthetic/SYN-PCV-24-72-NIR + syn:Synthetic/SYN-PCX-24-240-NIR: 3.333x is 16.7 % away from 4x
+- syn:Synthetic/SYN-PCX-24-72-NIR + syn:Synthetic/SYN-PCX-24-240-NIR: 3.333x is 16.7 % away from 4x
+- syn:Synthetic/SYN-PCV-24-30-NIR + syn:Synthetic/SYN-ACH-24-96-NIR: 3.200x is 20.0 % away from 4x
+- syn:Synthetic/SYN-PCV-24-30-NIR + syn:Synthetic/SYN-PCX-24-144-NIR: 4.800x is 20.0 % away from 4x
+- syn:Synthetic/SYN-PCV-24-30-NIR + syn:Synthetic/SYN-PCX-24-96-NIR: 3.200x is 20.0 % away from 4x
+
+Rejected lenses:
+- syn:Synthetic/SYN-PCX-24-192-BARE: coating: no antireflection coating
+- syn:Synthetic/SYN-PCX-24-192-VIS: coating: stated coating range 420 to 680 nm
+- syn:Synthetic/SYN-PCX-24-48-VIS: coating: stated coating range 420 to 680 nm
+
+Conventions and limits:
+- light travels to the right; lengths in mm along the axis from the first surface of lens 1
+- f > 0 converging, f < 0 diverging; M = -f2/f1; M < 0 means an inverted beam (Keplerian), M > 0 an upright one (Galilean)
+- beam sizes are 1/e^2 intensity diameters; the input beam has its waist at the first surface
+- the flat (or flatter) sides of both lenses face each other; the length runs between the outer surfaces
+- first-order optics and Gaussian beams: no statement about aberration correction or diffraction-limited performance

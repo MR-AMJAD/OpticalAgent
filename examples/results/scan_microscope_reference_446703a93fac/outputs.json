@@ -1,0 +1,45 @@
+{
+  "back_aperture_diameter_mm": 15.959999999999999,
+  "beam_diameter_pupil_mm": 15.0,
+  "checks": [
+    {
+      "limit": ">= 0.75",
+      "name": "transmission",
+      "pass": true,
+      "value": 0.8914853184853447
+    },
+    {
+      "limit": "<= 10.0",
+      "name": "pupil_walk_pct",
+      "pass": true,
+      "value": 4.642548692271816
+    },
+    {
+      "limit": ">= 200.0",
+      "name": "fov_full_um",
+      "pass": true,
+      "value": 244.50128028766756
+    }
+  ],
+  "chief_ray_height_corner_mm": 4.630942320541138,
+  "fov_full_um": 244.50128028766756,
+  "lens_margin_mm": {
+    "scan_lens": 3.8690576794588623,
+    "tube_lens": 10.369057679458862
+  },
+  "model": "first-order thin-lens scan relay, independent-aperture Gaussian transmission",
+  "objective_focal_length_mm": 8.4,
+  "pass": true,
+  "pupil_fill": 0.9398496240601504,
+  "pupil_walk_mm": 0.7409507712865819,
+  "pupil_walk_pct": 4.642548692271816,
+  "relay_magnification": 3.0,
+  "scan_half_angle_pupil_deg": 0.8338037204483697,
+  "transmission": {
+    "pupil_centred": 0.8960860368887177,
+    "pupil_worst_corner": 0.8914874790010572,
+    "scan_lens": 0.9999997278010092,
+    "total_worst_corner": 0.8914853184853447,
+    "tube_lens": 0.9999978487031085
+  }
+}

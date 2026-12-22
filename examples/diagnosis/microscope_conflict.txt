@@ -1,0 +1,14 @@
+Diagnosis of a scan design: requirements_conflict
+The requirements conflict: no design inside the stated bounds can meet them.
+Contradictory specification (R2, R5; for any parts): The back aperture blocks the edge of a Gaussian beam: even a centred beam with the smallest allowed pupil fill loses more than the transmission limit permits.
+
+R5 transmission: 0.2509 below the limit (26.7 %)
+  Power fraction through scan lens, tube lens and back aperture in the scan corner: 0.6891, required >= 0.94. Scan lens, tube lens and back aperture each block part of the displaced beam in the scan corner. Conflict: The back aperture blocks the edge of a Gaussian beam: even a centred beam with the smallest allowed pupil fill loses more than the transmission limit permits. Best reachable: 0.7506.
+  Sensitivity (% per %): beam_diameter_galvo_mm -1.31, tube_lens_f_mm -0.93, scan_lens_f_mm +0.93
+
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  Losses of the three apertures are independent.
+  Mirror outlines and lens aberrations are not modelled.
+Evaluations: 61

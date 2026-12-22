@@ -1,0 +1,18 @@
+Diagnosis of a expander_tol design: identified
+The failed requirements are explained by the causes below.
+
+R3 yield: 0.237 below the limit (26.3 %)
+  Fraction of toleranced assemblies inside the defocus and pointing limits: 0.663, required >= 0.9. An assembly passes when its random errors keep defocus and pointing inside their limits. Focal length tolerance is too loose. Test: changing focal_tolerance_rel from 0.02 to 0.01188 restores every failed requirement in the recalculation. Basis: yield with this tolerance acting alone: 66.4 %.
+
+Corrective candidates (recalculated):
+  focal_tolerance_rel 0.02 -> 0.011875: meets all requirements
+  focus_adjusted 0 -> 1: meets all requirements
+  input_diameter_mm 2 -> 1.6 mm: not sufficient
+  input_diameter_mm 2 -> 1.2 mm: meets all requirements
+
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  Independent normal errors, tolerance = 3 sigma.
+  2000 samples with a fixed seed: the yield has a statistical uncertainty, given as a 95 % interval in the engine details.
+Evaluations: 17

@@ -1,0 +1,65 @@
+Redesign of a expander_tube design: corrected
+A verified correction meets every requirement inside the stated bounds.
+Failed requirements of the original design: R3, R7
+Supported cause: Lens spacing departs from the afocal spacing (spacing_mm)
+Supported cause: Cell wall is too thick for the outer diameter (wall_mm)
+
+Recommended correction: 2 changed parameter(s), 0 exchanged part(s)
+  spacing_mm: 254 -> 250 mm (adjusted value)
+  wall_mm: 5 -> 3.325 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 output_diameter_mm (mm)           7.5 to 8.5               8.1618      8.0018 
+  R3 defocus_waves (waves)             <= 0.25                 0.77061!  0.0033689 
+  R4 clip_loss_max                     <= 0.001             0.00016202  0.00011388 
+  R5 buildable                         >= 1                          1           1 
+  R6 tube_length_mm (mm)               <= 280                   264.07      260.07 
+  R7 tube_outer_diameter_mm (mm)       <= 31                     34.25!       30.9 
+  R8 min_beam_clearance_mm (mm)        >= 0.5                   2.4057      2.5245 
+  Smallest margin: R7 tube_outer_diameter_mm, 0.3 %
+
+Alternative 1: 5 changed parameter(s), 0 exchanged part(s)
+  spacing_mm: 254 -> 250 mm (adjusted value)
+  edge1_mm: 4 -> 3.68 mm (adjusted value)
+  edge2_mm: 4 -> 3.68 mm (adjusted value)
+  wall_mm: 5 -> 3.059 mm (adjusted value)
+  tube_wall_mm: 2.5 -> 2.3 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 output_diameter_mm (mm)           7.5 to 8.5               8.1618      8.0018 
+  R3 defocus_waves (waves)             <= 0.25                 0.77061!  0.0033689 
+  R4 clip_loss_max                     <= 0.001             0.00016202  0.00011388 
+  R5 buildable                         >= 1                          1           1 
+  R6 tube_length_mm (mm)               <= 280                   264.07      259.75 
+  R7 tube_outer_diameter_mm (mm)       <= 31                     34.25!     29.968 
+  R8 min_beam_clearance_mm (mm)        >= 0.5                   2.4057      2.5245 
+  Smallest margin: R7 tube_outer_diameter_mm, 3.3 %
+  Trade-off: 5 instead of 2 changed parameters
+  Trade-off: more margin in R7 tube_outer_diameter_mm: 29.97 mm instead of 30.9 mm
+
+Alternative 2: 3 changed parameter(s), 1 exchanged part(s)
+  f1_mm: 50 -> -50 mm (exchanged part)
+  spacing_mm: 254 -> 150 mm (adjusted value)
+  wall_mm: 5 -> 3.0737 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 output_diameter_mm (mm)           7.5 to 8.5               8.1618      8.0006 
+  R3 defocus_waves (waves)             <= 0.25                 0.77061!  0.0020214 
+  R4 clip_loss_max                     <= 0.001             0.00016202  0.00011358 
+  R5 buildable                         >= 1                          1           1 
+  R6 tube_length_mm (mm)               <= 280                   264.07      159.95 
+  R7 tube_outer_diameter_mm (mm)       <= 31                     34.25!     30.398 
+  R8 min_beam_clearance_mm (mm)        >= 0.5                   2.4057      2.5237 
+  Smallest margin: R7 tube_outer_diameter_mm, 1.9 %
+  Trade-off: 3 instead of 2 changed parameters
+  Trade-off: 1 instead of 0 exchanged parts
+  Trade-off: more margin in R6 tube_length_mm: 160 mm instead of 260.1 mm
+
+Calculated designs: diagnosis 6, verification 3, alternatives 15, search 33. Evaluations: 57
+An exclamation mark shows a requirement that is not met. The original design is unchanged.
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  The input waist is at lens 1.
+  Lenses are equi-curved envelopes of index 1.5; the seat covers 1 mm of the lens radius.
+  Threads, stress and thermal effects are not modelled.

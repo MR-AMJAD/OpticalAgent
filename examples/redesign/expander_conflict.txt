@@ -1,0 +1,37 @@
+Redesign of a expander design: infeasible
+The requirements exclude each other or a physical law inside the stated bounds. No correction exists in this model.
+Failed requirements of the original design: R4
+Conflict (R2, R4): Diffraction: a Gaussian beam no wider than the largest allowed output diameter spreads at least by this angle, whatever the lenses are.
+
+Relaxed alternative 1. NOT A CORRECTION: needs R2 output_diameter_mm relaxed from 8.5 mm to 9.678 mm. Your acceptance is required.
+Design: 1 changed parameter(s), 0 exchanged part(s)
+  input_diameter_mm: 2 -> 2.4193 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 output_diameter_mm (mm)           7.5 to 8.5               8.0018      9.6783!
+  R3 defocus_waves (waves)             <= 0.25               0.0033689   0.0023023 
+  R4 divergence_mrad (mrad)            <= 0.07                 0.08467!   0.069995 
+  R5 clip_loss_max                     <= 0.001             7.6922e-08  1.3714e-05 
+  R6 length_mm (mm)                    <= 280                      250         250 
+  Smallest margin: R4 divergence_mrad, 0.0 %
+  Note: input_diameter_mm belongs to the beam that enters the system: another part of the setup must provide the new value.
+
+Relaxed alternative 2. NOT A CORRECTION: needs R4 divergence_mrad relaxed from 0.07 mrad to 0.08113 mrad. Your acceptance is required.
+Design: 1 changed parameter(s), 0 exchanged part(s)
+  input_diameter_mm: 2 -> 2.0872 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 output_diameter_mm (mm)           7.5 to 8.5               8.0018      8.3504 
+  R3 defocus_waves (waves)             <= 0.25               0.0033689   0.0030933 
+  R4 divergence_mrad (mrad)            <= 0.07                 0.08467!   0.081132!
+  R5 clip_loss_max                     <= 0.001             7.6922e-08  2.9355e-07 
+  R6 length_mm (mm)                    <= 280                      250         250 
+  Smallest margin: R6 length_mm, 10.7 %
+  Note: input_diameter_mm belongs to the beam that enters the system: another part of the setup must provide the new value.
+
+Calculated designs: diagnosis 1, relaxed requirement 85. Evaluations: 86
+An exclamation mark shows a requirement that is not met. The original design is unchanged.
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  The input waist is at lens 1.

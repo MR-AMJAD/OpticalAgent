@@ -1,0 +1,43 @@
+Redesign of a expander_tol design: corrected
+A verified correction meets every requirement inside the stated bounds.
+Failed requirements of the original design: R3
+Supported cause: Focal length tolerance is too loose (focal_tolerance_rel)
+
+Recommended correction: 1 changed parameter(s), 0 exchanged part(s)
+  focal_tolerance_rel: 0.02 -> 0.011062 (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 length_mm (mm)                    <= 280                      250         250 
+  R3 yield                             >= 0.9                    0.663!      0.922 
+  Second Monte Carlo (20000 samples, other seed): yield 0.9173, 95 % interval 0.9135 to 0.9211
+  Smallest margin: R2 length_mm, 10.7 %
+
+Alternative 1: 1 changed parameter(s), 0 exchanged part(s)
+  input_diameter_mm: 2 -> 1.2 mm (adjusted value)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 length_mm (mm)                    <= 280                      250         250 
+  R3 yield                             >= 0.9                    0.663!     0.9925 
+  Second Monte Carlo (20000 samples, other seed): yield 0.9915, 95 % interval 0.9901 to 0.9926
+  Smallest margin: R2 length_mm, 10.7 %
+  Note: input_diameter_mm belongs to the beam that enters the system: another part of the setup must provide the new value.
+  Trade-off: more margin in R3 yield: 0.9925 instead of 0.922
+
+Alternative 2: 1 changed parameter(s), 1 exchanged part(s)
+  focus_adjusted: False -> True (exchanged part)
+  requirement                          limit                  before        after
+  R1 magnification                     3.8 to 4.2                    4           4 
+  R2 length_mm (mm)                    <= 280                      250         250 
+  R3 yield                             >= 0.9                    0.663!          1 
+  Second Monte Carlo (20000 samples, other seed): yield 1.0000, 95 % interval 0.9998 to 1.0000
+  Smallest margin: R2 length_mm, 10.7 %
+  Trade-off: 1 instead of 0 exchanged parts
+  Trade-off: more margin in R3 yield: 1 instead of 0.922
+
+Calculated designs: diagnosis 17, search 2, verification 4, alternatives 9. Evaluations: 72
+An exclamation mark shows a requirement that is not met. The original design is unchanged.
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  Independent normal errors, tolerance = 3 sigma.
+  2000 samples with a fixed seed: the yield has a statistical uncertainty, given as a 95 % interval in the engine details.

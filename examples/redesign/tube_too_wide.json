@@ -1,0 +1,162 @@
+{
+ "kind": "expander_tube",
+ "design": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 2.0,
+  "f1_mm": 50.0,
+  "f2_mm": 200.0,
+  "spacing_mm": 254.0,
+  "lens1_diameter_mm": 12.7,
+  "lens2_diameter_mm": 19.05,
+  "edge1_mm": 4.0,
+  "edge2_mm": 4.0,
+  "wall_mm": 5.0,
+  "tube_wall_mm": 2.5
+ },
+ "adjustable": {
+  "input_diameter_mm": {
+   "min": 0.5,
+   "max": 8.0
+  },
+  "f1_mm": {
+   "values": [
+    -50.0,
+    -25.0,
+    20.0,
+    25.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0
+   ]
+  },
+  "f2_mm": {
+   "values": [
+    20.0,
+    25.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0
+   ]
+  },
+  "spacing_mm": {
+   "min": 5,
+   "max": 900
+  },
+  "lens1_diameter_mm": {
+   "values": [
+    12.7,
+    19.05,
+    25.4,
+    38.1,
+    50.8
+   ]
+  },
+  "lens2_diameter_mm": {
+   "values": [
+    12.7,
+    19.05,
+    25.4,
+    38.1,
+    50.8
+   ]
+  },
+  "edge1_mm": {
+   "min": 1.5,
+   "max": 10
+  },
+  "edge2_mm": {
+   "min": 1.5,
+   "max": 10
+  },
+  "wall_mm": {
+   "min": 1.6,
+   "max": 8
+  },
+  "tube_wall_mm": {
+   "min": 1,
+   "max": 8
+  }
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "metric": "magnification",
+   "min": 3.8,
+   "max": 4.2,
+   "units": "",
+   "hard": true
+  },
+  {
+   "id": "R2",
+   "metric": "output_diameter_mm",
+   "min": 7.5,
+   "max": 8.5,
+   "units": "mm",
+   "hard": true
+  },
+  {
+   "id": "R3",
+   "metric": "defocus_waves",
+   "min": null,
+   "max": 0.25,
+   "units": "waves",
+   "hard": true
+  },
+  {
+   "id": "R4",
+   "metric": "clip_loss_max",
+   "min": null,
+   "max": 0.001,
+   "units": "",
+   "hard": true
+  },
+  {
+   "id": "R5",
+   "metric": "buildable",
+   "min": 1,
+   "max": null,
+   "units": "",
+   "hard": true
+  },
+  {
+   "id": "R6",
+   "metric": "tube_length_mm",
+   "min": null,
+   "max": 280,
+   "units": "mm",
+   "hard": true
+  },
+  {
+   "id": "R7",
+   "metric": "tube_outer_diameter_mm",
+   "min": null,
+   "max": 31,
+   "units": "mm",
+   "hard": true
+  },
+  {
+   "id": "R8",
+   "metric": "min_beam_clearance_mm",
+   "min": 0.5,
+   "max": null,
+   "units": "mm",
+   "hard": true
+  }
+ ]
+}

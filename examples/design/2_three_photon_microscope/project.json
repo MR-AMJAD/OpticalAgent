@@ -1,0 +1,186 @@
+{
+  "digest": "8d06e9548926ac2467c660094871068d01596705d9ce107231435b55bf9dc4b0",
+  "engine": "vector_focus + relay_search",
+  "items": [
+    {
+      "name": "wavelength_nm",
+      "source": "stated: '1700 nm'",
+      "status": "requirement",
+      "unit": "nm",
+      "value": 1700.0
+    },
+    {
+      "name": "objective_NA",
+      "source": "stated: 'NA 0.95'",
+      "status": "requirement",
+      "unit": "",
+      "value": 0.95
+    },
+    {
+      "name": "immersion",
+      "source": "stated: 'water'",
+      "status": "requirement",
+      "unit": "",
+      "value": "water"
+    },
+    {
+      "name": "min_fov_um",
+      "source": "stated: '300 \u00b5m'",
+      "status": "requirement",
+      "unit": "um",
+      "value": 300.0
+    },
+    {
+      "name": "objective_magnification",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 25.0
+    },
+    {
+      "name": "tube_reference_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 210.0
+    },
+    {
+      "name": "beam_diameter_galvo_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 5.0
+    },
+    {
+      "name": "scan_half_angle_deg",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "deg",
+      "value": 4.0
+    },
+    {
+      "name": "galvo_separation_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "name": "fill_min",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 0.8
+    },
+    {
+      "name": "fill_max",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 1.2
+    },
+    {
+      "name": "polarization",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": "x"
+    },
+    {
+      "name": "scan_lens_f_mm",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 75.0
+    },
+    {
+      "name": "tube_lens_f_mm",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 200.0
+    },
+    {
+      "name": "relay_magnification",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 2.6666666666666665
+    },
+    {
+      "name": "pupil_fill",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 0.835421888053467
+    },
+    {
+      "name": "fov_full_um",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "um",
+      "value": 440.5389152441156
+    },
+    {
+      "name": "pupil_walk_pct",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "%",
+      "value": 6.609286270611553
+    },
+    {
+      "name": "transmission_worst_corner",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 0.932382367735582
+    },
+    {
+      "name": "psf_3P_fwhm_lateral_um",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "um",
+      "value": 0.6772743716687639
+    },
+    {
+      "name": "psf_3P_fwhm_axial_um",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "um",
+      "value": 2.4129635003899352
+    },
+    {
+      "name": "psf_1P_fwhm_lateral_um",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "um",
+      "value": 1.157831714913372
+    },
+    {
+      "name": "immersion_index",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 1.333
+    },
+    {
+      "name": "pupil_fill_used_for_psf",
+      "source": "engine vector_focus + relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 0.835421888053467
+    }
+  ],
+  "name": "design_three_photon_microscope",
+  "notes": [
+    "request: Design a three-photon microscope with a 1700 nm excitation wavelength, NA 0.95 water immersion objective and a minimum 300 \u00b5m scanning field.",
+    "conversion: 300 um -> 0.3 mm (minimum full scan field)",
+    "commercial verification: not performed (no commercial application was launched)"
+  ],
+  "package_version": "0.9.0",
+  "results": {
+    "result_digest": "de799f671696d8acc2cc10a7a4482b070ba70b5705ccf53411254263fcea01e7",
+    "status": "feasible"
+  },
+  "schema": "opticalagent.project/1"
+}

@@ -1,0 +1,17 @@
+{
+ "wavelength_nm": 1300.0,
+ "objective_NA": 0.95,
+ "objective_magnification": 25.0,
+ "tube_reference_mm": 210.0,
+ "n_medium": 1.333,
+ "beam_diameter_galvo_mm": 4.25,
+ "scan_lens_f_mm": 75.0,
+ "tube_lens_f_mm": 225.0,
+ "scan_lens_ca_mm": 15.0,
+ "tube_lens_ca_mm": 30.0,
+ "scan_half_angle_deg": 2.5,
+ "galvo_separation_mm": 14.0,
+ "galvo_to_scan_lens_mm": 75.0,
+ "relay_spacing_mm": 312.0,
+ "tube_to_objective_mm": 225.0
+}

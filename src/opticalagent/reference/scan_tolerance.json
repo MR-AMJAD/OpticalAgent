@@ -1,0 +1,9 @@
+{
+ "engine": "scan_tolerance",
+ "description": "Monte Carlo yield, synthetic tolerance class (1 % focal, 0.2 mm beam, 0.5 mm spacing) against a tight 4.8 % walk limit",
+ "inputs": {
+  "samples": 2000,
+  "seed": 7,
+  "max_walk_pct": 4.8
+ }
+}

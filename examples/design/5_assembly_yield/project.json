@@ -1,0 +1,108 @@
+{
+  "digest": "d0390efe28f3c81ba0e057f376d7e49f870dbbc654b17b49ee90882487c36caf",
+  "engine": "scan_tolerance",
+  "items": [
+    {
+      "name": "min_transmission",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 0.75
+    },
+    {
+      "name": "max_walk_pct",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "%",
+      "value": 10.0
+    },
+    {
+      "name": "min_fov_um",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "um",
+      "value": 200.0
+    },
+    {
+      "name": "samples",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 2000
+    },
+    {
+      "name": "seed",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 7
+    },
+    {
+      "name": "focal_tolerance_rel",
+      "source": "user input",
+      "status": "requirement",
+      "unit": "",
+      "value": 0.01
+    },
+    {
+      "name": "beam_tolerance_mm",
+      "source": "user input",
+      "status": "requirement",
+      "unit": "mm",
+      "value": 0.2
+    },
+    {
+      "name": "separation_tolerance_mm",
+      "source": "user input",
+      "status": "requirement",
+      "unit": "mm",
+      "value": 0.5
+    },
+    {
+      "name": "yield",
+      "source": "engine scan_tolerance",
+      "status": "calculated",
+      "unit": "",
+      "value": 1.0
+    },
+    {
+      "name": "yield_wilson95_low",
+      "source": "engine scan_tolerance",
+      "status": "calculated",
+      "unit": "",
+      "value": 0.9980829526885622
+    },
+    {
+      "name": "yield_wilson95_high",
+      "source": "engine scan_tolerance",
+      "status": "calculated",
+      "unit": "",
+      "value": 1.0
+    },
+    {
+      "name": "passed",
+      "source": "engine scan_tolerance",
+      "status": "calculated",
+      "unit": "",
+      "value": 2000
+    },
+    {
+      "name": "samples",
+      "source": "engine scan_tolerance",
+      "status": "calculated",
+      "unit": "",
+      "value": 2000
+    }
+  ],
+  "name": "design_assembly_yield",
+  "notes": [
+    "request: Estimate assembly yield for a microscope with specified manufacturing tolerances.",
+    "commercial verification: not performed (no commercial application was launched)"
+  ],
+  "package_version": "0.9.0",
+  "results": {
+    "result_digest": "2fbd39352c525e9d4ed37736e9e67a4e1e5de0b78328929cf9b9afbe8b7a498f",
+    "status": "feasible"
+  },
+  "schema": "opticalagent.project/1"
+}

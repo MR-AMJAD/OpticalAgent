@@ -1,0 +1,113 @@
+{
+  "compensated": false,
+  "failure_counts": {
+    "fov_full_um": 0,
+    "pupil_walk_pct": 86,
+    "transmission": 0
+  },
+  "limits": {
+    "fov_full_um": [
+      200.0,
+      null
+    ],
+    "pupil_walk_pct": [
+      null,
+      4.8
+    ],
+    "transmission": [
+      0.75,
+      null
+    ]
+  },
+  "parameters": [
+    {
+      "distribution": "normal",
+      "name": "scan_lens_f_mm",
+      "nominal": 75.0,
+      "sigma_k": 3.0,
+      "tolerance": 0.75,
+      "unit": "mm"
+    },
+    {
+      "distribution": "normal",
+      "name": "tube_lens_f_mm",
+      "nominal": 225.0,
+      "sigma_k": 3.0,
+      "tolerance": 2.25,
+      "unit": "mm"
+    },
+    {
+      "distribution": "normal",
+      "name": "beam_diameter_galvo_mm",
+      "nominal": 5.0,
+      "sigma_k": 3.0,
+      "tolerance": 0.2,
+      "unit": "mm"
+    },
+    {
+      "distribution": "normal",
+      "name": "galvo_separation_mm",
+      "nominal": 8.0,
+      "sigma_k": 3.0,
+      "tolerance": 0.5,
+      "unit": "mm"
+    }
+  ],
+  "passed": 1914,
+  "recomputed": {
+    "matches_stored": true,
+    "passed": 1914,
+    "yield": 0.957
+  },
+  "samples": 2000,
+  "seed": 7,
+  "sensitivity_top": [
+    {
+      "derivative": 0.5803185865340232,
+      "effect_at_tolerance": 0.2901592932670116,
+      "margin_fraction": 1.8428509578842567,
+      "metric": "pupil_walk_pct",
+      "parameter": "galvo_separation_mm"
+    },
+    {
+      "derivative": -0.061900649849100375,
+      "effect_at_tolerance": -0.04642548738682528,
+      "margin_fraction": 0.29485615620908073,
+      "metric": "pupil_walk_pct",
+      "parameter": "scan_lens_f_mm"
+    },
+    {
+      "derivative": 0.02063354974342562,
+      "effect_at_tolerance": 0.04642548692270765,
+      "margin_fraction": 0.2948561532613908,
+      "metric": "pupil_walk_pct",
+      "parameter": "tube_lens_f_mm"
+    },
+    {
+      "derivative": -0.09458606681747583,
+      "effect_at_tolerance": -0.018917213363495167,
+      "margin_fraction": 0.13370442648050893,
+      "metric": "transmission",
+      "parameter": "beam_diameter_galvo_mm"
+    },
+    {
+      "derivative": -1.0866723677022743,
+      "effect_at_tolerance": -2.445012827330117,
+      "margin_fraction": 0.054942527754818164,
+      "metric": "fov_full_um",
+      "parameter": "tube_lens_f_mm"
+    },
+    {
+      "derivative": 3.260017070497649,
+      "effect_at_tolerance": 2.4450128028732365,
+      "margin_fraction": 0.054942527205241155,
+      "metric": "fov_full_um",
+      "parameter": "scan_lens_f_mm"
+    }
+  ],
+  "wilson95": [
+    0.9471988912448115,
+    0.9650489275125342
+  ],
+  "yield": 0.957
+}

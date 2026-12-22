@@ -1,0 +1,136 @@
+{
+  "digest": "c381d10b894f3cccbe6bce9311fb9de10ff97f1a0f629688101b5f17deedf059",
+  "engine": "relay_search",
+  "items": [
+    {
+      "name": "min_transmission",
+      "source": "stated: '75%'",
+      "status": "requirement",
+      "unit": "",
+      "value": 0.75
+    },
+    {
+      "name": "max_walk_pct",
+      "source": "stated: '10%'",
+      "status": "requirement",
+      "unit": "%",
+      "value": 10.0
+    },
+    {
+      "name": "objective_NA",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 0.95
+    },
+    {
+      "name": "objective_magnification",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 25.0
+    },
+    {
+      "name": "tube_reference_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 210.0
+    },
+    {
+      "name": "beam_diameter_galvo_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 5.0
+    },
+    {
+      "name": "scan_half_angle_deg",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "deg",
+      "value": 2.5
+    },
+    {
+      "name": "galvo_separation_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 8.0
+    },
+    {
+      "name": "fill_min",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 0.8
+    },
+    {
+      "name": "fill_max",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 1.2
+    },
+    {
+      "name": "scan_lens_f_mm",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 75.0
+    },
+    {
+      "name": "tube_lens_f_mm",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 200.0
+    },
+    {
+      "name": "relay_magnification",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 2.6666666666666665
+    },
+    {
+      "name": "pupil_fill",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 0.835421888053467
+    },
+    {
+      "name": "fov_full_um",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "um",
+      "value": 275.063940323626
+    },
+    {
+      "name": "pupil_walk_pct",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "%",
+      "value": 4.1267099486860594
+    },
+    {
+      "name": "transmission_worst_corner",
+      "source": "engine relay_search",
+      "status": "calculated",
+      "unit": "",
+      "value": 0.9398528382924298
+    }
+  ],
+  "name": "design_relay_optimization",
+  "notes": [
+    "request: Optimize a microscope relay for at least 75% transmission while limiting pupil walk to 10%.",
+    "commercial verification: not performed (no commercial application was launched)"
+  ],
+  "package_version": "0.9.0",
+  "results": {
+    "result_digest": "1e314158ce02d46820a738e67364eca167219fa3b7c265f9e3b58bc591e48fe7",
+    "status": "feasible"
+  },
+  "schema": "opticalagent.project/1"
+}

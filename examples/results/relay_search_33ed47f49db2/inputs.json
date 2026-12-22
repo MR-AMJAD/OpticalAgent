@@ -1,0 +1,11 @@
+{
+  "engine": "relay_search",
+  "inputs": {
+    "beam_diameter_galvo_mm": 5.0,
+    "galvo_separation_mm": 8.0,
+    "max_walk_pct": 10.0,
+    "min_fov_um": 200.0,
+    "min_transmission": 0.75,
+    "scan_half_angle_deg": 2.5
+  }
+}

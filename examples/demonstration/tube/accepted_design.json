@@ -1,0 +1,21 @@
+{
+ "kind": "expander_tube",
+ "proposal": "0",
+ "label": "Recommended",
+ "design": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 2.0,
+  "f1_mm": 50.0,
+  "f2_mm": 200.0,
+  "spacing_mm": 250.0,
+  "lens1_diameter_mm": 12.7,
+  "lens2_diameter_mm": 19.05,
+  "edge1_mm": 4.0,
+  "edge2_mm": 4.0,
+  "wall_mm": 3.325,
+  "tube_wall_mm": 2.5
+ },
+ "case_sha256": "371bc07d5e30bc7ec13ea7c8a57ee898bd05c52c221bb145c161a33820339dd4",
+ "result_sha256": "fce3dbadad5fd5f962cc5d9c900c68628db1c48ff0a76a7c9dac920088a00889",
+ "relaxed_requirement": null
+}

@@ -1,0 +1,225 @@
+{
+  "budget": 10000,
+  "environment": {
+    "platform": "Windows",
+    "python": "3.12.4"
+  },
+  "error": null,
+  "events": [
+    {
+      "event": "interpreted",
+      "provider": "deterministic",
+      "spec_digest": "88ecf0e13c59f40d2e199ea80954d6505c258ac15a2c4fbb7a9484a439c3e16a"
+    },
+    {
+      "event": "confirm",
+      "spec_digest": "88ecf0e13c59f40d2e199ea80954d6505c258ac15a2c4fbb7a9484a439c3e16a"
+    },
+    {
+      "event": "executed",
+      "result_digest": "d822e05c2cdcb935dda1764ec9104532b8f1b9a4ba53481ada4e02980fd1e16e",
+      "status": "feasible"
+    }
+  ],
+  "package_version": "0.9.0",
+  "provider": "deterministic",
+  "result": {
+    "budget": 10000,
+    "cad_export": "STEP export not run: CadQuery is not installed (optional dependency)",
+    "calculated": {
+      "bore_diameter_mm": [
+        25.5,
+        "mm"
+      ],
+      "clear_aperture_diameter_mm": [
+        23.4,
+        "mm"
+      ],
+      "length_mm": [
+        10.0,
+        "mm"
+      ],
+      "mass_g": [
+        5.841802534924508,
+        "g"
+      ],
+      "outer_diameter_mm": [
+        30.5,
+        "mm"
+      ],
+      "volume_mm3": [
+        2163.6305684905583,
+        "mm3"
+      ]
+    },
+    "candidates": [
+      {
+        "bore_diameter_mm": 25.5,
+        "clear_aperture_diameter_mm": 23.4,
+        "length_mm": 10.0,
+        "mass_g": 5.841802534924508,
+        "outer_diameter_mm": 30.5,
+        "rank": 1,
+        "valid": true
+      }
+    ],
+    "checks": [
+      {
+        "limit": ">= 1",
+        "limit_origin": "engine default",
+        "name": "wall_under_thread_mm",
+        "pass": true,
+        "unit": "mm",
+        "value": 1.9
+      }
+    ],
+    "engine": "lens_cell",
+    "evaluations": 1,
+    "exhaustive": true,
+    "method": "parametric solid of revolution (Pappus volume), single candidate",
+    "origin": "public-core",
+    "profile_rz_mm": [
+      [
+        11.7,
+        0.0
+      ],
+      [
+        15.25,
+        0.0
+      ],
+      [
+        15.25,
+        10.0
+      ],
+      [
+        13.35,
+        10.0
+      ],
+      [
+        13.35,
+        6.0
+      ],
+      [
+        12.75,
+        6.0
+      ],
+      [
+        12.75,
+        2.0
+      ],
+      [
+        11.7,
+        2.0
+      ]
+    ],
+    "reasons": [],
+    "references": [
+      "Yoder, Opto-Mechanical Systems Design, 4th ed., CRC Press (2015)"
+    ],
+    "result_digest": "d822e05c2cdcb935dda1764ec9104532b8f1b9a4ba53481ada4e02980fd1e16e",
+    "selected": {
+      "bore_diameter_mm": 25.5,
+      "clear_aperture_diameter_mm": 23.4,
+      "length_mm": 10.0,
+      "mass_g": 5.841802534924508,
+      "outer_diameter_mm": 30.5,
+      "rank": 1,
+      "valid": true
+    },
+    "spec_digest": "88ecf0e13c59f40d2e199ea80954d6505c258ac15a2c4fbb7a9484a439c3e16a",
+    "status": "feasible",
+    "validity": [
+      "solid of revolution; retaining-ring thread modelled as a plain counterbore",
+      "no stress, thermal or deformation analysis"
+    ],
+    "verification": {
+      "checks": [
+        {
+          "analytic_mm3": 2163.6305684905583,
+          "name": "volume: Pappus (analytic) vs raster integration",
+          "pass": true,
+          "raster_mm3": 2164.260041556577,
+          "rel_diff": 0.00029093370891776846
+        },
+        {
+          "engine": 30.5,
+          "independent": 30.5,
+          "name": "outer diameter = lens + 2 (clearance + wall)",
+          "pass": true
+        },
+        {
+          "name": "engine wrapper and direct model agree (default clearance, aluminium)",
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  },
+  "schema": "opticalagent.design_session/1",
+  "spec": {
+    "ambiguities": [],
+    "convention_dependent": {},
+    "conversions": [],
+    "infeasible": [],
+    "items": {
+      "lens_diameter_mm": {
+        "name": "lens_diameter_mm",
+        "note": "",
+        "source": "stated: '25.4 mm'",
+        "status": "requirement",
+        "unit": "mm",
+        "value": 25.4
+      },
+      "lens_edge_thickness_mm": {
+        "name": "lens_edge_thickness_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 4.0
+      },
+      "material": {
+        "name": "material",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "",
+        "value": "aluminium"
+      },
+      "radial_clearance_mm": {
+        "name": "radial_clearance_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 0.05
+      },
+      "seat_lip_mm": {
+        "name": "seat_lip_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 1.0
+      },
+      "wall_mm": {
+        "name": "wall_mm",
+        "note": "",
+        "source": "offered default",
+        "status": "assumption",
+        "unit": "mm",
+        "value": 2.5
+      }
+    },
+    "missing": [],
+    "refused": [],
+    "task": "lens_cell",
+    "task_candidates": [
+      "lens_cell"
+    ],
+    "text": "Design a lens cell for a 25.4 mm reference lens.",
+    "unsupported": []
+  },
+  "state": "completed",
+  "text": "Design a lens cell for a 25.4 mm reference lens."
+}

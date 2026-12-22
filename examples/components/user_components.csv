@@ -1,0 +1,4 @@
+kind,manufacturer,part_number,description,source_url,retrieved,efl_mm,bfl_mm,diameter_mm,clear_aperture_mm,center_thickness_mm,edge_thickness_mm,radii_mm,glasses,design_wavelengths_nm,coating_type,coating_range_nm,accepts_diameter_mm,thread_depth_mm,length_mm
+plano_convex,Example Workshop,EW-60,invented example row,,,60,57.88,24,21,3.2,,30.4;plane,N-BK7,1064,broadband,950;1250,,,
+plano_concave,Example Workshop,EW-20N,clear aperture not measured yet,,,-20,-21.33,12,,2,,,N-BK7,1064,uncoated,,,,
+mounting_tube,Example Workshop,EW-T24,invented example row,,,,,,,,,,,,,,24,80,81

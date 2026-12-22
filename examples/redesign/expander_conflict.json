@@ -1,0 +1,130 @@
+{
+ "kind": "expander",
+ "design": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 2.0,
+  "f1_mm": 50.0,
+  "f2_mm": 200.0,
+  "spacing_mm": 250.0,
+  "ca1_mm": 7.5,
+  "ca2_mm": 22.9
+ },
+ "adjustable": {
+  "input_diameter_mm": {
+   "min": 0.5,
+   "max": 8.0
+  },
+  "f1_mm": {
+   "values": [
+    -50.0,
+    -25.0,
+    20.0,
+    25.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0
+   ]
+  },
+  "f2_mm": {
+   "values": [
+    20.0,
+    25.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0
+   ]
+  },
+  "spacing_mm": {
+   "min": 5,
+   "max": 900
+  },
+  "ca1_mm": {
+   "values": [
+    5.0,
+    7.5,
+    11.4,
+    15.0,
+    22.9,
+    30.0,
+    45.7
+   ]
+  },
+  "ca2_mm": {
+   "values": [
+    5.0,
+    7.5,
+    11.4,
+    15.0,
+    22.9,
+    30.0,
+    45.7
+   ]
+  }
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "metric": "magnification",
+   "min": 3.8,
+   "max": 4.2,
+   "units": "",
+   "hard": true
+  },
+  {
+   "id": "R2",
+   "metric": "output_diameter_mm",
+   "min": 7.5,
+   "max": 8.5,
+   "units": "mm",
+   "hard": true
+  },
+  {
+   "id": "R3",
+   "metric": "defocus_waves",
+   "min": null,
+   "max": 0.25,
+   "units": "waves",
+   "hard": true
+  },
+  {
+   "id": "R4",
+   "metric": "divergence_mrad",
+   "min": null,
+   "max": 0.07,
+   "units": "mrad",
+   "hard": true
+  },
+  {
+   "id": "R5",
+   "metric": "clip_loss_max",
+   "min": null,
+   "max": 0.001,
+   "units": "",
+   "hard": true
+  },
+  {
+   "id": "R6",
+   "metric": "length_mm",
+   "min": null,
+   "max": 280,
+   "units": "mm",
+   "hard": true
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+Diagnosis of a beam_focus design: identified
+The failed requirements are explained by the causes below.
+
+R1 spot_diameter_um: 125.3 um above the limit (329.7 %)
+  1/e2 beam diameter in the target plane: 163.3 um, required 30 to 38 um. The beam is smallest at its waist and grows as sqrt(1 + (z / z_R)^2) away from it. Target is not at the beam waist. lens_to_target_mm - lens to waist is +3.993 mm instead of 0. Test: changing lens_to_target_mm from 104 mm to 100 mm restores every failed requirement in the recalculation. Basis: the smallest spot lies at the waist behind the lens.
+  Sensitivity (% per %): lens_to_target_mm +24.9, f_mm -24.9, input_diameter_mm +0.921
+
+Corrective candidates (recalculated):
+  lens_to_target_mm 104 -> 100.007 mm: meets all requirements
+
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  The input beam has its waist at the stated distance before the lens.
+Evaluations: 13

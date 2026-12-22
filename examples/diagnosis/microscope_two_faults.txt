@@ -1,0 +1,24 @@
+Diagnosis of a scan design: identified
+The failed requirements are explained by the causes below.
+
+R4 pupil_walk_pct: 3.124 % above the limit (62.5 %)
+  Beam displacement at the back aperture in the scan corner, over its diameter: 8.124 %, required <= 5 %. A mirror away from the imaged plane moves the beam at the back aperture by magnification x distance x tan(scan angle); a pupil imaging error adds to it. Scan mirrors are too far apart. Test: changing galvo_separation_mm from 14 mm to 8.185 mm together with the other causes restores every failed requirement in the recalculation. Basis: the walk is proportional to the mirror separation.
+  Sensitivity (% per %): tube_lens_f_mm +1.05, scan_half_angle_deg +1, scan_lens_f_mm -1
+
+R5 transmission: 0.001165 below the limit (0.1 %)
+  Power fraction through scan lens, tube lens and back aperture in the scan corner: 0.9388, required >= 0.94. Scan lens, tube lens and back aperture each block part of the displaced beam in the scan corner. Scan mirrors are too far apart. Test: changing galvo_separation_mm from 14 mm to 8.185 mm together with the other causes restores every failed requirement in the recalculation. Basis: the walk is proportional to the mirror separation.
+  Sensitivity (% per %): beam_diameter_galvo_mm -0.372, tube_lens_f_mm -0.358, scan_lens_f_mm +0.333
+
+R6 exit_defocus_waves: 3.455 waves above the limit (1382.1 %)
+  Wavefront sag of the beam at the back aperture (afocality): 3.705 waves, required <= 0.25 waves. The beam at the back aperture is collimated only if scan and tube lens are f_scan + f_tube apart. Relay spacing departs from the afocal spacing. relay_spacing_mm - (scan_lens_f_mm + tube_lens_f_mm) is +12 mm instead of 0. Test: changing relay_spacing_mm from 312 mm to 300 mm together with the other causes restores every failed requirement in the recalculation. Basis: an afocal relay needs scan lens to tube lens = f_scan + f_tube.
+  Sensitivity (% per %): relay_spacing_mm +26, tube_lens_f_mm -18.7, scan_lens_f_mm -8.25
+
+Corrective candidates (recalculated):
+  relay_spacing_mm 312 -> 300 mm, galvo_separation_mm 14 -> 8.18516 mm: meets all requirements
+
+Assumptions:
+  Thin ideal lenses and first-order (paraxial) optics: no aberrations, thickness or dispersion.
+  Gaussian TEM00 beam; clipping losses are power fractions without diffraction behind the aperture.
+  Losses of the three apertures are independent.
+  Mirror outlines and lens aberrations are not modelled.
+Evaluations: 53

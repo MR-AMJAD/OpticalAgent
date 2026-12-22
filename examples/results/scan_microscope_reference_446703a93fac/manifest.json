@@ -1,0 +1,17 @@
+{
+  "core_version": "0.9.0",
+  "engine": "scan_microscope",
+  "engine_source_sha256": "a2ffc549a55c983e8e478a428d767ea730298ff68b42c467b60a3b717ba66939",
+  "files": {
+    "inputs.json": "8e0dca8a45390b22cb867ac53b07d9b11711ddbdb23a3d74d346b59f953186f4",
+    "outputs.json": "12f0469c481aec5913247cebf81fb05404290b20c7ec43a7990f29325c775ff5"
+  },
+  "inputs_digest": "5834591b3e89378fc4c500602ae8ccb3f2924ac02d93b37e12c09a2982bfe3f0",
+  "origin": "public-core",
+  "outputs_digest": "6c4c7b47e78e2072636dd533c1eff4767600740e0e7b68722a1432f53b197a14",
+  "package": "opticalagent",
+  "package_version": "0.9.0",
+  "platform": "Windows",
+  "python": "3.12.4",
+  "schema": "opticalagent.run/1"
+}

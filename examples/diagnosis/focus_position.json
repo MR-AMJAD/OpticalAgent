@@ -1,0 +1,65 @@
+{
+ "kind": "beam_focus",
+ "design": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 4.0,
+  "waist_to_lens_mm": 200.0,
+  "f_mm": 100.0,
+  "lens_to_target_mm": 104.0,
+  "ca_mm": 11.4
+ },
+ "adjustable": {
+  "input_diameter_mm": {
+   "min": 0.5,
+   "max": 10
+  },
+  "f_mm": {
+   "values": [
+    20.0,
+    25.0,
+    30.0,
+    40.0,
+    50.0,
+    60.0,
+    75.0,
+    100.0,
+    125.0,
+    150.0,
+    200.0,
+    250.0,
+    300.0
+   ]
+  },
+  "lens_to_target_mm": {
+   "min": 5,
+   "max": 900
+  },
+  "ca_mm": {
+   "values": [
+    5.0,
+    7.5,
+    11.4,
+    15.0,
+    22.9,
+    30.0,
+    45.7
+   ]
+  }
+ },
+ "requirements": [
+  {
+   "id": "R1",
+   "metric": "spot_diameter_um",
+   "min": 30,
+   "max": 38,
+   "units": "um"
+  },
+  {
+   "id": "R2",
+   "metric": "clip_loss_max",
+   "min": null,
+   "max": 0.001,
+   "units": ""
+  }
+ ]
+}

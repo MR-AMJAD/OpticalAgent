@@ -1,0 +1,118 @@
+{
+  "digest": "1618b43ce62b6941594e132bb8592218ad1cc9fc7fd58a1860de3a3a79e1211e",
+  "engine": "beam_expander",
+  "items": [
+    {
+      "name": "wavelength_nm",
+      "source": "stated: '1030 nm'",
+      "status": "requirement",
+      "unit": "nm",
+      "value": 1030.0
+    },
+    {
+      "name": "input_diameter_mm",
+      "source": "stated: '3 mm'",
+      "status": "requirement",
+      "unit": "mm",
+      "value": 3.0
+    },
+    {
+      "name": "output_diameter_mm",
+      "source": "stated: '12 mm'",
+      "status": "requirement",
+      "unit": "mm",
+      "value": 12.0
+    },
+    {
+      "name": "size_convention",
+      "source": "convention: beam sizes stated without 'radius' or 'diameter' are read as 1/e2 diameters",
+      "status": "assumption",
+      "unit": "",
+      "value": "1/e2 diameter"
+    },
+    {
+      "name": "tolerance_rel",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": 0.02
+    },
+    {
+      "name": "kinds",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": [
+        "keplerian",
+        "galilean"
+      ]
+    },
+    {
+      "name": "f1_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": -20.0
+    },
+    {
+      "name": "f2_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 80.0
+    },
+    {
+      "name": "lens_spacing_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 60.0
+    },
+    {
+      "name": "magnification",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "",
+      "value": 4.0
+    },
+    {
+      "name": "output_diameter_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 12.000028664404093
+    },
+    {
+      "name": "beam_diameter_at_L2_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 12.000028664404093
+    },
+    {
+      "name": "output_waist_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 6.0
+    },
+    {
+      "name": "input_rayleigh_range_mm",
+      "source": "engine beam_expander",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 6862.702398618481
+    }
+  ],
+  "name": "design_beam_expander",
+  "notes": [
+    "request: Design a Gaussian beam expander for a 1030 nm laser with a 3 mm input beam and a 12 mm output beam.",
+    "commercial verification: not performed (no commercial application was launched)"
+  ],
+  "package_version": "0.9.0",
+  "results": {
+    "result_digest": "1552085198466971047988f305638ed88d9043f50c9c6818a694685bb6d938a2",
+    "status": "feasible"
+  },
+  "schema": "opticalagent.project/1"
+}

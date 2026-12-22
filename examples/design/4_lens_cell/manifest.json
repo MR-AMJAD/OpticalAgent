@@ -1,0 +1,12 @@
+{
+  "files": {
+    "project.json": "5dabdb0adb0fffaaea752e092988c6d1e4397b5fc6a9a10962e222cc17fa3f3b",
+    "report.html": "560ab650a137c8e253e016392a483d84d208a37eb0301fc89f924b43912455d0",
+    "report.md": "8237d09ea6601745b3649de25d6900c0febfe21adb7487b5cf6d1629657f30e3",
+    "session.json": "32f47abcead8f37f64333cb637cc5e67208f53d9b6dee17a17e64f6b0bbc8c82"
+  },
+  "package_version": "0.9.0",
+  "result_digest": "d822e05c2cdcb935dda1764ec9104532b8f1b9a4ba53481ada4e02980fd1e16e",
+  "schema": "opticalagent.design_manifest/1",
+  "spec_digest": "88ecf0e13c59f40d2e199ea80954d6505c258ac15a2c4fbb7a9484a439c3e16a"
+}

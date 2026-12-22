@@ -1,0 +1,2456 @@
+{
+ "schema": "opticalagent.catalog/1",
+ "name": "Synthetic demonstration components",
+ "record_class": "synthetic",
+ "redistribution": {
+  "status": "permitted",
+  "basis": "invented for this project; not data of any product"
+ },
+ "manufacturers": {},
+ "components": [
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-30-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 30 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 30.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 24.76,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 7.9,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      7.9
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      15.2,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-48-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 48 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 48.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 44.55,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 5.2,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      5.2
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      24.32,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-72-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 72 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 72.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 69.35,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 4.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      4.0
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      36.48,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-96-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 96 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 96.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 93.68,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 3.5,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      3.5
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      48.64,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-144-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 144 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 144.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 142.01,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      3.0
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      72.96,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-192-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 192 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 192.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 190.21,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 2.7,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      2.7
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      97.27,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-240-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = 240 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 240.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 238.27,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 2.6,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      2.6
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      121.59,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_concave",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCV-24-30-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = -30 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": -30.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": -31.99,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 8.9,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      3.0
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      -15.2,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_concave",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCV-24-48-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = -48 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": -48.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": -49.99,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 6.2,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      3.0
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      -24.32,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_concave",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCV-24-72-NIR",
+   "description": "Invented for demonstrations: 24 mm lens, f = -72 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": -72.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": -73.99,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 5.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      3.0
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      -36.48,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-48-VIS",
+   "description": "Invented for demonstrations: 24 mm lens, f = 48 mm, coating VIS",
+   "fields": {
+    "efl_mm": {
+     "value": 48.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 44.55,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 5.2,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      5.2
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      24.32,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      420.0,
+      680.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-192-VIS",
+   "description": "Invented for demonstrations: 24 mm lens, f = 192 mm, coating VIS",
+   "fields": {
+    "efl_mm": {
+     "value": 192.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 190.21,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 2.7,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      2.7
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      97.27,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      420.0,
+      680.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-192-BARE",
+   "description": "Invented for demonstrations: 24 mm lens, f = 192 mm, coating BARE",
+   "fields": {
+    "efl_mm": {
+     "value": 192.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 190.21,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 2.7,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      2.7
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      97.27,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "uncoated",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-24-192-L1064",
+   "description": "Invented for demonstrations: 24 mm lens, f = 192 mm, coating L1064",
+   "fields": {
+    "efl_mm": {
+     "value": 192.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 190.21,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 2.7,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      2.7
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      97.27,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "laser_line",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_line_nm": {
+     "value": 1064.0,
+     "status": "synthetic"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-36-192-NIR",
+   "description": "Invented for demonstrations: 36 mm lens, f = 192 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 192.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 189.54,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 36.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 32.4,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 3.7,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      3.7
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      97.27,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "plano_convex",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PCX-36-96-NIR",
+   "description": "Invented for demonstrations: 36 mm lens, f = 96 mm, coating NIR",
+   "fields": {
+    "efl_mm": {
+     "value": 96.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 92.35,
+     "status": "derived",
+     "rule": "efl_mm - center_thickness_mm / index at 1064 nm"
+    },
+    "diameter_mm": {
+     "value": 36.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "center_thickness_mm": {
+     "value": 5.5,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 2.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": [
+      5.5
+     ],
+     "status": "synthetic"
+    },
+    "radii_mm": {
+     "value": [
+      48.64,
+      "plane"
+     ],
+     "status": "synthetic"
+    },
+    "glasses": {
+     "value": [
+      "N-BK7"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1064.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "achromatic_doublet",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-ACH-24-48-NIR",
+   "description": "Invented for demonstrations: 24 mm doublet, f = 48 mm, prescription not given",
+   "fields": {
+    "efl_mm": {
+     "value": 48.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 43.0,
+     "status": "synthetic"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 8.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 6.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "radii_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "glasses": {
+     "value": [
+      "SYN-CROWN",
+      "SYN-FLINT"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1000.0,
+      1100.0,
+      1200.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "achromatic_doublet",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-ACH-24-96-NIR",
+   "description": "Invented for demonstrations: 24 mm doublet, f = 96 mm, prescription not given",
+   "fields": {
+    "efl_mm": {
+     "value": 96.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 91.0,
+     "status": "synthetic"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 8.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 6.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "radii_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "glasses": {
+     "value": [
+      "SYN-CROWN",
+      "SYN-FLINT"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1000.0,
+      1100.0,
+      1200.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "achromatic_doublet",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-ACH-24-192-NIR",
+   "description": "Invented for demonstrations: 24 mm doublet, f = 192 mm, prescription not given",
+   "fields": {
+    "efl_mm": {
+     "value": 192.0,
+     "status": "synthetic"
+    },
+    "bfl_mm": {
+     "value": 187.0,
+     "status": "synthetic"
+    },
+    "diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "clear_aperture_mm": {
+     "value": 21.6,
+     "status": "synthetic"
+    },
+    "center_thickness_mm": {
+     "value": 8.0,
+     "status": "synthetic"
+    },
+    "edge_thickness_mm": {
+     "value": 6.0,
+     "status": "synthetic"
+    },
+    "element_thicknesses_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "radii_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "glasses": {
+     "value": [
+      "SYN-CROWN",
+      "SYN-FLINT"
+     ],
+     "status": "synthetic"
+    },
+    "design_wavelengths_nm": {
+     "value": [
+      1000.0,
+      1100.0,
+      1200.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_type": {
+     "value": "broadband",
+     "status": "synthetic"
+    },
+    "coating_range_nm": {
+     "value": [
+      950.0,
+      1250.0
+     ],
+     "status": "synthetic"
+    },
+    "coating_line_nm": {
+     "value": null,
+     "status": "not_applicable"
+    },
+    "coating_reflectance_max": {
+     "value": 0.005,
+     "status": "synthetic"
+    },
+    "working_distance_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "efl_tolerance_rel": {
+     "value": 0.01,
+     "status": "synthetic"
+    },
+    "diameter_tolerance_mm": {
+     "value": [
+      -0.1,
+      0.0
+     ],
+     "status": "synthetic"
+    },
+    "center_thickness_tolerance_mm": {
+     "value": 0.1,
+     "status": "synthetic"
+    },
+    "centration_arcmin": {
+     "value": 3.0,
+     "status": "synthetic"
+    },
+    "damage_threshold": {
+     "value": null,
+     "status": "unknown"
+    },
+    "gdd_fs2": {
+     "value": null,
+     "status": "unknown"
+    },
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "mounting_tube",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-TUBE-24-60",
+   "description": "Invented for demonstrations: tube for 24 mm optics, thread depth 60 mm",
+   "fields": {
+    "clear_aperture_mm": {
+     "value": 21.0,
+     "status": "synthetic"
+    },
+    "accepts_diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "thread": {
+     "value": "SYN-THREAD-24",
+     "status": "synthetic"
+    },
+    "length_mm": {
+     "value": 61.0,
+     "status": "synthetic"
+    },
+    "thread_depth_mm": {
+     "value": 60.0,
+     "status": "synthetic"
+    },
+    "max_optic_thickness_mm": {
+     "value": 20.0,
+     "status": "synthetic"
+    },
+    "retaining_rings": {
+     "value": "two",
+     "status": "synthetic"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "mounting_tube",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-TUBE-24-260",
+   "description": "Invented for demonstrations: tube for 24 mm optics, thread depth 260 mm",
+   "fields": {
+    "clear_aperture_mm": {
+     "value": 21.0,
+     "status": "synthetic"
+    },
+    "accepts_diameter_mm": {
+     "value": 24.0,
+     "status": "synthetic"
+    },
+    "thread": {
+     "value": "SYN-THREAD-24",
+     "status": "synthetic"
+    },
+    "length_mm": {
+     "value": 261.0,
+     "status": "synthetic"
+    },
+    "thread_depth_mm": {
+     "value": 260.0,
+     "status": "synthetic"
+    },
+    "max_optic_thickness_mm": {
+     "value": 20.0,
+     "status": "synthetic"
+    },
+    "retaining_rings": {
+     "value": "two",
+     "status": "synthetic"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "mounting_tube",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-TUBE-36-60",
+   "description": "Invented for demonstrations: tube for 36 mm optics, thread depth 60 mm",
+   "fields": {
+    "clear_aperture_mm": {
+     "value": null,
+     "status": "unknown"
+    },
+    "accepts_diameter_mm": {
+     "value": 36.0,
+     "status": "synthetic"
+    },
+    "thread": {
+     "value": "SYN-THREAD-36",
+     "status": "synthetic"
+    },
+    "length_mm": {
+     "value": 61.0,
+     "status": "synthetic"
+    },
+    "thread_depth_mm": {
+     "value": 60.0,
+     "status": "synthetic"
+    },
+    "max_optic_thickness_mm": {
+     "value": 20.0,
+     "status": "synthetic"
+    },
+    "retaining_rings": {
+     "value": "two",
+     "status": "synthetic"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "beam_expander_pair",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PAIR-K4",
+   "description": "Invented for demonstrations: Keplerian pair, nominally 4x",
+   "fields": {
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    },
+    "lens_1": {
+     "value": "syn:Synthetic/SYN-PCX-24-48-NIR",
+     "status": "synthetic"
+    },
+    "lens_2": {
+     "value": "syn:Synthetic/SYN-PCX-24-192-NIR",
+     "status": "synthetic"
+    },
+    "tube": {
+     "value": "syn:Synthetic/SYN-TUBE-24-260",
+     "status": "synthetic"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "beam_expander_pair",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PAIR-G4",
+   "description": "Invented for demonstrations: Galilean pair, nominally 4x",
+   "fields": {
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    },
+    "lens_1": {
+     "value": "syn:Synthetic/SYN-PCV-24-48-NIR",
+     "status": "synthetic"
+    },
+    "lens_2": {
+     "value": "syn:Synthetic/SYN-PCX-24-192-NIR",
+     "status": "synthetic"
+    },
+    "tube": {
+     "value": "syn:Synthetic/SYN-TUBE-24-260",
+     "status": "synthetic"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  },
+  {
+   "schema": "opticalagent.component/1",
+   "record_class": "synthetic",
+   "kind": "beam_expander_pair",
+   "manufacturer": "Synthetic",
+   "part_number": "SYN-PAIR-A4",
+   "description": "Invented for demonstrations: Keplerian pair of doublets, nominally 4x",
+   "fields": {
+    "mount_requirement": {
+     "value": null,
+     "status": "unknown"
+    },
+    "lens_1": {
+     "value": "syn:Synthetic/SYN-ACH-24-48-NIR",
+     "status": "synthetic"
+    },
+    "lens_2": {
+     "value": "syn:Synthetic/SYN-ACH-24-192-NIR",
+     "status": "synthetic"
+    },
+    "tube": {
+     "value": "syn:Synthetic/SYN-TUBE-24-260",
+     "status": "synthetic"
+    }
+   },
+   "provenance": {
+    "confidence": "invented",
+    "sources": {}
+   }
+  }
+ ],
+ "content_sha256": "b29567cc10405ea06561a5fbb3f82fb0cc136d2e89b7b82a1ab0e0043bca2c52"
+}

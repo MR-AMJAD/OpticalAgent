@@ -1,0 +1,17 @@
+{
+  "evaluated": 55,
+  "feasible": 42,
+  "pareto": [
+    {
+      "failed": [],
+      "fov_full_um": 660.1534567767023,
+      "pass": true,
+      "pupil_fill": 0.34809245335561123,
+      "pupil_walk_pct": 1.7194624786191914,
+      "scan_lens_f_mm": 225.0,
+      "transmission": 0.9999999083269548,
+      "tube_lens_f_mm": 250.0
+    }
+  ],
+  "status": "feasible"
+}

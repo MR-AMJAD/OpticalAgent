@@ -1,0 +1,101 @@
+{
+  "digest": "449d55e2a070276132b48feb23aa26980de0de70f24a3f9303e957746789c128",
+  "engine": "lens_cell",
+  "items": [
+    {
+      "name": "lens_diameter_mm",
+      "source": "stated: '25.4 mm'",
+      "status": "requirement",
+      "unit": "mm",
+      "value": 25.4
+    },
+    {
+      "name": "lens_edge_thickness_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "name": "wall_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 2.5
+    },
+    {
+      "name": "seat_lip_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 1.0
+    },
+    {
+      "name": "radial_clearance_mm",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "mm",
+      "value": 0.05
+    },
+    {
+      "name": "material",
+      "source": "offered default",
+      "status": "assumption",
+      "unit": "",
+      "value": "aluminium"
+    },
+    {
+      "name": "bore_diameter_mm",
+      "source": "engine lens_cell",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 25.5
+    },
+    {
+      "name": "clear_aperture_diameter_mm",
+      "source": "engine lens_cell",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 23.4
+    },
+    {
+      "name": "outer_diameter_mm",
+      "source": "engine lens_cell",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 30.5
+    },
+    {
+      "name": "length_mm",
+      "source": "engine lens_cell",
+      "status": "calculated",
+      "unit": "mm",
+      "value": 10.0
+    },
+    {
+      "name": "volume_mm3",
+      "source": "engine lens_cell",
+      "status": "calculated",
+      "unit": "mm3",
+      "value": 2163.6305684905583
+    },
+    {
+      "name": "mass_g",
+      "source": "engine lens_cell",
+      "status": "calculated",
+      "unit": "g",
+      "value": 5.841802534924508
+    }
+  ],
+  "name": "design_lens_cell",
+  "notes": [
+    "request: Design a lens cell for a 25.4 mm reference lens.",
+    "commercial verification: not performed (no commercial application was launched)"
+  ],
+  "package_version": "0.9.0",
+  "results": {
+    "result_digest": "d822e05c2cdcb935dda1764ec9104532b8f1b9a4ba53481ada4e02980fd1e16e",
+    "status": "feasible"
+  },
+  "schema": "opticalagent.project/1"
+}
