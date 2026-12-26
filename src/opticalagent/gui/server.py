@@ -363,9 +363,20 @@ def make_handler(app: App):
             extra = {"Content-Disposition": f'attachment; filename="{p.name}"'} if download else {}
             self.reply(200, p.read_bytes(), TYPES.get(p.suffix, "application/octet-stream"), extra)
 
+        def discard(self):
+            """Read and forget the body of a refused request: closing with unread data resets the connection, and the answer can be lost."""
+            try:
+                left = min(int(self.headers.get("Content-Length") or 0), MAX_BODY)
+                self.connection.settimeout(2)
+                while left > 0 and (part := self.rfile.read1(min(left, 65536))):
+                    left -= len(part)
+            except (OSError, ValueError):
+                pass
+
         def guarded(self, fn):
             if not self.local() or not self.same_origin():
                 self.close_connection = True
+                self.discard()
                 return self.fail(403, "only requests from this computer's own application page are accepted")
             u = urlparse(self.path)
             parts = [unquote(p) for p in u.path.split("/") if p]

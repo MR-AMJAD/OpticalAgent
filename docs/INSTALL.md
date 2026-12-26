@@ -1,7 +1,6 @@
 # Installation
 
-OpticalAgent is five Python distributions in four repositories. None of them is on PyPI, so they are installed from source.
-Only their ordinary dependencies, numpy and (for building) setuptools, come from a package index or from a local folder.
+OpticalAgent is five Python distributions in four repositories. Install the full application with `python -m pip install OpticalAgent` and launch it with `opticalagent-gui`. To upgrade, run `python -m pip install --upgrade OpticalAgent`. Source installation is also available.
 
 | distribution | repository and folder | needs |
 |---|---|---|
@@ -60,6 +59,19 @@ family packages locally instead of searching an index for them.
 | `--cad` | also CadQuery, for STEP export and the CAD kernel check |
 | `--wheelhouse DIR` | offline, see below |
 | `--print` | show the pip command and stop |
+
+## Upgrade from version 0.9.0
+
+Update **OpticalAgent and ThreePhotonSim** in `my_folder`, then run the same installation command again in the same environment:
+
+```
+python OpticalAgent/tools/install_local.py
+python -m pip check
+```
+
+OpticalAgent 0.9.1 requires ThreePhotonSim 0.9.1 or newer, because 0.9.0 can return false focal fields far from the focus. If the folder still
+holds ThreePhotonSim 0.9.0, or if only OpticalAgent is installed over an old environment, pip stops with an error and changes nothing.
+Only options that switch the check off, such as `--no-deps`, can leave the old version in place; `pip check` then reports it. Your projects are not touched.
 
 ## 3. Check the installation
 
@@ -132,5 +144,7 @@ or delete the environment folder `.venv`.
 
 * *No matching distribution found for opticalagent-core*: pip searched an index because a family folder was missing from the
   command. Name all needed folders in one command, or use `install_local.py`.
+* *No matching distribution found for threephotonsim* or *conflicting dependencies* with `threephotonsim>=0.9.1`: the folder ThreePhotonSim is missing from the
+  command or still holds version 0.9.0. Update that repository.
 * *setuptools>=77 not found* while offline: the wheelhouse lacks setuptools.
 * Behind a proxy, pip needs the usual `--proxy` option or `HTTPS_PROXY` for numpy and setuptools.

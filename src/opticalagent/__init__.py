@@ -5,4 +5,4 @@ OptoMechanicalDesigner; every engine runs with the Python standard library plus 
 Optional integrations (CadQuery, external commercial applications) are detected, never required.
 Extensions are discovered only when the user opts in (see ``opticalagent.app.registry``).
 """
-__version__ = "0.9.0"
+__version__ = "0.9.1"

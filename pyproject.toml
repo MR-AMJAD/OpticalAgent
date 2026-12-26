@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opticalagent"
-version = "0.9.0"
+version = "0.9.1"
 description = "Local optical engineering application: requirements, component selection, diagnosis, verified redesign and reports"
-readme = "README.md"
+readme = "PYPI.md"
 requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -16,14 +16,11 @@ keywords = ["optics", "optical-design", "gaussian-beams", "beam-expander", "ray-
 dependencies = [
     "numpy>=1.24",
     "opticalagent-core>=0.9,<0.10",
-    "threephotonsim>=0.9,<0.10",
+    "threephotonsim>=0.9.1,<0.10",
     "wavefrontlab>=0.9,<0.10",
     "optomechanicaldesigner>=0.9,<0.10",
 ]
-# "Private :: Do Not Upload" makes the package index refuse an upload.  These packages are distributed as source only;
-# remove the line only after a decision to publish on a package index.
 classifiers = [
-    "Private :: Do Not Upload",
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",

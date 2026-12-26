@@ -4,7 +4,7 @@ Five distributions in four repositories. Arrows point from a package to what it 
 
 ```mermaid
 graph TD
-  OA[opticalagent 0.9] --> TPS[threephotonsim 0.9]
+  OA[opticalagent 0.9] --> TPS[threephotonsim 0.9.1]
   OA --> WFL[wavefrontlab 0.9]
   OA --> OMD[optomechanicaldesigner 0.9]
   OA --> CORE[opticalagent-core 0.9]
@@ -42,8 +42,8 @@ python -m pip install ./OpticalAgent/packages/opticalagent-core ./ThreePhotonSim
 * Semantic versioning, one version per distribution, stored in the package's `__init__.py` and `pyproject.toml`; a test
   compares the two.
 * Before 1.0 a change that breaks callers raises the minor version. Dependents therefore accept one minor series of the
-  core and of each library (`>=0.9,<0.10`).
-* The five distributions of a release share one version number.
+  core and of each library (`>=0.9,<0.10`). The minimum is higher when a correction is needed: `threephotonsim>=0.9.1,<0.10`.
+* The five distributions of version 0.9.0 share one version number. After it, a package gets a new version only when it changes.
 * Release order: core, then the three libraries in any order, then the application.
 * A change of the core is tested against all four dependents before it is released.
 * A run manifest records the package version and the core version.
@@ -59,4 +59,5 @@ python -m pip install ./OpticalAgent/packages/opticalagent-core ./ThreePhotonSim
 
 | opticalagent | opticalagent-core | threephotonsim | wavefrontlab | optomechanicaldesigner |
 |---|---|---|---|---|
-| 0.9.x | 0.9.x | 0.9.x | 0.9.x | 0.9.x |
+| 0.9.0 | 0.9.x | 0.9.x | 0.9.x | 0.9.x |
+| 0.9.1 | 0.9.x | 0.9.1 or newer 0.9.x | 0.9.x | 0.9.x |

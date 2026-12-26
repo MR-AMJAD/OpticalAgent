@@ -10,6 +10,8 @@ Install the packages in development mode, as described in [docs/INSTALL.md](docs
 python -m unittest discover -s tests
 ```
 
+The browser tests of saving need Chrome or Edge and `python -m pip install playwright`; without them they are skipped.
+
 The shared library has its own tests: `python -m unittest discover -s packages/opticalagent-core/tests`.
 
 ## What a change needs

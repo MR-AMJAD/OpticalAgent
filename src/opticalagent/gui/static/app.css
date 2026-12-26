@@ -51,7 +51,8 @@ h1,h2,h3,p{margin:0}
 .proj{display:flex;align-items:center;gap:10px;flex:1;min-width:180px}
 #pname{border:1px solid transparent;background:none;font-weight:600;font-size:15px;padding:4px 6px;border-radius:3px;width:min(340px,100%)}
 #pname:hover,#pname:focus{border-color:var(--line)}
-#saved{font-size:12px;color:var(--muted);white-space:nowrap}#saved.bad{color:var(--bad)}
+#saved{font-size:12px;color:var(--muted);white-space:nowrap}#saved.bad{color:var(--bad);white-space:normal}#saveactions{white-space:nowrap}.proj:has(#saved.bad){flex-wrap:wrap;gap:4px 10px}
+#unsaved{max-width:460px;border:1px solid var(--axis);border-radius:4px;background:var(--panel);color:var(--ink);padding:18px 20px}#unsaved p{margin:8px 0}#unsaved .actions{margin-top:14px}#unsaved::backdrop{background:rgba(0,0,0,.4)}
 #spectrum{width:230px;height:36px;flex:none}
 #datakind{font-size:12px;white-space:nowrap}
 #appversion{white-space:nowrap}

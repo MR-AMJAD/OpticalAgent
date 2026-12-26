@@ -16,10 +16,11 @@ async function pageHome(box) {
   const name = h("input", {id: "newname", class: "sel", placeholder: "Project name", "aria-label": "Name of the new project", style: "width:230px;padding:0 8px"});
   const tpl = h("select", {id: "newtemplate", class: "sel", "aria-label": "Starting point", style: "width:250px"}, b.templates.map(t => h("option", {value: t}, t)));
   const create = async () => {
-    try { const r = await api("projects", {name: name.value.trim() || tpl.value, template: tpl.value}); await openProject(r.id); toast("Project created"); go("home"); } catch (e) { toast(e.message); }
+    try { if (await openProject(async () => (await api("projects", {name: name.value.trim() || tpl.value, template: tpl.value})).id)) { toast("Project created"); go("home"); } } catch (e) { toast(e.message); }
   };
   const file = h("input", {type: "file", accept: ".json", hidden: true, id: "importfile", onchange: async () => {
-    try { const r = await api("projects/import", JSON.parse(await file.files[0].text())); await openProject(r.id); toast("Project imported"); go("home"); } catch (e) { toast("Not imported: " + e.message); }
+    try { const data = JSON.parse(await file.files[0].text()); if (await openProject(async () => (await api("projects/import", data)).id)) { toast("Project imported"); go("home"); } } catch (e) { toast("Not imported: " + e.message); }
+    file.value = "";                                                     // the same file can be chosen again
   }});
   box.append(pageHead("Home and projects", "A project keeps the inputs of every page with the origin of each value. Results are always recalculated from the inputs."),
     h("div", {class: "panel"}, h("div", {class: "toolbar"}, name, tpl, btn("Create project", create, "main", {id: "create"}), btn("Import project file", () => file.click()), file),
@@ -27,9 +28,9 @@ async function pageHome(box) {
         h("tbody", {}, list.map(p => h("tr", {"data-id": p.id}, h("td", {}, p.id === S.pid ? h("strong", {}, p.name) : p.name, p.id === S.pid ? h("span", {class: "tag", style: "margin-left:8px"}, "open") : null, p.edited ? h("span", {class: "tag warn", style: "margin-left:8px"}, "edited outside") : null),
           h("td", {}, p.measured_inputs || "none"), h("td", {}, when(p.modified)),
           h("td", {}, h("div", {class: "actions"}, p.error ? h("span", {class: "err"}, p.error) : [
-            btn("Open", async () => { await openProject(p.id); toast(`Opened ${S.project.name}`); go("home"); }, "small", {disabled: p.id === S.pid}),
-            btn("Duplicate", async () => { const r = await api(`projects/${p.id}/duplicate`, {}); await openProject(r.id); go("home"); }, "small"),
-            h("a", {class: "btn small", href: `/api/projects/${p.id}/export`, download: "", style: "text-decoration:none"}, "Export")])))))))),
+            btn("Open", async () => { try { if (await openProject(p.id)) { toast(`Opened ${S.project.name}`); go("home"); } } catch (e) { toast("Not opened: " + e.message); } }, "small", {disabled: p.id === S.pid}),
+            btn("Duplicate", async () => { try { if (await openProject(async () => (await api(`projects/${p.id}/duplicate`, {})).id)) go("home"); } catch (e) { toast("Not duplicated: " + e.message); } }, "small"),
+            h("a", {class: "btn small", href: `/api/projects/${p.id}/export`, download: "", style: "text-decoration:none", onclick: async e => { if (p.id !== S.pid || !unsaved()) return; const a = e.currentTarget; e.preventDefault(); if (await saveAll()) a.click(); else toast("Not exported: the last changes are not saved"); }}, "Export")])))))))),
     h("div", {class: "two", style: "margin-top:14px"},
       h("div", {class: "panel"}, h("h2", {}, "External tools"), h("p", {class: "muted"}, "Detected on this computer, never started by this application. A registered interface is not a verification."),
         h("table", {id: "tools"}, h("tbody", {}, b.tools.map(t => h("tr", {}, h("td", {}, h("strong", {}, t.tool)), h("td", {}, h("span", {class: "tag " + ({verified_for_analysis: "good", available: "good", blocked: "bad"}[t.state] || "")}, t.label)), h("td", {}, t.detail, t.verified_analyses.length ? `: ${t.verified_analyses.join(", ")}` : ""))))),
@@ -423,8 +424,9 @@ async function pageReports(box) {
   const make = btn("Create report", async () => {
     const sections = [...box.querySelectorAll("input[data-sec]:checked")].map(i => i.dataset.sec);
     if (!sections.length) return toast("Choose at least one section");
-    make.disabled = true; await saveNow();
+    make.disabled = true;
     try {
+      if (!await saveAll()) throw new Error("the last changes are not saved");
       const j = await runJob("report", {project: S.pid, sections, tolerance_job: S.jobs.tolerance || null}, q => { prog.textContent = `Calculating sections: ${q.done} of ${q.total || sections.length}`; });
       prog.textContent = j.status === "finished" ? "Report created." : "Not created: " + j.error; await refresh();
     } catch (e) { prog.textContent = "Not created: " + e.message; }
@@ -481,6 +483,7 @@ function theme(t) { document.documentElement.dataset.theme = t; $("#theme").text
     if (!list.length) list.push({id: (await api("projects", {name: "First project", template: S.boot.templates[0]})).id});
     await openProject(list.some(p => p.id === last) ? last : list[0].id);
   } catch (e) { fill($("#page"), h("p", {class: "note bad"}, "The application server does not answer: " + e.message)); return; }
+  $("#saveretry").onclick = saveNow; $("#savediscard").onclick = discardChanges;
   $("#theme").onclick = () => { theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); go(S.page); };
   $("#menu").onclick = () => document.body.classList.toggle("nav");
   $("#shell").addEventListener("click", e => { if (e.target.id !== "menu") document.body.classList.remove("nav"); });

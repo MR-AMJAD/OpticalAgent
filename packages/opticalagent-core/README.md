@@ -8,7 +8,15 @@ Status: **0.9.0, public preview**. All examples use synthetic values; nothing he
 
 ## Install
 
-Python 3.10 or newer. Not on PyPI; from the folder that holds the OpticalAgent repository:
+Python 3.10 or newer.
+
+Install the release from PyPI in a virtual environment.
+
+```bash
+python -m pip install opticalagent-core
+```
+
+To install from source, run from the folder that holds the OpticalAgent repository:
 
 ```
 python -m pip install ./OpticalAgent/packages/opticalagent-core

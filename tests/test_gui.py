@@ -4,6 +4,7 @@ import http.client
 import json
 import math
 import re
+import socket
 import tempfile
 import threading
 import time
@@ -278,6 +279,23 @@ class Server(unittest.TestCase):
         self.assertEqual(self.call("POST", "/api/projects", "{", {})[0], 400)
         for p in ("/static/../server.py", "/static/%2e%2e/server.py", "/files/reports/..%5c..%5cx/y", "/files/other/x", "/nope"):
             self.assertEqual(self.call("GET", p)[0], 404, p)
+
+    def refused(self, length, body):
+        """Raw request of a foreign page; the answer is read only after everything was sent."""
+        with socket.create_connection(("127.0.0.1", self.port), timeout=30) as c:
+            c.sendall(f"POST /api/projects HTTP/1.1\r\nHost: 127.0.0.1:{self.port}\r\nOrigin: http://evil.example\r\n"
+                      f"Content-Type: application/json\r\nContent-Length: {length}\r\n\r\n".encode())
+            time.sleep(0.2)
+            c.sendall(body)
+            time.sleep(0.2)
+            return c.makefile("rb").readline()
+
+    def test_refusal_reaches_the_sender(self):
+        before = len(self.app.ws.list())
+        self.assertIn(b" 403 ", self.refused(300_000, b" " * 300_000))
+        self.assertIn(b" 403 ", self.refused(300_000, b"{"))               # the announced body never arrives
+        self.assertIn(b" 403 ", self.refused("many", b""))
+        self.assertEqual(len(self.app.ws.list()), before)
 
     def test_compute_and_errors(self):
         st, r, _ = self.call("POST", "/api/compute/beam", {"input_diameter_mm": 4.0})

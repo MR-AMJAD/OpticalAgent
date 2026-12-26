@@ -2,7 +2,7 @@
 
 **From a requirement in plain English to an optical design that is selected, diagnosed, corrected, verified and reported, on your own computer.**
 
-Public Preview 0.9.0 · MIT licence · Python 3.10 or newer · simulation only, no measured data
+Public Preview 0.9.1 · MIT licence · Python 3.10 or newer · simulation only, no measured data
 
 ![Six steps from a request to a report: requirement, component selection, diagnosis, correction, verification, report](docs/images/workflow.png)
 
@@ -16,7 +16,14 @@ Public Preview 0.9.0 · MIT licence · Python 3.10 or newer · simulation only, 
 
 ## Quick start
 
-Not on PyPI yet, so install from source. Put the four repositories, listed at the end of this page, side by side in one folder and run there:
+Install the release from PyPI in a virtual environment.
+
+```bash
+python -m pip install opticalagent
+opticalagent-gui
+```
+
+To install from source instead, put the four repositories, listed at the end of this page, side by side in one folder and run there:
 
 ```
 python OpticalAgent/tools/install_local.py
@@ -226,8 +233,8 @@ verified with commercial software. What each model covers is listed in [docs/VAL
 
 ## Status
 
-Tested on Windows 11 with Python 3.12 and 3.13 and Chrome-family browsers. Python 3.10 and 3.11, Linux, macOS and Firefox are not tested yet, and the workflow in
-`.github/workflows` has not run on GitHub. The interface can still change before version 1.0.
+Version 0.9.1 was tested on Windows 11 with Python 3.12 and 3.13, Chrome and Edge. The workflow in `.github/workflows` repeats the tests on Ubuntu and Windows with
+Python 3.10 to 3.13; version 0.9.0 passed it, and the *Actions* tab shows the state of newer versions. macOS and Firefox are not tested. The interface can still change before version 1.0.
 
 ## Tests
 

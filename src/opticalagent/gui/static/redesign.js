@@ -184,8 +184,8 @@ async function pageRedesign(box) {
   function savedPanel() {
     const list = h("div"), msg = h("p", {class: "muted", role: "status", id: "rdsaved"});
     const make = btn("Create engineering report", async () => {
-      make.disabled = true; msg.textContent = "Recalculating and writing the report..."; await saveNow();
-      try { const j = await runJob("redesign_report", {project: S.pid}); msg.textContent = j.status === "finished" ? "Report created." : "Not created: " + j.error; await refresh(); } catch (e) { msg.textContent = "Not created: " + e.message; }
+      make.disabled = true; msg.textContent = "Recalculating and writing the report...";
+      try { if (!await saveAll()) throw new Error("the last changes are not saved"); const j = await runJob("redesign_report", {project: S.pid}); msg.textContent = j.status === "finished" ? "Report created." : "Not created: " + j.error; await refresh(); } catch (e) { msg.textContent = "Not created: " + e.message; }
       make.disabled = false;
     }, "main", {id: "rdreport"});
     async function refresh() {

@@ -33,35 +33,101 @@ const pretty = t => t.replace("1/e2", "1/e\u00b2").replace("M2", "M\u00b2").repl
 const ORIGIN = {synthetic_reference: "S", assumption: "A", requirement: "R", catalog_reference: "C", measured: "M"};
 const originName = s => ({synthetic_reference: "Synthetic reference", assumption: "Assumption", requirement: "Requirement", catalog_reference: "Catalogue value", measured: "Measured"})[s];
 
-/* ---------- project ---------- */
-let saveTimer, saving = Promise.resolve();
+/* ---------- project: "edits" counts the changes on the screen, "stored" is the last of them known to be in the file ---------- */
+let saveTimer, saving = Promise.resolve(true), edits = 0, stored = 0, saveError = "", openedNote = "", opening = false;
+const unsaved = () => edits !== stored;
+function drawSaved() {
+  $("#saved").textContent = saveError ? "Not saved: " + saveError : unsaved() ? "Saving..." : openedNote || "Saved";
+  $("#saved").className = saveError ? "bad" : "";
+  $("#saveactions").hidden = !saveError;
+}
 function changed() {
   if (!S.pid) return;
-  $("#saved").textContent = "Saving..."; $("#saved").className = "";
+  edits++; saveError = ""; drawSaved();
   clearTimeout(saveTimer);
   saveTimer = setTimeout(saveNow, 600);
   drawSpectrum(); drawDataKind();
 }
+/* One request at a time, always with the newest state. Gives false when the changes are not in the file. */
 function saveNow() {
   clearTimeout(saveTimer);
-  const pid = S.pid, body = JSON.stringify(S.project);
   saving = saving.then(async () => {
+    if (!unsaved()) return true;
+    const project = S.project, state = edits;
+    saveError = ""; drawSaved();
     try {
-      const q = await api(`projects/${pid}/save`, JSON.parse(body));
-      if (S.pid === pid) { S.project.digest = q.digest; $("#saved").textContent = "Saved"; $("#saved").className = ""; }
-    } catch (e) { $("#saved").textContent = "Not saved: " + e.message; $("#saved").className = "bad"; }
+      const q = await api(`projects/${S.pid}/save`, project);
+      if (S.project === project) { project.digest = q.digest; stored = state; openedNote = ""; drawSaved(); }   // a newer change stays unsaved
+      return true;
+    } catch (e) {
+      if (S.project === project) { saveError = e instanceof TypeError ? "the application server does not answer" : e.message; drawSaved(); }
+      return false;
+    }
   });
   return saving;
 }
-async function openProject(pid) {
-  if (S.pid) await saveNow();
-  const p = await api("projects/" + pid);
+async function saveAll() { while (unsaved()) if (!await saveNow()) return false; return true; }
+function showProject(pid, p) {
+  clearTimeout(saveTimer);
   S.pid = pid; S.project = p; S.results = {}; S.jobs = {};
-  try { localStorage.setItem("oa.project", pid); } catch (e) { /* storage may be blocked */ }
+  stored = edits; saveError = ""; openedNote = p.changed_outside ? "Opened; the file was edited outside the application" : "";
   $("#pname").value = p.name;
-  $("#saved").textContent = p.changed_outside ? "Opened; the file was edited outside the application" : "Saved";
-  drawSpectrum(); drawDataKind();
+  drawSaved(); drawSpectrum(); drawDataKind();
 }
+/* The changes cannot be saved and another project is wanted: "retry", "discard" or "stay". */
+function askUnsaved() {
+  return new Promise(done => {
+    const d = h("dialog", {id: "unsaved", "aria-labelledby": "unsavedtitle", onclose: () => { d.remove(); done(d.returnValue || "stay"); }},
+      h("h2", {id: "unsavedtitle"}, "Changes are not saved"),
+      h("p", {}, `The last changes of "${S.project.name}" could not be saved: ${saveError}.`),
+      h("p", {}, "If you discard them, the project keeps its last saved state."),
+      h("div", {class: "actions"}, btn("Retry", () => d.close("retry"), "main", {id: "unsavedretry"}), btn("Keep editing", () => d.close("stay"), "", {id: "unsavedstay"}), btn("Discard changes", () => d.close("discard"), "", {id: "unsaveddiscard"})));
+    document.body.append(d); d.showModal();
+  });
+}
+/* Opens a project, given by its id or by a function that first creates it and gives the id. Unsaved changes are saved before; if that
+   fails, only the user can give them up. Gives false when the present project stays open. */
+async function openProject(target) {
+  if (opening) { toast("Another project is being opened"); return false; }
+  let givenUp = -1;                                                      // the state that the user agreed to lose
+  const free = async () => {
+    while (S.pid && edits !== givenUp && !await saveAll()) {
+      const a = await askUnsaved();
+      if (a === "stay") return false;
+      if (a === "discard") givenUp = edits;
+    }
+    return true;
+  };
+  opening = true;
+  try {
+    if (S.pid && unsaved()) toast("Saving the changes first");
+    if (!await free()) return false;
+    const pid = typeof target === "function" ? await target() : target, p = await api("projects/" + pid);
+    if (!await free()) { if (pid !== target) toast("The new project is in the list, but it was not opened"); return false; }
+    showProject(pid, p);
+    try { localStorage.setItem("oa.project", pid); } catch (e) { /* storage may be blocked */ }
+    return true;
+  } finally { opening = false; }
+}
+/* Back to the last saved state of the open project, only on request. */
+async function discardChanges() {
+  if (opening || !window.confirm(`Discard the unsaved changes of "${S.project.name}" and go back to its last saved state?`)) return;
+  clearTimeout(saveTimer);
+  const project = S.project, state = edits;
+  try {
+    await saving;
+    const p = await api("projects/" + S.pid);
+    if (S.project !== project || edits !== state || !unsaved()) return;
+    showProject(S.pid, p); toast("Changes discarded"); go(S.page);
+  } catch (e) { toast("Not discarded: " + e.message); }
+}
+/* Reload, closing or leaving the page: the browser asks first while a change is not in the file, and saving starts at once. */
+window.addEventListener("beforeunload", e => {
+  const a = document.activeElement;
+  if (a && a.matches("input, textarea")) a.blur();                       // takes over a value that is still being typed
+  if (!unsaved()) return;
+  saveNow(); e.preventDefault(); e.returnValue = "unsaved";
+});
 
 const PAGE_WAVE = {system: "system", beam: "beam", psf: "psf", microscope: "microscope", cad: "cad"};
 function drawSpectrum() {

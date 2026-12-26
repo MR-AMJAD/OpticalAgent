@@ -57,6 +57,20 @@ A SHA-256 digest detects edits outside the application. Reports reuse a finished
 the saved project; everything else is recalculated when the report is made. Identical inputs give identical digests on
 the same platform.
 
+## Saving
+
+Every change is saved automatically about half a second after the last edit. The header says *Saving...* until the project file is
+written, and *Saved* only after that. If saving fails:
+
+* The header shows the reason. The changes stay on the screen; *Retry* saves again, and so does the next edit.
+* *Discard changes* goes back to the last saved state after a confirmation.
+* Opening, creating, importing or duplicating a project first saves the present one. If that fails, you choose between *Retry*,
+  *Keep editing* and *Discard changes*. Nothing is discarded without your choice.
+* The browser asks before a reload or before the page is closed while a change is not saved.
+* Reports and the export of the open project stop with a message instead of using older inputs.
+
+Do not edit one project in two browser windows at the same time: the last window that saves replaces the changes of the other.
+
 ## Diagnosis and redesign
 
 1. Choose one of six synthetic examples, or take the present design from *Microscope designer* or *Beam propagation*.
