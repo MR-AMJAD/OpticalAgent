@@ -5,7 +5,7 @@ title: "OpticalAgent"
 abstract: "Local optical engineering application: requirements, component selection, diagnosis, verified redesign and reports."
 authors:
   - name: "MR-AMJAD"
-version: "0.9.1"
+version: "0.10.0"
 license: MIT
 repository-code: "https://github.com/MR-AMJAD/OpticalAgent"
 keywords:

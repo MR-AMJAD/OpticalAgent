@@ -283,6 +283,14 @@ def _pupil(x: dict, nq: int, aberrated: bool = True) -> vf.Pupil:
                     nr=nq, nphi=nq)
 
 
+def _sampling(p, lateral: float, axial: float) -> dict | None:
+    """Node counts and numerical error of the map corners, as estimated by ThreePhotonSim 0.9.1 or later; None for 0.9.0, which has no estimate."""
+    if not hasattr(vf, "sampling_for"):
+        return None
+    r = vf.sampling_for(p, [lateral * math.sqrt(2), lateral], 0.0, [0.0, axial]).as_dict()
+    return finite(r)
+
+
 def run_psf(x: dict) -> dict:
     c = _coeffs(x)
     nq = 40 if rms(c) < 2 else 56
@@ -315,6 +323,7 @@ def run_psf(x: dict) -> dict:
         strehl = float(planes["xy"][2].max()) / ref
     else:
         strehl = centre / float(vf.intensity(vf.field(ideal, 0.0, 0.0, 0.0))[0])
+    accuracy = _sampling(p, lat, ax)
     fine = _pupil(x, 2 * nq)
     chk = vf.intensity(vf.field(fine, s[::16], 0, 0)), vf.intensity(vf.field(fine, 0, 0, z[::16]))
     conv = max(float(np.max(np.abs(chk[0] - prof["x"][1][::16]))), float(np.max(np.abs(chk[1] - prof["z"][1][::16])))) / peak
@@ -333,7 +342,7 @@ def run_psf(x: dict) -> dict:
                         "uniform_scalar_fwhm_axial_um": ref["fwhm_axial_um"], "quadrature_change": conv,
                         "axial_component_fraction": comps["z"]},
             "verification": [{"name": "field quadrature: largest change with doubled node counts, relative to the peak",
-                              "engine": conv, "independent": 0.0, "pass": conv < 1e-3}]}
+                              "engine": conv, "independent": 0.0, "pass": conv < 1e-3}], "sampling": accuracy}
 
 
 # ================================================================= microscope

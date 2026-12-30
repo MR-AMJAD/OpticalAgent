@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "opticalagent"
-version = "0.9.1"
+version = "0.10.0"
 description = "Local optical engineering application: requirements, component selection, diagnosis, verified redesign and reports"
 readme = "PYPI.md"
 requires-python = ">=3.10"
@@ -24,7 +24,7 @@ classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Science/Research",
     "Programming Language :: Python :: 3",
-    "Operating System :: OS Independent",
+    "Operating System :: Microsoft :: Windows",
     "Topic :: Scientific/Engineering :: Physics",
 ]
 
@@ -48,4 +48,8 @@ where = ["src"]
 [tool.setuptools.package-data]
 opticalagent = ["reference/*.json"]
 "opticalagent.components" = ["data/*.json"]
+"opticalagent.coupled" = ["data/*.json"]
+"opticalagent.optimize" = ["data/*.json"]
+"opticalagent.robust" = ["data/*.json"]
+"opticalagent.alignment" = ["data/*.json"]
 "opticalagent.gui" = ["static/*"]

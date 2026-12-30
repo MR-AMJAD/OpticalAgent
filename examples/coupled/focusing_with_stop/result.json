@@ -1,0 +1,3013 @@
+{
+  "adjustment": {
+    "adjuster": "A1",
+    "criterion": "parallel rays cross the axis in the target plane",
+    "kind": "focus_at",
+    "present_setting_mm": 17.58,
+    "proven": false,
+    "reason": "",
+    "required_setting_mm": 17.577176201757915,
+    "residual": 0.0,
+    "setting_error_mm": 0.002823798242083342,
+    "travel_left_mm": 2.422823798242085,
+    "travel_mm": [
+      10.0,
+      20.0
+    ]
+  },
+  "bases": {
+    "A1": "synthetic_demonstration",
+    "C1": "synthetic_demonstration",
+    "D1": "synthetic_demonstration",
+    "H1": "synthetic_demonstration",
+    "L1": "synthetic_demonstration",
+    "R1": "synthetic_demonstration"
+  },
+  "checks": [
+    {
+      "check": "layout",
+      "limit": null,
+      "margin": null,
+      "part": "assembly",
+      "state": "pass",
+      "text": "every part rests on the one before it",
+      "unit": "",
+      "value": null
+    },
+    {
+      "check": "edge_thickness",
+      "limit": 1.5,
+      "margin": 0.49649965790841377,
+      "part": "L1",
+      "state": "pass",
+      "text": "edge thickness from radii, centre thickness and diameter",
+      "unit": "mm",
+      "value": 1.9964996579084138
+    },
+    {
+      "check": "center_thickness",
+      "limit": 1.5,
+      "margin": 2.0,
+      "part": "L1",
+      "state": "pass",
+      "text": "thickness on the axis",
+      "unit": "mm",
+      "value": 3.5
+    },
+    {
+      "check": "radial_clearance",
+      "limit": 0.02,
+      "margin": 0.03000000000000071,
+      "part": "L1",
+      "state": "pass",
+      "text": "24 mm lens in a 24.1 mm bore, nominal sizes",
+      "unit": "mm",
+      "value": 0.05000000000000071
+    },
+    {
+      "check": "radial_clearance_largest_lens",
+      "limit": 0.02,
+      "margin": 0.03000000000000071,
+      "part": "L1",
+      "state": "pass",
+      "text": "lens at its largest diameter; tolerance of the bore not included",
+      "unit": "mm",
+      "value": 0.05000000000000071
+    },
+    {
+      "check": "guided_by_bore",
+      "limit": 1.0,
+      "margin": 0.25665584220973514,
+      "part": "L1",
+      "state": "pass",
+      "text": "axial length of the lens edge in the plain bore",
+      "unit": "mm",
+      "value": 1.2566558422097351
+    },
+    {
+      "check": "seat_overlap",
+      "limit": 0.5,
+      "margin": 0.4499999999999993,
+      "part": "L1",
+      "state": "pass",
+      "text": "radial width of the contact annulus on the shoulder with the lens pushed to one side",
+      "unit": "mm",
+      "value": 0.9499999999999993
+    },
+    {
+      "check": "seat_outside_clear_aperture",
+      "limit": 0.0,
+      "margin": 0.1999999999999993,
+      "part": "L1",
+      "state": "pass",
+      "text": "distance of the shoulder from the clear aperture",
+      "unit": "mm",
+      "value": 0.1999999999999993
+    },
+    {
+      "check": "ring_overlap",
+      "limit": 0.5,
+      "margin": 0.4499999999999993,
+      "part": "L1",
+      "state": "pass",
+      "text": "radial width of the contact annulus on the retaining ring or next part with the lens pushed to one side",
+      "unit": "mm",
+      "value": 0.9499999999999993
+    },
+    {
+      "check": "ring_outside_clear_aperture",
+      "limit": 0.0,
+      "margin": 0.1999999999999993,
+      "part": "L1",
+      "state": "pass",
+      "text": "distance of the retaining ring or next part from the clear aperture",
+      "unit": "mm",
+      "value": 0.1999999999999993
+    },
+    {
+      "check": "ring_reaches_lens",
+      "limit": 0.0,
+      "margin": 0.7398438156986771,
+      "part": "L1",
+      "state": "pass",
+      "text": "travel left before the retaining ring runs out of thread",
+      "unit": "mm",
+      "value": 0.7398438156986771
+    },
+    {
+      "check": "thread_engagement",
+      "limit": 2.0,
+      "margin": 1.0,
+      "part": "L1",
+      "state": "pass",
+      "text": "length of the retaining ring inside the cell",
+      "unit": "mm",
+      "value": 3.0
+    },
+    {
+      "check": "ring_wider_than_bore",
+      "limit": 0.0,
+      "margin": 0.9499999999999993,
+      "part": "C1",
+      "state": "pass",
+      "text": "radial overlap that lets the retaining ring engage a thread",
+      "unit": "mm",
+      "value": 0.9499999999999993
+    },
+    {
+      "check": "thread_match",
+      "limit": null,
+      "margin": null,
+      "part": "C1",
+      "state": "pass",
+      "text": "ring SYN-THREAD-26, holder SYN-THREAD-26",
+      "unit": "",
+      "value": null
+    },
+    {
+      "check": "mount_compatibility",
+      "limit": null,
+      "margin": null,
+      "part": "C1",
+      "state": "not_requested",
+      "text": "the cell is described by its own dimensions, not by a catalogue mount",
+      "unit": "",
+      "value": null
+    },
+    {
+      "check": "housing_clearance",
+      "limit": 0.02,
+      "margin": 0.03000000000000071,
+      "part": "D1",
+      "state": "pass",
+      "text": "32 mm part in a 32.1 mm bore",
+      "unit": "mm",
+      "value": 0.05000000000000071
+    },
+    {
+      "check": "housing_clearance",
+      "limit": 0.02,
+      "margin": 0.03000000000000071,
+      "part": "A1",
+      "state": "pass",
+      "text": "32 mm part in a 32.1 mm bore",
+      "unit": "mm",
+      "value": 0.05000000000000071
+    },
+    {
+      "check": "housing_clearance",
+      "limit": 0.02,
+      "margin": 0.03000000000000071,
+      "part": "C1",
+      "state": "pass",
+      "text": "32 mm part in a 32.1 mm bore",
+      "unit": "mm",
+      "value": 0.05000000000000071
+    },
+    {
+      "check": "ring_reaches_stack",
+      "limit": 0.0,
+      "margin": 4.579999999999998,
+      "part": "R1",
+      "state": "pass",
+      "text": "travel left before the closing ring runs out of thread",
+      "unit": "mm",
+      "value": 4.579999999999998
+    },
+    {
+      "check": "thread_engagement",
+      "limit": 2.0,
+      "margin": 2.0,
+      "part": "R1",
+      "state": "pass",
+      "text": "length of the closing ring inside the housing",
+      "unit": "mm",
+      "value": 4.0
+    },
+    {
+      "check": "ring_wider_than_bore",
+      "limit": 0.0,
+      "margin": 0.4499999999999993,
+      "part": "R1",
+      "state": "pass",
+      "text": "radial overlap that lets the retaining ring engage a thread",
+      "unit": "mm",
+      "value": 0.4499999999999993
+    },
+    {
+      "check": "thread_match",
+      "limit": null,
+      "margin": null,
+      "part": "R1",
+      "state": "pass",
+      "text": "ring SYN-THREAD-33, holder SYN-THREAD-33",
+      "unit": "",
+      "value": null
+    },
+    {
+      "check": "decenter_possible",
+      "limit": 0.10000000000000142,
+      "margin": 0.10000000000000142,
+      "part": "L1",
+      "state": "pass",
+      "text": "stated decentre and the play of lens and cell",
+      "unit": "mm",
+      "value": 0.0
+    },
+    {
+      "check": "interference",
+      "limit": 0.0,
+      "margin": null,
+      "part": "assembly",
+      "state": "pass",
+      "text": "no two parts overlap",
+      "unit": "pairs",
+      "value": 0.0
+    },
+    {
+      "check": "axial_clearance",
+      "limit": 0.2,
+      "margin": 2.719920746883719,
+      "part": "A1 / L1",
+      "state": "pass",
+      "text": "smallest distance between a lens and a part that must not touch it",
+      "unit": "mm",
+      "value": 2.919920746883719
+    },
+    {
+      "check": "envelope_length",
+      "limit": 60.0,
+      "margin": 18.0,
+      "part": "assembly",
+      "state": "pass",
+      "text": "from the foremost to the rearmost point of any part",
+      "unit": "mm",
+      "value": 42.0
+    },
+    {
+      "check": "envelope_diameter",
+      "limit": 45.0,
+      "margin": 5.0,
+      "part": "assembly",
+      "state": "pass",
+      "text": "largest outer diameter",
+      "unit": "mm",
+      "value": 40.0
+    },
+    {
+      "check": "aperture_ratio",
+      "limit": 1.5,
+      "margin": 0.8333326843320497,
+      "part": "D1 stop",
+      "state": "pass",
+      "text": "smallest free aperture radius divided by the 1/e^2 beam radius",
+      "unit": "",
+      "value": 2.3333326843320497
+    },
+    {
+      "check": "clipping",
+      "limit": 0.0001,
+      "margin": 8.133540814319901e-05,
+      "part": "assembly",
+      "state": "pass",
+      "text": "sum over all apertures, an upper limit of the loss",
+      "unit": "power fraction",
+      "value": 1.866459185680099e-05
+    },
+    {
+      "check": "adjuster_setting",
+      "limit": 0.0,
+      "margin": 2.4200000000000017,
+      "part": "A1",
+      "state": "pass",
+      "text": "setting 17.58 mm, travel 10 to 20 mm",
+      "unit": "mm",
+      "value": 2.4200000000000017
+    },
+    {
+      "check": "target_reachable",
+      "limit": 0.0,
+      "margin": 2.422823798242085,
+      "part": "A1",
+      "state": "pass",
+      "text": "required setting 17.5772 mm; distance to the nearer end of the travel",
+      "unit": "mm",
+      "value": 2.422823798242085
+    },
+    {
+      "check": "target_setting",
+      "limit": 0.5,
+      "margin": 0.49717620175791666,
+      "part": "A1",
+      "state": "pass",
+      "text": "present setting differs from the required one by +0.0028 mm",
+      "unit": "mm",
+      "value": 0.002823798242083342
+    }
+  ],
+  "config_sha256": "cb810a15102523265537172b2449276c9c2307d1e617f5e3132b22f6d8b058d3",
+  "conventions": "mm, nm, mrad; light along +z; z = 0 at datum A; radius positive with its centre to the right; losses as power fractions",
+  "layout": {
+    "closing_ring": {
+      "id": "R1",
+      "ring_to_thread_start_mm": 4.579999999999998,
+      "thread_engagement_mm": 4.0
+    },
+    "contacts": [
+      {
+        "between": [
+          "H1",
+          "D1"
+        ],
+        "inner_radius_mm": 13.0,
+        "kind": "annulus",
+        "outer_radius_mm": 16.0,
+        "radius_mm": null,
+        "type": "stack",
+        "z_mm": 3.0
+      },
+      {
+        "between": [
+          "D1",
+          "A1"
+        ],
+        "inner_radius_mm": 13.0,
+        "kind": "annulus",
+        "outer_radius_mm": 16.0,
+        "radius_mm": null,
+        "type": "stack",
+        "z_mm": 4.0
+      },
+      {
+        "between": [
+          "A1",
+          "C1"
+        ],
+        "inner_radius_mm": 13.0,
+        "kind": "annulus",
+        "outer_radius_mm": 16.0,
+        "radius_mm": null,
+        "type": "stack",
+        "z_mm": 21.58
+      },
+      {
+        "between": [
+          "C1",
+          "L1"
+        ],
+        "inner_radius_mm": 11.0,
+        "kind": "circle",
+        "outer_radius_mm": 12.0,
+        "radius_mm": 11.0,
+        "type": "seat",
+        "z_mm": 24.08
+      },
+      {
+        "between": [
+          "L1",
+          "C1.ring"
+        ],
+        "inner_radius_mm": 11.0,
+        "kind": "annulus",
+        "outer_radius_mm": 12.0,
+        "radius_mm": null,
+        "type": "ring",
+        "z_mm": 26.319843815698675
+      },
+      {
+        "between": [
+          "C1",
+          "R1"
+        ],
+        "inner_radius_mm": 13.05,
+        "kind": "annulus",
+        "outer_radius_mm": 16.0,
+        "radius_mm": null,
+        "type": "stack",
+        "z_mm": 30.58
+      }
+    ],
+    "envelope": {
+      "diameter_mm": 40.0,
+      "length_mm": 42.0,
+      "z_max_mm": 42.0,
+      "z_min_mm": 0.0
+    },
+    "lenses": [
+      {
+        "bore_diameter_mm": 24.1,
+        "edge_front_z_mm": 24.323344157790263,
+        "edge_rear_z_mm": 26.319843815698675,
+        "guide_length_mm": 1.2566558422097351,
+        "holder": "C1",
+        "id": "L1",
+        "ring": {
+          "inner_radius_mm": 11.0,
+          "kind": "annulus",
+          "outer_radius_mm": 12.0,
+          "radius_mm": null,
+          "z_mm": 26.319843815698675
+        },
+        "ring_to_thread_start_mm": 0.7398438156986771,
+        "seat": {
+          "inner_radius_mm": 11.0,
+          "kind": "circle",
+          "outer_radius_mm": 12.0,
+          "radius_mm": 11.0,
+          "z_mm": 24.08
+        },
+        "seat_side": "front",
+        "shape": {
+          "center_thickness_mm": 3.5,
+          "edge_thickness_mm": 1.9964996579084138,
+          "radii": [
+            48.64,
+            "plane"
+          ],
+          "semi": 12.0,
+          "thicknesses": [
+            3.5
+          ],
+          "volume_mm3": 1245.0584780828099
+        },
+        "thread_engagement_mm": 3.0,
+        "vertices_z_mm": [
+          22.819843815698675,
+          26.319843815698675
+        ]
+      }
+    ],
+    "parts": [
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "H1",
+        "kind": "tube",
+        "label": "H1",
+        "mass_g": 50.77252530154996,
+        "profile": [
+          [
+            13.0,
+            0.0
+          ],
+          [
+            20.0,
+            0.0
+          ],
+          [
+            20.0,
+            42.0
+          ],
+          [
+            16.55,
+            42.0
+          ],
+          [
+            16.55,
+            26.0
+          ],
+          [
+            16.05,
+            26.0
+          ],
+          [
+            16.05,
+            3.0
+          ],
+          [
+            13.0,
+            3.0
+          ]
+        ],
+        "volume_mm3": 18804.639000574058,
+        "z_front_mm": 0.0,
+        "z_rear_mm": 42.0
+      },
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "D1",
+        "kind": "stop",
+        "label": "D1",
+        "mass_g": 1.7558361340913353,
+        "profile": [
+          [
+            7.0,
+            3.0
+          ],
+          [
+            16.0,
+            3.0
+          ],
+          [
+            16.0,
+            4.0
+          ],
+          [
+            7.0,
+            4.0
+          ]
+        ],
+        "volume_mm3": 650.3096792930871,
+        "z_front_mm": 3.0,
+        "z_rear_mm": 4.0
+      },
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "A1",
+        "kind": "adjuster",
+        "label": "A1",
+        "mass_g": 12.973338809890505,
+        "profile": [
+          [
+            13.0,
+            4.0
+          ],
+          [
+            16.0,
+            4.0
+          ],
+          [
+            16.0,
+            21.58
+          ],
+          [
+            13.0,
+            21.58
+          ]
+        ],
+        "volume_mm3": 4804.940299959446,
+        "z_front_mm": 4.0,
+        "z_rear_mm": 21.58
+      },
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "C1",
+        "kind": "cell",
+        "label": "C1",
+        "mass_g": 7.907062376148619,
+        "profile": [
+          [
+            11.0,
+            21.58
+          ],
+          [
+            16.0,
+            21.58
+          ],
+          [
+            16.0,
+            30.58
+          ],
+          [
+            13.05,
+            30.58
+          ],
+          [
+            13.05,
+            25.58
+          ],
+          [
+            12.05,
+            25.58
+          ],
+          [
+            12.05,
+            24.08
+          ],
+          [
+            11.0,
+            24.08
+          ]
+        ],
+        "volume_mm3": 2928.5416207957846,
+        "z_front_mm": 21.58,
+        "z_rear_mm": 30.58
+      },
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "L1",
+        "kind": "lens",
+        "label": "L1",
+        "mass_g": null,
+        "profile": [
+          [
+            0.0,
+            22.819843815698675
+          ],
+          [
+            0.25,
+            22.82048629527084
+          ],
+          [
+            0.5,
+            22.8224137849086
+          ],
+          [
+            0.75,
+            22.82562643739598
+          ],
+          [
+            1.0,
+            22.830124507440274
+          ],
+          [
+            1.25,
+            22.835908351773092
+          ],
+          [
+            1.5,
+            22.842978429291872
+          ],
+          [
+            1.75,
+            22.851335301242074
+          ],
+          [
+            2.0,
+            22.860979631440213
+          ],
+          [
+            2.25,
+            22.871912186537923
+          ],
+          [
+            2.5,
+            22.884133836327297
+          ],
+          [
+            2.75,
+            22.897645554087823
+          ],
+          [
+            3.0,
+            22.91244841697517
+          ],
+          [
+            3.25,
+            22.928543606452273
+          ],
+          [
+            3.5,
+            22.945932408763035
+          ],
+          [
+            3.75,
+            22.964616215449183
+          ],
+          [
+            4.0,
+            22.984596523910675
+          ],
+          [
+            4.25,
+            23.005874938010233
+          ],
+          [
+            4.5,
+            23.028453168722617
+          ],
+          [
+            4.75,
+            23.052333034829143
+          ],
+          [
+            5.0,
+            23.07751646365824
+          ],
+          [
+            5.25,
+            23.10400549187267
+          ],
+          [
+            5.5,
+            23.131802266304188
+          ],
+          [
+            5.75,
+            23.160909044836494
+          ],
+          [
+            6.0,
+            23.19132819733726
+          ],
+          [
+            6.25,
+            23.223062206640222
+          ],
+          [
+            6.5,
+            23.25611366957824
+          ],
+          [
+            6.75,
+            23.290485298068404
+          ],
+          [
+            7.0,
+            23.3261799202502
+          ],
+          [
+            7.25,
+            23.363200481677953
+          ],
+          [
+            7.5,
+            23.40155004656867
+          ],
+          [
+            7.75,
+            23.44123179910661
+          ],
+          [
+            8.0,
+            23.482249044805876
+          ],
+          [
+            8.25,
+            23.524605211932446
+          ],
+          [
+            8.5,
+            23.5683038529871
+          ],
+          [
+            8.75,
+            23.613348646250788
+          ],
+          [
+            9.0,
+            23.659743397394113
+          ],
+          [
+            9.25,
+            23.707492041152534
+          ],
+          [
+            9.5,
+            23.75659864306917
+          ],
+          [
+            9.75,
+            23.807067401307037
+          ],
+          [
+            10.0,
+            23.858902648532663
+          ],
+          [
+            10.25,
+            23.912108853873207
+          ],
+          [
+            10.5,
+            23.96669062494917
+          ],
+          [
+            10.75,
+            24.022652709985007
+          ],
+          [
+            11.0,
+            24.08
+          ],
+          [
+            11.25,
+            24.138737531081873
+          ],
+          [
+            11.5,
+            24.198870486745747
+          ],
+          [
+            11.75,
+            24.260404200381206
+          ],
+          [
+            12.0,
+            24.323344157790263
+          ],
+          [
+            12.0,
+            26.319843815698675
+          ],
+          [
+            11.0,
+            26.319843815698675
+          ],
+          [
+            0.0,
+            26.319843815698675
+          ]
+        ],
+        "volume_mm3": 1245.0584780828099,
+        "z_front_mm": 22.819843815698675,
+        "z_rear_mm": 26.319843815698675
+      },
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "C1.ring",
+        "kind": "ring",
+        "label": "C1 ring",
+        "mass_g": 1.2214512237157116,
+        "profile": [
+          [
+            11.0,
+            26.319843815698675
+          ],
+          [
+            13.0,
+            26.319843815698675
+          ],
+          [
+            13.0,
+            29.319843815698675
+          ],
+          [
+            11.0,
+            29.319843815698675
+          ]
+        ],
+        "volume_mm3": 452.3893421169302,
+        "z_front_mm": 26.319843815698675,
+        "z_rear_mm": 29.319843815698675
+      },
+      {
+        "basis": "synthetic_demonstration",
+        "group": 0,
+        "id": "R1",
+        "kind": "ring",
+        "label": "R1",
+        "mass_g": 3.5031899680179692,
+        "profile": [
+          [
+            13.0,
+            30.58
+          ],
+          [
+            16.5,
+            30.58
+          ],
+          [
+            16.5,
+            34.58
+          ],
+          [
+            13.0,
+            34.58
+          ]
+        ],
+        "volume_mm3": 1297.4777659325812,
+        "z_front_mm": 30.58,
+        "z_rear_mm": 34.58
+      }
+    ],
+    "planes": [
+      {
+        "kind": "mechanical",
+        "meaning": "front face of the housing",
+        "name": "datum A",
+        "z_mm": 0.0
+      },
+      {
+        "kind": "mechanical",
+        "meaning": "inner face of the front wall, seat of the stack",
+        "name": "housing seat",
+        "z_mm": 3.0
+      },
+      {
+        "kind": "stop",
+        "meaning": "middle of the stop plate",
+        "name": "aperture stop",
+        "z_mm": 3.5
+      },
+      {
+        "kind": "mechanical",
+        "meaning": "front face of the cell",
+        "name": "C1 front face",
+        "z_mm": 21.58
+      },
+      {
+        "kind": "optical",
+        "meaning": "vertex of surface 1 of lens L1 as mounted",
+        "name": "L1 vertex 1",
+        "z_mm": 22.819843815698675
+      },
+      {
+        "kind": "mechanical",
+        "meaning": "face of the shoulder that carries the lens",
+        "name": "C1 shoulder",
+        "z_mm": 24.08
+      },
+      {
+        "kind": "optical",
+        "meaning": "vertex of surface 2 of lens L1 as mounted",
+        "name": "L1 vertex 2",
+        "z_mm": 26.319843815698675
+      },
+      {
+        "kind": "mechanical",
+        "meaning": "rear face of the cell",
+        "name": "C1 rear face",
+        "z_mm": 30.58
+      },
+      {
+        "kind": "mechanical",
+        "meaning": "rear face of the housing",
+        "name": "housing rear face",
+        "z_mm": 42.0
+      }
+    ]
+  },
+  "limits_of_model": [
+    "first-order optics and Gaussian beams; no aberrations and no diffraction at the apertures",
+    "coaxial rigid parts with sharp corners and flat, square faces; no preload, stress, friction or temperature",
+    "threads are plain cylinders; strength and thread standards are not checked",
+    "lenses have no chamfers and their spherical surfaces reach the full diameter",
+    "simulation only; nothing here was measured"
+  ],
+  "mass_g": null,
+  "mass_of_known_parts_g": 78.1334038134141,
+  "missing": [],
+  "name": "Focusing lens behind an aperture stop",
+  "optics": {
+    "beam": {
+      "input_diameter_at_first_vertex_mm": 6.0,
+      "output_center_mm": 0.0,
+      "output_center_y_mm": 0.0,
+      "output_diameter_mm": 5.854818030986401,
+      "output_half_divergence_mrad": 31.248238573481476,
+      "output_pointing_mrad": 0.0,
+      "output_pointing_x_mrad": 0.0,
+      "output_pointing_y_mrad": 0.0,
+      "output_rayleigh_range_mm": 0.34684917980914043,
+      "output_waist_diameter_mm": 0.021676851839384788,
+      "output_waist_z_mm": 120.00157069035048,
+      "output_wavefront_curvature_per_mm": -0.010674293969897474,
+      "profile": [
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000001643989376,
+          "z_mm": -5.0
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.00000158059263,
+          "z_mm": -4.4583215675073244
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000015184424123,
+          "z_mm": -3.9166431350146493
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000001457538722,
+          "z_mm": -3.3749647025219742
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000001397881561,
+          "z_mm": -2.8332862700292987
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000013394709293,
+          "z_mm": -2.2916078375366236
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000001282306825,
+          "z_mm": -1.749929405043948
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.00000122638925,
+          "z_mm": -1.2082509725512725
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000001171718204,
+          "z_mm": -0.6665725400585973
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000011182936857,
+          "z_mm": -0.12489410756592179
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000010661156975,
+          "z_mm": 0.4167843249267529
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000010151842376,
+          "z_mm": 0.9584627574194284
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000009654993067,
+          "z_mm": 1.500141189912104
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000009170609045,
+          "z_mm": 2.0418196224047787
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000008698690324,
+          "z_mm": 2.583498054897455
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000008239236897,
+          "z_mm": 3.1251764873901298
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000007792248753,
+          "z_mm": 3.6668549198828053
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000007357725904,
+          "z_mm": 4.208533352375479
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000693566835,
+          "z_mm": 4.750211784868156
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000006526076093,
+          "z_mm": 5.291890217360832
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000006128949126,
+          "z_mm": 5.833568649853506
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000574428746,
+          "z_mm": 6.375247082346183
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000005372091083,
+          "z_mm": 6.916925514838857
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000005012360003,
+          "z_mm": 7.458603947331532
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000466509422,
+          "z_mm": 8.000282379824208
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000433029374,
+          "z_mm": 8.541960812316884
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000400795855,
+          "z_mm": 9.083639244809557
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000003698088666,
+          "z_mm": 9.625317677302233
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000003400684077,
+          "z_mm": 10.16699610979491
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000311574478,
+          "z_mm": 10.708674542287584
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000284327079,
+          "z_mm": 11.25035297478026
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000002583262098,
+          "z_mm": 11.792031407272937
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000002335718703,
+          "z_mm": 12.33370983976561
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000210064061,
+          "z_mm": 12.875388272258288
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000001878027813,
+          "z_mm": 13.417066704750958
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000001667880323,
+          "z_mm": 13.958745137243636
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000001470198128,
+          "z_mm": 14.500423569736313
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000001284981237,
+          "z_mm": 15.042102002228987
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000001112229646,
+          "z_mm": 15.583780434721664
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000951943355,
+          "z_mm": 16.125458867214338
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000804122373,
+          "z_mm": 16.66713729970701
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000668766686,
+          "z_mm": 17.20881573219969
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000545876304,
+          "z_mm": 17.750494164692366
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000043545122,
+          "z_mm": 18.292172597185036
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000337491444,
+          "z_mm": 18.833851029677714
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000251996966,
+          "z_mm": 19.37552946217039
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000178967796,
+          "z_mm": 19.917207894663065
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000118403922,
+          "z_mm": 20.458886327155742
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000070305357,
+          "z_mm": 21.000564759648416
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000034672083,
+          "z_mm": 21.54224319214109
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0000000011504127,
+          "z_mm": 22.083921624633767
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.000000000080146,
+          "z_mm": 22.62560005712644
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 3.0,
+          "z_mm": 22.819843815698675
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.99279410608089,
+          "z_mm": 23.167278489619115
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.9815595418365195,
+          "z_mm": 23.708956922111792
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.970324978151554,
+          "z_mm": 24.250635354604466
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.9590904150323656,
+          "z_mm": 24.792313787097143
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.9478558524854215,
+          "z_mm": 25.33399221958982
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.9366212905172904,
+          "z_mm": 25.87567065208249
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.9274090154932004,
+          "z_mm": 26.319843815698675
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.9243621684938303,
+          "z_mm": 26.417349084575168
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.907435788536207,
+          "z_mm": 26.959027517067845
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.8905094099480486,
+          "z_mm": 27.50070594956052
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.8735830327535554,
+          "z_mm": 28.042384382053193
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.8566566569775,
+          "z_mm": 28.584062814545874
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.8397302826452475,
+          "z_mm": 29.12574124703854
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.8228039097827686,
+          "z_mm": 29.66741967953122
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.805877538416664,
+          "z_mm": 30.209098112023895
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.788951168574178,
+          "z_mm": 30.750776544516576
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.772024800283221,
+          "z_mm": 31.292454977009243
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.7550984335723885,
+          "z_mm": 31.834133409501916
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.738172068470985,
+          "z_mm": 32.3758118419946
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.721245705009042,
+          "z_mm": 32.91749027448727
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.7043193432173434,
+          "z_mm": 33.45916870697995
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.6873929831274492,
+          "z_mm": 34.000847139472626
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.67046662477172,
+          "z_mm": 34.54252557196529
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.6535402681833413,
+          "z_mm": 35.08420400445797
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.6366139133963493,
+          "z_mm": 35.62588243695065
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.619687560445663,
+          "z_mm": 36.16756086944333
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.6027612093671086,
+          "z_mm": 36.709239301936
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.5858348601974472,
+          "z_mm": 37.250917734428675
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.5689085129744154,
+          "z_mm": 37.79259616692135
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.551982167736743,
+          "z_mm": 38.33427459941402
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.535055824524201,
+          "z_mm": 38.8759530319067
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.5181294833776255,
+          "z_mm": 39.41763146439938
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.5012031443389606,
+          "z_mm": 39.95930989689205
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.4842768074512915,
+          "z_mm": 40.50098832938473
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.467350472758886,
+          "z_mm": 41.0426667618774
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.450424140307237,
+          "z_mm": 41.58434519437007
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.4334978101430997,
+          "z_mm": 42.126023626862754
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.416571482314544,
+          "z_mm": 42.66770205935543
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.39964515687099,
+          "z_mm": 43.20938049184811
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.3827188338632674,
+          "z_mm": 43.75105892434078
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.365792513343658,
+          "z_mm": 44.29273735683345
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.348866195365951,
+          "z_mm": 44.83441578932613
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.3319398799854976,
+          "z_mm": 45.3760942218188
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.315013567259266,
+          "z_mm": 45.917772654311484
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.2980872572459075,
+          "z_mm": 46.45945108680416
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.281160950005808,
+          "z_mm": 47.00112951929683
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.2642346456011646,
+          "z_mm": 47.542807951789506
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.247308344096043,
+          "z_mm": 48.08448638428218
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.2303820455564582,
+          "z_mm": 48.62616481677485
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.2134557500504415,
+          "z_mm": 49.167843249267534
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.196529457648124,
+          "z_mm": 49.70952168176021
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.1796031684218113,
+          "z_mm": 50.25120011425288
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.1626768824460765,
+          "z_mm": 50.792878546745555
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.1457505997978434,
+          "z_mm": 51.33455697923823
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.128824320556482,
+          "z_mm": 51.87623541173091
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.1118980448039095,
+          "z_mm": 52.417913844223584
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.094971772624688,
+          "z_mm": 52.959592276716265
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.078045504106135,
+          "z_mm": 53.50127070920893
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.061119239338436,
+          "z_mm": 54.042949141701605
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.044192978414766,
+          "z_mm": 54.584627574194286
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.0272667214314084,
+          "z_mm": 55.12630600668696
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 2.0103404684878905,
+          "z_mm": 55.66798443917964
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.9934142196871216,
+          "z_mm": 56.209662871672315
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.976487975135534,
+          "z_mm": 56.75134130416498
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.9595617349432377,
+          "z_mm": 57.29301973665766
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.9426354992241808,
+          "z_mm": 57.834698169150336
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.9257092680963177,
+          "z_mm": 58.37637660164301
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.9087830416817861,
+          "z_mm": 58.91805503413569
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.8918568201070949,
+          "z_mm": 59.459733466628364
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.8749306035033215,
+          "z_mm": 60.00141189912104
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.8580043920063194,
+          "z_mm": 60.54309033161371
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.8410781857569378,
+          "z_mm": 61.084768764106386
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.8241519849012542,
+          "z_mm": 61.62644719659906
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.8072257895908173,
+          "z_mm": 62.16812562909175
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.7902995999829092,
+          "z_mm": 62.70980406158442
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.7733734162408157,
+          "z_mm": 63.25148249407708
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.756447238534114,
+          "z_mm": 63.79316092656977
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.7395210670389867,
+          "z_mm": 64.33483935906244
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.7225949019385367,
+          "z_mm": 64.87651779155512
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.7056687434231361,
+          "z_mm": 65.41819622404779
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.6887425916907899,
+          "z_mm": 65.95987465654046
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.671816446947521,
+          "z_mm": 66.50155308903315
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.6548903094077823,
+          "z_mm": 67.04323152152581
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.6379641792948885,
+          "z_mm": 67.58490995401849
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.6210380568414833,
+          "z_mm": 68.12658838651117
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.6041119422900294,
+          "z_mm": 68.66826681900383
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.5871858358933302,
+          "z_mm": 69.20994525149652
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.5702597379150913,
+          "z_mm": 69.7516236839892
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.5533336486305107,
+          "z_mm": 70.29330211648188
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.5364075683269147,
+          "z_mm": 70.83498054897454
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.51948149730443,
+          "z_mm": 71.37665898146722
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.5025554358767075,
+          "z_mm": 71.9183374139599
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.4856293843716937,
+          "z_mm": 72.46001584645256
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.468703343132449,
+          "z_mm": 73.00169427894525
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.4517773125180355,
+          "z_mm": 73.54337271143793
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.4348512929044572,
+          "z_mm": 74.08505114393058
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.4179252846856685,
+          "z_mm": 74.62672957642327
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.4009992882746656,
+          "z_mm": 75.16840800891595
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.3840733041046445,
+          "z_mm": 75.71008644140862
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.367147332630254,
+          "z_mm": 76.2517648739013
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.3502213743289389,
+          "z_mm": 76.79344330639398
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.333295429702391,
+          "z_mm": 77.33512173888666
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.3163694992781023,
+          "z_mm": 77.87680017137932
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.2994435836110467,
+          "z_mm": 78.418478603872
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.282517683285498,
+          "z_mm": 78.96015703636468
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.2655917989169831,
+          "z_mm": 79.50183546885735
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.2486659311544026,
+          "z_mm": 80.04351390135002
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.2317400806823249,
+          "z_mm": 80.5851923338427
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.2148142482234685,
+          "z_mm": 81.12687076633537
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.1978884345413994,
+          "z_mm": 81.66854919882805
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.1809626404434557,
+          "z_mm": 82.21022763132073
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.1640368667839338,
+          "z_mm": 82.7519060638134
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.147111114467547,
+          "z_mm": 83.29358449630607
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.1301853844532053,
+          "z_mm": 83.83526292879876
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.1132596777581338,
+          "z_mm": 84.37694136129143
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.0963339954623732,
+          "z_mm": 84.9186197937841
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.079408338713705,
+          "z_mm": 85.46029822627678
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.0624827087330464,
+          "z_mm": 86.00197665876946
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.0455571068203717,
+          "z_mm": 86.54365509126212
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.0286315343612127,
+          "z_mm": 87.0853335237548
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 1.0117059928338177,
+          "z_mm": 87.62701195624749
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.9947804838170391,
+          "z_mm": 88.16869038874015
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.977855008999036,
+          "z_mm": 88.71036882123283
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.9609295701869053,
+          "z_mm": 89.25204725372551
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.944004169317339,
+          "z_mm": 89.79372568621817
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.9270788084684541,
+          "z_mm": 90.33540411871085
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.9101534898729452,
+          "z_mm": 90.87708255120353
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.8932282159327233,
+          "z_mm": 91.41876098369622
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.8763029892352608,
+          "z_mm": 91.96043941618888
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.8593778125718585,
+          "z_mm": 92.50211784868156
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.8424526889581243,
+          "z_mm": 93.04379628117424
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.8255276216569615,
+          "z_mm": 93.5854747136669
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.8086026142044466,
+          "z_mm": 94.12715314615959
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.7916776704390329,
+          "z_mm": 94.66883157865226
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.7747527945345697,
+          "z_mm": 95.21051001114493
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.7578279910377542,
+          "z_mm": 95.7521884436376
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.7409032649107131,
+          "z_mm": 96.29386687613028
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.7239786215795545,
+          "z_mm": 96.83554530862297
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.7070540669898964,
+          "z_mm": 97.37722374111563
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.6901296076705555,
+          "z_mm": 97.91890217360832
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.6732052508068547,
+          "z_mm": 98.46058060610099
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.6562810043252566,
+          "z_mm": 99.00225903859366
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.6393568769914477,
+          "z_mm": 99.54393747108634
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.6224328785244151,
+          "z_mm": 100.08561590357901
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.6055090197296515,
+          "z_mm": 100.62729433607169
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.5885853126553364,
+          "z_mm": 101.16897276856436
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.5716617707762508,
+          "z_mm": 101.71065120105705
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.5547384092113511,
+          "z_mm": 102.2523296335497
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.5378152449824047,
+          "z_mm": 102.79400806604238
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.5208922973230354,
+          "z_mm": 103.33568649853507
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.503969588050011,
+          "z_mm": 103.87736493102774
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.4870471420119087,
+          "z_mm": 104.41904336352042
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.47012498763465144,
+          "z_mm": 104.96072179601309
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.4532031575892167,
+          "z_mm": 105.50240022850576
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.43628168961467306,
+          "z_mm": 106.04407866099844
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.4193606275403948,
+          "z_mm": 106.58575709349111
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.40244002256604094,
+          "z_mm": 107.1274355259838
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.3855199348784449,
+          "z_mm": 107.66911395847646
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.3686004357135879,
+          "z_mm": 108.21079239096915
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.35168161001345516,
+          "z_mm": 108.75247082346182
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.3347635598880316,
+          "z_mm": 109.29414925595448
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.31784640918217266,
+          "z_mm": 109.83582768844717
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.300930309581699,
+          "z_mm": 110.37750612093984
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.28401544889973035,
+          "z_mm": 110.91918455343253
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.26710206250857793,
+          "z_mm": 111.46086298592519
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.2501904494036479,
+          "z_mm": 112.00254141841786
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.2332809952463004,
+          "z_mm": 112.54421985091055
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.21637420619670056,
+          "z_mm": 113.08589828340321
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.19947075992546393,
+          "z_mm": 113.6275767158959
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.18257158491143785,
+          "z_mm": 114.16925514838857
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.1656779881660475,
+          "z_mm": 114.71093358088125
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.1487918697451776,
+          "z_mm": 115.25261201337392
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.13191610150252756,
+          "z_mm": 115.7942904458666
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.11505523787653742,
+          "z_mm": 116.33596887835928
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.09821695517511521,
+          "z_mm": 116.87764731085194
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.08141526514577418,
+          "z_mm": 117.41932574334463
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.06467869129385069,
+          "z_mm": 117.9610041758373
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.04807528897527421,
+          "z_mm": 118.50268260832996
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.03181424691029539,
+          "z_mm": 119.04436104082265
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.016913657106750014,
+          "z_mm": 119.58603947331532
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.010838425919692394,
+          "z_mm": 120.00157069035048
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.011532990974699802,
+          "z_mm": 120.127717905808
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.02351511341164689,
+          "z_mm": 120.66939633830067
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.039318237887080346,
+          "z_mm": 121.21107477079335
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.05578440370004668,
+          "z_mm": 121.75275320328602
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.07246301232792382,
+          "z_mm": 122.2944316357787
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.08923502232277578,
+          "z_mm": 122.83611006827138
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.10605613068605654,
+          "z_mm": 123.37778850076404
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.1229061800606138,
+          "z_mm": 123.91946693325673
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.13977470419188243,
+          "z_mm": 124.46114536574939
+        },
+        {
+          "center_mm": 0.0,
+          "center_y_mm": 0.0,
+          "radius_mm": 0.15665573516666095,
+          "z_mm": 125.00282379824208
+        }
+      ],
+      "waists": [
+        {
+          "after_surface": 0,
+          "diameter_mm": 6.0,
+          "index": 1.0,
+          "rayleigh_range_mm": 26573.622069838475,
+          "real": true,
+          "z_mm": 22.819843815698675
+        },
+        {
+          "after_surface": 1,
+          "diameter_mm": 0.021676851839384788,
+          "index": 1.506634801642448,
+          "rayleigh_range_mm": 0.52257504522159,
+          "real": false,
+          "z_mm": 167.46399380301168
+        },
+        {
+          "after_surface": 2,
+          "diameter_mm": 0.021676851839384788,
+          "index": 1.0,
+          "rayleigh_range_mm": 0.34684917980914043,
+          "real": true,
+          "z_mm": 120.00157069035048
+        }
+      ]
+    },
+    "clipping": {
+      "apertures": [
+        {
+          "aperture": "opening",
+          "beam_diameter_mm": 6.000002212305004,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 26.0,
+          "loss": 4.8960008563058205e-17,
+          "part": "H1",
+          "ratio": 4.333331735558086,
+          "z_mm": 0.0
+        },
+        {
+          "aperture": "stop",
+          "beam_diameter_mm": 6.000001668860908,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 14.0,
+          "loss": 1.866458217098181e-05,
+          "part": "D1",
+          "ratio": 2.3333326843320497,
+          "z_mm": 3.0
+        },
+        {
+          "aperture": "adjuster",
+          "beam_diameter_mm": 6.000001504706239,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 26.0,
+          "loss": 4.8959574873305636e-17,
+          "part": "A1",
+          "ratio": 4.333332246601322,
+          "z_mm": 4.0
+        },
+        {
+          "aperture": "opening",
+          "beam_diameter_mm": 6.00000000653061,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 22.0,
+          "loss": 2.1004094156768057e-12,
+          "part": "C1",
+          "ratio": 3.6666666626757385,
+          "z_mm": 21.58
+        },
+        {
+          "aperture": "clear aperture, front",
+          "beam_diameter_mm": 6.0,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 21.6,
+          "loss": 5.5346100717010135e-12,
+          "part": "L1",
+          "ratio": 3.6,
+          "z_mm": 22.819843815698675
+        },
+        {
+          "aperture": "ring",
+          "beam_diameter_mm": 5.854818030986401,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 22.0,
+          "loss": 5.444770393992495e-13,
+          "part": "C1.ring",
+          "ratio": 3.7575890289955796,
+          "z_mm": 26.319843815698675
+        },
+        {
+          "aperture": "clear aperture, rear",
+          "beam_diameter_mm": 5.854818030986401,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 21.6,
+          "loss": 1.50622457083495e-12,
+          "part": "L1",
+          "ratio": 3.6892692284683872,
+          "z_mm": 26.319843815698675
+        },
+        {
+          "aperture": "ring",
+          "beam_diameter_mm": 5.588575189119278,
+          "beam_offset_mm": 0.0,
+          "diameter_mm": 26.0,
+          "loss": 1.5847420223687582e-19,
+          "part": "R1",
+          "ratio": 4.652348607677483,
+          "z_mm": 30.58
+        }
+      ],
+      "largest_single": 1.866458217098181e-05,
+      "sum": 1.866459185680099e-05,
+      "sum_of_known": 1.866459185680099e-05,
+      "unknown": []
+    },
+    "lenses": [
+      {
+        "cardinal": {
+          "bfl_mm": 93.6829799825434,
+          "efl_mm": 96.0060379632727,
+          "ffl_mm": -96.0060379632727,
+          "front_principal_from_first_vertex_mm": 0.0,
+          "front_principal_z_mm": 22.819843815698675,
+          "rear_principal_from_last_vertex_mm": -2.3230579807293,
+          "rear_principal_z_mm": 23.996785834969376
+        },
+        "center_thickness_mm": 3.5,
+        "edge_thickness_mm": 1.9964996579084138,
+        "id": "L1"
+      }
+    ],
+    "optical_path_mm": 5.273221805748568,
+    "pupils": {
+      "entrance": {
+        "diameter_mm": 14.0,
+        "z_mm": 3.5
+      },
+      "exit": {
+        "diameter_mm": 17.527073111742602,
+        "z_mm": -0.19037952683054726
+      },
+      "stop_diameter_mm": 14.0,
+      "stop_z_mm": 3.5
+    },
+    "system": {
+      "afocal": false,
+      "angular_magnification": 1.0,
+      "beam_bend_mrad": 31.248034640775987,
+      "beam_diffraction_mrad": 0.11569333738712057,
+      "beam_size_ratio": 0.9758030012485466,
+      "cardinal": {
+        "bfl_mm": 93.6829799825434,
+        "efl_mm": 96.0060379632727,
+        "ffl_mm": -96.0060379632727,
+        "front_focus_z_mm": -73.18619414757403,
+        "front_principal_from_first_vertex_mm": 0.0,
+        "front_principal_z_mm": 22.819843815698675,
+        "rear_focus_z_mm": 120.00282379824208,
+        "rear_principal_from_last_vertex_mm": -2.3230579807293,
+        "rear_principal_z_mm": 23.996785834969376
+      },
+      "determinant": 1.0,
+      "matrix": [
+        [
+          0.9758030012485466,
+          2.3230579807293035
+        ],
+        [
+          -0.010416011546925329,
+          1.0
+        ]
+      ],
+      "power_per_mm": 0.010416011546925329
+    }
+  },
+  "quantities": {
+    "back_focal_length_mm": {
+      "definition": "-A/C of the ray matrix",
+      "from": "L1 vertex 2",
+      "to": "rear focal point",
+      "unit": "mm",
+      "value": 93.6829799825434
+    },
+    "center_thickness_L1_mm": {
+      "definition": "glass on the axis",
+      "from": "L1 vertex 1",
+      "to": "L1 vertex 2",
+      "unit": "mm",
+      "value": 3.5
+    },
+    "effective_focal_length_mm": {
+      "definition": "-1/C of the ray matrix",
+      "from": "rear principal plane",
+      "to": "rear focal point",
+      "unit": "mm",
+      "value": 96.0060379632727
+    },
+    "front_focal_length_mm": {
+      "definition": "D/C of the ray matrix",
+      "from": "L1 vertex 1",
+      "to": "front focal point",
+      "unit": "mm",
+      "value": -96.0060379632727
+    },
+    "mechanical_envelope_diameter_mm": {
+      "definition": "twice the largest radius of any part",
+      "from": "axis",
+      "to": "largest radius",
+      "unit": "mm",
+      "value": 40.0
+    },
+    "mechanical_envelope_length_mm": {
+      "definition": "extent of all parts, lenses included",
+      "from": "foremost point",
+      "to": "rearmost point",
+      "unit": "mm",
+      "value": 42.0
+    },
+    "optical_path_mm": {
+      "definition": "sum of index times distance on the axis",
+      "from": "L1 vertex 1",
+      "to": "L1 vertex 2",
+      "unit": "mm",
+      "value": 5.273221805748568
+    },
+    "optical_track_length_mm": {
+      "definition": "first surface to the paraxial focus",
+      "from": "L1 vertex 1",
+      "to": "rear focal point",
+      "unit": "mm",
+      "value": 97.1829799825434
+    },
+    "seat_L1_mm": {
+      "definition": "height of the vertex over the contact circle: + away from the shoulder, - into its opening",
+      "from": "contact with the shoulder",
+      "to": "vertex on the shoulder side",
+      "unit": "mm",
+      "value": -1.260156184301323
+    },
+    "vertex_length_mm": {
+      "definition": "first to last optical surface on the axis",
+      "from": "L1 vertex 1",
+      "to": "L1 vertex 2",
+      "unit": "mm",
+      "value": 3.5
+    }
+  },
+  "schema": "opticalagent.coupled_result/1",
+  "separations": [
+    {
+      "a": "H1",
+      "b": "D1",
+      "distance_mm": 0.0,
+      "intended_contact": true,
+      "kind": "part",
+      "name": "H1 / D1",
+      "points": [
+        [
+          13.0,
+          3.0
+        ],
+        [
+          13.0,
+          3.0
+        ]
+      ],
+      "state": "contact"
+    },
+    {
+      "a": "D1",
+      "b": "A1",
+      "distance_mm": 0.0,
+      "intended_contact": true,
+      "kind": "part",
+      "name": "D1 / A1",
+      "points": [
+        [
+          16.0,
+          4.0
+        ],
+        [
+          16.0,
+          4.0
+        ]
+      ],
+      "state": "contact"
+    },
+    {
+      "a": "A1",
+      "b": "C1",
+      "distance_mm": 0.0,
+      "intended_contact": true,
+      "kind": "part",
+      "name": "A1 / C1",
+      "points": [
+        [
+          16.0,
+          21.58
+        ],
+        [
+          16.0,
+          21.58
+        ]
+      ],
+      "state": "contact"
+    },
+    {
+      "a": "C1",
+      "b": "L1",
+      "distance_mm": 0.0,
+      "intended_contact": true,
+      "kind": "part",
+      "name": "C1 / L1",
+      "points": [
+        [
+          11.0,
+          24.08
+        ],
+        [
+          11.0,
+          24.08
+        ]
+      ],
+      "state": "contact"
+    },
+    {
+      "a": "C1",
+      "b": "R1",
+      "distance_mm": 0.0,
+      "intended_contact": true,
+      "kind": "part",
+      "name": "C1 / R1",
+      "points": [
+        [
+          16.0,
+          30.58
+        ],
+        [
+          16.0,
+          30.58
+        ]
+      ],
+      "state": "contact"
+    },
+    {
+      "a": "L1",
+      "b": "C1.ring",
+      "distance_mm": 0.0,
+      "intended_contact": true,
+      "kind": "part",
+      "name": "L1 / C1 ring",
+      "points": [
+        [
+          12.0,
+          26.319843815698675
+        ],
+        [
+          12.0,
+          26.319843815698675
+        ]
+      ],
+      "state": "contact"
+    },
+    {
+      "a": "H1",
+      "b": "A1",
+      "distance_mm": 0.05000000000000071,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "H1 / A1",
+      "points": [
+        [
+          16.0,
+          4.0
+        ],
+        [
+          16.05,
+          4.0
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "H1",
+      "b": "C1",
+      "distance_mm": 0.05000000000000071,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "H1 / C1",
+      "points": [
+        [
+          16.05,
+          26.0
+        ],
+        [
+          16.0,
+          26.0
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "H1",
+      "b": "R1",
+      "distance_mm": 0.05000000000000071,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "H1 / R1",
+      "points": [
+        [
+          16.5,
+          30.58
+        ],
+        [
+          16.55,
+          30.58
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "C1",
+      "b": "C1.ring",
+      "distance_mm": 0.05000000000000071,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "C1 / C1 ring",
+      "points": [
+        [
+          13.0,
+          26.319843815698675
+        ],
+        [
+          13.05,
+          26.319843815698675
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "C1.ring",
+      "b": "R1",
+      "distance_mm": 1.260156184301323,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "C1 ring / R1",
+      "points": [
+        [
+          13.0,
+          29.319843815698675
+        ],
+        [
+          13.0,
+          30.58
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "A1",
+      "b": "L1",
+      "distance_mm": 2.919920746883719,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "A1 / L1",
+      "points": [
+        [
+          13.0,
+          21.58
+        ],
+        [
+          12.0,
+          24.323344157790263
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "H1",
+      "b": "C1.ring",
+      "distance_mm": 3.0667246479657564,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "H1 / C1 ring",
+      "points": [
+        [
+          16.05,
+          26.0
+        ],
+        [
+          13.0,
+          26.319843815698675
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "H1",
+      "b": "L1",
+      "distance_mm": 4.050000000000001,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "H1 / L1",
+      "points": [
+        [
+          16.05,
+          26.0
+        ],
+        [
+          12.0,
+          26.0
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "L1",
+      "b": "R1",
+      "distance_mm": 4.375949121578176,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "L1 / R1",
+      "points": [
+        [
+          12.0,
+          26.319843815698675
+        ],
+        [
+          13.0,
+          30.58
+        ]
+      ],
+      "state": "clear"
+    },
+    {
+      "a": "A1",
+      "b": "C1.ring",
+      "distance_mm": 4.739843815698677,
+      "intended_contact": false,
+      "kind": "part",
+      "name": "A1 / C1 ring",
+      "points": [
+        [
+          13.0,
+          21.58
+        ],
+        [
+          13.0,
+          26.319843815698675
+        ]
+      ],
+      "state": "clear"
+    }
+  ],
+  "status": "feasible",
+  "warnings": []
+}

@@ -13,6 +13,7 @@ python -m opticalagent.gui --open
 | `--workspace DIR` | folder for projects, reports and saved designs (default `opticalagent_workspace` in the current folder) |
 | `--records FILE` | your own recorded external-tool verifications (see `adapters/capability.py`) |
 | `--catalog FILE` | additional component catalogue (`docs/COMPONENTS.md`); can be repeated. Without it only synthetic components are loaded |
+| `--workers N` | processes for the simulated assemblies of *Coupled design and optimization*; the results do not depend on it |
 | `--open` | open the default browser |
 
 The version of the running program is shown at the top of every page, in the page title and on the home page, which also lists
@@ -29,6 +30,8 @@ table show the same geometry.
 | Design assistant | plain-language request, extracted requirements, questions for missing values, editable assumptions, confirmation, calculation, saved design with replay (`docs/ASSISTANT.md`) |
 | Diagnosis and redesign | failed requirements, physical cause, verified corrections with diagrams before and after, trade-offs, acceptance, report, replay |
 | Component selection | two catalogue lenses for a beam expander: ranked candidates, layout, beam along the axis, clipping, tubes, trade-offs, missing data, bill of materials |
+| Coupled design and optimization | from one request to a chosen beam expander: requirements and constraints, candidates, optical and mechanical evaluation, Pareto comparison, simulated yield, final choice, engineering report |
+| Practical alignment | one synthetic expander from the design on paper to the aligned assembly: manufacturing errors, alignment step by step, yield, remaining error, required accuracy, other hardware |
 | Optical system editor | editable spherical surfaces, marginal, chief and fan rays, Gaussian envelope, spots, ray errors, first-order data |
 | Beam propagation | Gaussian envelope through thin lenses, clipping, spacing sensitivity, search of a lens pair for a target diameter |
 | Optical performance | vectorial focus in XY, XZ and YZ; 1P, 2P and 3P; linear or logarithmic; polarization, pupil fill, eight Zernike terms |
@@ -52,7 +55,7 @@ An *Extensions* page appears only when you enabled an extension (`docs/EXTENSION
 
 ## Projects and reports
 
-A project file holds the inputs, origins, notes and compared designs, not the results; results are recalculated.
+A project file holds the inputs, origins, notes and compared designs, not the results; results are recalculated (the coupled design keeps finished results beside the projects).
 A SHA-256 digest detects edits outside the application. Reports reuse a finished tolerance run only when its inputs equal
 the saved project; everything else is recalculated when the report is made. Identical inputs give identical digests on
 the same platform.
@@ -112,6 +115,50 @@ Do not edit one project in two browser windows at the same time: the last window
 * The project file keeps the request, not the result. Versions before 0.9 ignore the request and drop it when they save.
 * The page makes no statement about aberration correction, diffraction-limited performance or suitability for short pulses.
 
+## Coupled design and optimization
+
+1. Write a request, or press the first example: *Design a 4x beam expander for a 1064 nm Gaussian beam with a 2 mm input diameter, maximum mechanical
+   length of 200 mm, and a predicted assembly yield target of 95%.* The project template *Coupled 4x beam expander, 1064 nm* holds the same request.
+2. Check the optical requirements, the mechanical constraints and the manufacturing target on the left. Grey values are first values of the page and were not
+   stated by you; the list *Assumptions* names them. Layouts, mounting options, assumed tolerances and preference weights can be changed too.
+3. *Generate candidates* calculates all combinations of layout, mount, lenses and orientation. The table *Configurations* says how many are feasible and why the others
+   are ruled out.
+4. Click a point of the Pareto plot, or a row, to see that design: optical layout with traced rays, beam envelope, three-dimensional assembly, cross-section, distances
+   between parts and the margin to every limit. The drawing (SVG) and, with CadQuery, the assembly (STEP) can be downloaded.
+5. *Run the robustness analysis* simulates assemblies with manufacturing errors. It compares the best nominal design, a simple engineering choice and the most
+   robust designs, estimates the yield of all candidates, and adds the yield to the Pareto comparison. Any other candidate can be verified on its own.
+6. Compare before and after, choose the final design with a reason, and create the engineering report (HTML, PDF, inputs, results, drawing, STEP).
+
+* The calculations are those of [COUPLED.md](COUPLED.md), [OPTIMIZE.md](OPTIMIZE.md) and [ROBUST.md](ROBUST.md), unchanged. The report folder holds `robust_study.json`, which
+  `python -m opticalagent.robust run robust_study.json` calculates again.
+* All mounts and lenses of this page are **invented demonstration parts**, and the mounting tolerances are **assumed**. A yield is a prediction of the model, not of a
+  production. "Yield shown" needs a lower confidence bound at or above the target; otherwise the page says "not reached" or "not decided".
+* If a catalogue with real components is loaded, the page searches its lenses for the same request and says what is missing. It never puts a real part into an
+  invented mount. Without such a catalogue it says that this was not checked.
+* The estimated yield of a candidate uses few samples and only orders the candidates. A verified yield uses new samples.
+* The project file keeps the request and the choice. Finished results are kept in the folder `results` of the workspace and are used again only while the complete input, the
+  package version and the content of the file are unchanged. A choice is dropped when the request changes.
+* The page designs two-lens expanders with a collimated input beam, spherical surfaces and one wavelength. It has no thermal or stress model. The alignment
+  procedure is on the next page.
+
+## Practical alignment
+
+![One simulated assembly during its alignment: direction of the beam, readings and hidden truth](images/alignment_page.png)
+
+1. *The design on paper* meets every requirement.
+2. *Manufacturing variation*: choose one of 10,000 simulated assemblies. The page shows its errors and its state with nothing adjusted, with the axial adjuster only, after the
+   practical alignment, and with the ideal compensation.
+3. *Alignment*: play the procedure or go through it step by step. Orange is the hidden truth, blue are the readings that the procedure receives.
+4. *Yield*, 5. *what remains* and 6. *required accuracy* show the stored run of [ALIGNMENT.md](ALIGNMENT.md) with 10,000 assemblies per condition.
+   Every condition and every level is marked PASS, FAIL or INCONCLUSIVE.
+7. *Other hardware*: change the errors of screws and instruments, or take a complete grade, and simulate the yield with 250 to 2,000 assemblies.
+
+* The page explains one fixed study. It uses **invented** screws, instruments, mounts and lenses and **assumed** mounting tolerances, and it is not part of a project file or report.
+* The ideal compensation knows the true errors. It is an upper bound and not a prediction.
+* Your own run uses other random numbers than the stored one, and fewer. INCONCLUSIVE means that the bounds include
+  the required 95 %, so more assemblies are needed. It does not mean that the hardware fails.
+* Assembly *n* is the same on the page and in the stored run; a test compares them.
+
 ## External tools
 
 | state | meaning |
@@ -129,10 +176,12 @@ The application never starts an external program.
 
 | page | second route |
 |---|---|
+| Coupled design and optimization | beam ratio from ray matrices against an exactly traced ray close to the axis; volumes and distances against CadQuery solids, on request and in every report |
+| Practical alignment | single assemblies against the stored run; remaining error against a formula |
 | Component selection | two rays through the lens surfaces against focal lengths and beam parameter |
 | Optical system editor | paraxial focal length against a real ray close to the axis |
 | Beam propagation | step-by-step beam parameter against one composed matrix |
-| Optical performance | field quadrature against doubled node counts |
+| Optical performance | field quadrature against doubled node counts; error estimate of ThreePhotonSim |
 | Microscope designer | pupil walk against a matrix ray; transmission against a finer quadrature |
 | Adaptive optics | residual of the sampled pupil map against the coefficients |
 | Mechanical CAD | volumes and distances against CadQuery solids, on request |
@@ -143,6 +192,9 @@ The application never starts an external program.
 The server listens on 127.0.0.1 only. It refuses requests with a foreign `Host` or `Origin`, accepts JSON only, limits the
 request size, serves files only from its own static folder and the workspace, and sends a content security policy that
 blocks external content.
+
+The application accepts requests up to 4,000,000 bytes. A larger project is not saved or imported: the application says so and names the limit, nothing is changed on the disk,
+and your changes stay in the page. Ordinary projects are far smaller.
 
 ## Limits
 

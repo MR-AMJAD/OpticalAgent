@@ -56,6 +56,9 @@ class ScanMicroscope:
         return errs
 
 
+_GAUSS: dict = {}
+
+
 def gaussian_in_disc(beam_radius: float, offset: float, aperture_radius: float, nodes: int = 96) -> float:
     """Power fraction of a Gaussian (1/e^2 radius w, centre offset h) inside a centred circular aperture of radius a.
 
@@ -70,7 +73,9 @@ def gaussian_in_disc(beam_radius: float, offset: float, aperture_radius: float, 
     high = min(a + h, math.sqrt(low * low + 20 * w * w))         # beyond it less than 1e-17 of the power is left
     if high <= low:
         return whole
-    x, wgt = np.polynomial.legendre.leggauss(nodes)
+    if nodes not in _GAUSS:                                      # the nodes only depend on their number
+        _GAUSS[nodes] = np.polynomial.legendre.leggauss(nodes)
+    x, wgt = _GAUSS[nodes]
     phi = 0.5 * math.pi * (x + 1)                                # r = low ... high, dense at both ends
     r = low + 0.5 * (high - low) * (1 - np.cos(phi))
     dr = 0.5 * (high - low) * np.sin(phi) * 0.5 * math.pi * wgt

@@ -2,7 +2,7 @@
 
 **From a requirement in plain English to an optical design that is selected, diagnosed, corrected, verified and reported, on your own computer.**
 
-Public Preview 0.9.1 · MIT licence · Python 3.10 or newer · simulation only, no measured data
+Public Preview 0.10.0 · MIT licence · Python 3.10 or newer · simulation only, no measured data
 
 ![Six steps from a request to a report: requirement, component selection, diagnosis, correction, verification, report](https://raw.githubusercontent.com/MR-AMJAD/OpticalAgent/main/docs/images/workflow.png)
 
@@ -12,15 +12,18 @@ Public Preview 0.9.1 · MIT licence · Python 3.10 or newer · simulation only, 
 * **Selects components** for a beam expander, ranks them with visible weights and explains every rejection
 * **Finds the cause** when a design misses its requirements, and proposes a correction inside your bounds
 * **Verifies** the selected design by a second method and recalculates each correction; requirements are never relaxed silently
+* **Designs optics, mount and manufacturing yield together** for a two-lens expander, from one request to a report ([guide](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/APPLICATION.md))
 * **Covers** beam expanders, relays, scanning microscopes, three-photon focusing, adaptive optics, lens mounts and tolerance yield
 
 ## Quick start
 
-Install the release from PyPI in a virtual environment.
+Install the release from PyPI in a new virtual environment. Python 3.12 is recommended; on Windows (PowerShell):
 
-```bash
+```
+py -3.12 -m venv .venv
+.venv\Scripts\activate
 python -m pip install opticalagent
-opticalagent-gui
+opticalagent-gui --open
 ```
 
 To install from source instead, put the four repositories, listed at the end of this page, side by side in one folder and run there:
@@ -91,6 +94,11 @@ accept or reject it.*
 | Three-photon focus of a high-NA objective | Monte Carlo yield per tolerance class |
 
 *Screenshots of the running application, version 0.9.0. All inputs are synthetic.*
+
+![Practical alignment page: beam direction, simulated readings and hidden truth during one alignment](https://raw.githubusercontent.com/MR-AMJAD/OpticalAgent/main/docs/images/alignment_page.png)
+
+*Practical alignment, new in version 0.10.0: one simulated assembly is aligned with noisy readings and imperfect screws. Invented hardware.
+See [docs/APPLICATION.md](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/APPLICATION.md).*
 
 ## The engineering problem
 
@@ -217,7 +225,7 @@ Focusing, wavefront correction, mechanics and yield are described in the READMEs
 | Focal length of a thick lens, ray trace against the matrix value | passed (test `test_thick_lens_efl`) |
 | 3 mm written in 33 ways, and 80 malformed or ambiguous numbers | all read as 3 mm; all rejected with the full expression quoted |
 | Five saved designs recalculated | identical digests |
-| Application driven in a real browser | 117 of 117 checks with development version 0.9.0.dev1, and 7 of 7 for the ranking weights added since |
+| Application driven in a real browser | 117 of 117 checks of the general pages, 45 of 45 of coupled design, 21 of 21 of practical alignment, version 0.10.0 |
 
 These checks compare the code with theory and with a second calculation. No design was built, and no result was
 verified with commercial software. What each model covers is listed in [docs/VALIDITY.md](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/VALIDITY.md).
@@ -225,16 +233,18 @@ verified with commercial software. What each model covers is listed in [docs/VAL
 ## Known limitations
 
 * First-order or ideal-objective models in most pages. The ray tracer has spherical surfaces and one wavelength: no
-  dispersion, aspheres, coatings or optimiser.
+  dispersion, aspheres, coatings or free optimisation of surfaces.
 * The assistant understands five kinds of task with a narrow vocabulary. Unknown wording becomes a question.
 * Lens lists and the built-in component catalogue are synthetic, not a vendor catalogue. Yields depend on assumed tolerances.
 * CAD models are envelopes, not manufacturing drawings.
 * External design programs are only detected, never started.
+* The application accepts requests up to 4,000,000 bytes. A larger project is not saved or imported: the application says so and names the limit, nothing is changed on the disk,
+  and your changes stay in the page. Ordinary projects are far smaller.
 
 ## Status
 
-Version 0.9.1 was tested on Windows 11 with Python 3.12 and 3.13, Chrome and Edge. The workflow in `.github/workflows` repeats the tests on Ubuntu and Windows with
-Python 3.10 to 3.13; version 0.9.0 passed it, and the *Actions* tab shows the state of newer versions. macOS and Firefox are not tested. The interface can still change before version 1.0.
+Version 0.10.0 was tested on Windows 11 with Python 3.10 to 3.13, and in Chrome and Edge. Windows is the supported platform of the application. The automated tests of version 0.9.1 also
+passed on Ubuntu and on Windows with Python 3.10 to 3.13 (GitHub Actions, 2026-12-26); the *Actions* tab shows newer versions. macOS and Firefox are not tested. The interface can still change before version 1.0.
 
 ## Tests
 
@@ -254,7 +264,7 @@ It needs matplotlib. `docs/figures/record_application.py` makes the recordings; 
 
 ## Documentation
 
-[Application guide](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/APPLICATION.md) · [Demonstrations](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/DEMONSTRATION.md) · [Design assistant](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/ASSISTANT.md) · [Diagnosis](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/DIAGNOSIS.md) · [Redesign](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/REDESIGN.md) · [Components](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/COMPONENTS.md) · [Selection](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/SELECTION.md) · [Beam expander tutorial](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/TUTORIAL_BEAM_EXPANDER.md) · [Installation](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/INSTALL.md) · [Packages and versions](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/PACKAGES.md) ·
+[Application guide](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/APPLICATION.md) · [Demonstrations](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/DEMONSTRATION.md) · [Design assistant](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/ASSISTANT.md) · [Diagnosis](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/DIAGNOSIS.md) · [Redesign](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/REDESIGN.md) · [Components](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/COMPONENTS.md) · [Selection](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/SELECTION.md) · [Coupled assemblies](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/COUPLED.md) · [Trade-offs](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/OPTIMIZE.md) · [Robust design](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/ROBUST.md) · [Practical alignment](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/ALIGNMENT.md) · [Beam expander tutorial](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/TUTORIAL_BEAM_EXPANDER.md) · [Installation](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/INSTALL.md) · [Packages and versions](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/PACKAGES.md) ·
 [Architecture](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/ARCHITECTURE.md) · [Extensions](https://github.com/MR-AMJAD/OpticalAgent/blob/main/docs/EXTENSIONS.md) · [Dependencies](https://github.com/MR-AMJAD/OpticalAgent/blob/main/DEPENDENCIES.md)
 
 ## The four repositories

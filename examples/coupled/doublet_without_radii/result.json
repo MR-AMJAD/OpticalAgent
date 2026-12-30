@@ -1,0 +1,62 @@
+{
+  "adjustment": null,
+  "bases": {
+    "A1": "synthetic_demonstration",
+    "C1": "synthetic_demonstration",
+    "C2": "synthetic_demonstration",
+    "H1": "synthetic_demonstration",
+    "L1": "synthetic_demonstration",
+    "L2": "synthetic_demonstration",
+    "R1": "synthetic_demonstration",
+    "S1": "synthetic_demonstration"
+  },
+  "checks": [
+    {
+      "check": "layout",
+      "limit": null,
+      "margin": null,
+      "part": "assembly",
+      "state": "unknown",
+      "text": "cannot be placed without lenses/L1/radii_mm, lenses/L1/thicknesses_mm",
+      "unit": "",
+      "value": null
+    }
+  ],
+  "config_sha256": "3e1dc9ae9b387c24c59117fc69042e846c2196318bc17c5854e483b3e737ecf3",
+  "conventions": "mm, nm, mrad; light along +z; z = 0 at datum A; radius positive with its centre to the right; losses as power fractions",
+  "layout": null,
+  "limits_of_model": [
+    "first-order optics and Gaussian beams; no aberrations and no diffraction at the apertures",
+    "coaxial rigid parts with sharp corners and flat, square faces; no preload, stress, friction or temperature",
+    "threads are plain cylinders; strength and thread standards are not checked",
+    "lenses have no chamfers and their spherical surfaces reach the full diameter",
+    "simulation only; nothing here was measured"
+  ],
+  "missing": [
+    {
+      "meaning": "radius of every surface",
+      "path": "lenses/L1/radii_mm",
+      "stops_layout": true,
+      "unit": "mm"
+    },
+    {
+      "meaning": "centre thickness of every element",
+      "path": "lenses/L1/thicknesses_mm",
+      "stops_layout": true,
+      "unit": "mm"
+    },
+    {
+      "meaning": "refractive index of every element at the wavelength of the source",
+      "path": "lenses/L1/indices",
+      "stops_layout": false,
+      "unit": ""
+    }
+  ],
+  "name": "Doublet with unknown radii",
+  "optics": null,
+  "quantities": {},
+  "schema": "opticalagent.coupled_result/1",
+  "separations": null,
+  "status": "undetermined",
+  "warnings": []
+}

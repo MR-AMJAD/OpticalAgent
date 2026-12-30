@@ -1,0 +1,49 @@
+4f relay with twofold magnification: solved
+  1203 feasible designs, 25 on the Pareto front
+  combinations: 120 impossible, 8 feasible
+  calculations: 7804 of at most 15000
+
+  Best nominal optical performance: design 7253, two cells and stop, SYN-PCX-24-48-NIR, SYN-PCX-24-96-NIR, stop 9 mm
+    conjugate_length_mm                     226.83 mm
+    object_na                             0.093912 
+    envelope_length_mm                       159.5 mm
+    robustness_sigma                        3.4641 
+    - uses 21.3 % of the allowed object_na (0.09391)
+    - uses 8.3 % of the allowed telecentricity_mrad (0.1667 mrad)
+    - uses 7.8 % of the allowed image_defocus_mm (0.3915 mm)
+    - uses 2.7 % of the allowed aberration_rms_waves (0.00186 waves)
+    - uses 0.0 % of the allowed image_magnification (2)
+    - best of 1203 feasible designs
+
+  Most compact mechanically feasible design: design 7253, two cells and stop, SYN-PCX-24-48-NIR, SYN-PCX-24-96-NIR, stop 9 mm (same design as optical)
+    conjugate_length_mm                     226.83 mm
+    object_na                             0.093912 
+    envelope_length_mm                       159.5 mm
+    robustness_sigma                        3.4641 
+    - envelope 159.50 mm long and 40.00 mm wide, the shortest of 1203 feasible designs
+    - 2 lenses, 12 parts, smallest clearance 0.05 mm
+
+  Most robust design under manufacturing variation: design 7253, two cells and stop, SYN-PCX-24-48-NIR, SYN-PCX-24-96-NIR, stop 9 mm (same design as optical)
+    conjugate_length_mm                     226.83 mm
+    object_na                             0.093912 
+    envelope_length_mm                       159.5 mm
+    robustness_sigma                        3.4641 
+    - 400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)
+    - its tightest margin, decenter_possible L1, is 3.46 standard deviations, driven by lenses/L1/decenter_mm and stack/S2/length_mm
+
+  Best match with the stated preferences: design 6754, two cells and stop, SYN-PCX-24-48-NIR, SYN-PCX-24-96-NIR, stop 9 mm
+    conjugate_length_mm                     221.44 mm
+    object_na                             0.094586 
+    envelope_length_mm                       159.5 mm
+    robustness_sigma                     0.0007375 
+    - smallest weighted loss 0.000 for conjugate_length_mm (weight 1), object_na (weight 1, aim 0.05)
+    - conjugate_length_mm: 221.4 mm
+    - object_na: 0.09459
+
+  Further design of the Pareto front: design 7549, two cells and stop, SYN-PCX-24-48-NIR, SYN-PCX-24-96-NIR, stop 9 mm
+    conjugate_length_mm                      222.4 mm
+    object_na                             0.095338 
+    envelope_length_mm                       159.5 mm
+    robustness_sigma                        2.9978 
+    - not the winner of a category; shown because the categories share designs
+  note: 1031 of 1203 feasible designs were not rated for robustness and therefore not compared for the front

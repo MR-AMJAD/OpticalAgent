@@ -1,0 +1,6 @@
+Impossible: 12x from the available lenses: infeasible
+  no design of this problem meets the requirements: every combination is ruled out
+  combinations: 1872 impossible
+  calculations: 0 of at most 6000
+  ruled out, 1728 combinations: parallel output gives a magnification of 7.9993 for every spacing, required 11.8 to 12.2
+  ruled out, 144 combinations: the lens surfaces alone transmit at most 0.9108, required 0.97

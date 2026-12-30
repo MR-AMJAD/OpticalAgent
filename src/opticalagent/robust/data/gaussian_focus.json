@@ -1,0 +1,411 @@
+{
+ "schema": "opticalagent.robust_study/1",
+ "name": "Robust Gaussian focus",
+ "description": "One lens, a focus of at most 18 um at a distance of at least 85 mm. A wide beam has too much aberration and a narrow one too large a focus, so the beam diameter has a narrow window.",
+ "problem": {
+  "schema": "opticalagent.optimization_problem/1",
+  "name": "Robust Gaussian focus",
+  "description": "One lens focuses a beam that can be set between 3 mm and 10 mm. Small focus, long working distance and low aberration compete.",
+  "architectures": [
+   {
+    "name": "lens in a cell",
+    "config": {
+     "schema": "opticalagent.coupled_assembly/1",
+     "name": "Focus in a fixed plane",
+     "description": "Stop, spacer, adjuster and one lens in a cell. The paraxial focus lies 150 mm behind the front face of the housing.",
+     "source": {
+      "wavelength_nm": 1064.0,
+      "input_diameter_mm": 6.0,
+      "m2": 1.0,
+      "waist_from_first_vertex_mm": 0.0,
+      "offset_mm": 0.0,
+      "angle_mrad": 0.0
+     },
+     "lenses": [
+      {
+       "id": "L1",
+       "component": "syn:Synthetic/SYN-PCX-24-96-NIR",
+       "reversed": false,
+       "decenter_mm": 0.0,
+       "tilt_mrad": 0.0
+      }
+     ],
+     "housing": {
+      "id": "H1",
+      "length_mm": 200.0,
+      "front_wall_mm": 3.0,
+      "opening_diameter_mm": 26.0,
+      "bore_diameter_mm": 32.1,
+      "thread_diameter_mm": 33.1,
+      "outer_diameter_mm": 40.0,
+      "thread_start_mm": 180.0,
+      "thread": "SYN-THREAD-33",
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     "stack": [
+      {
+       "type": "stop",
+       "id": "D1",
+       "length_mm": 1.0,
+       "aperture_diameter_mm": 20.0,
+       "outer_diameter_mm": 32.0,
+       "basis": "synthetic_demonstration",
+       "density_g_cm3": 2.7
+      },
+      {
+       "type": "spacer",
+       "id": "S1",
+       "length_mm": 20.0,
+       "inner_diameter_mm": 26.0,
+       "outer_diameter_mm": 32.0,
+       "basis": "synthetic_demonstration",
+       "density_g_cm3": 2.7
+      },
+      {
+       "type": "adjuster",
+       "id": "A1",
+       "length_mm": 15.0,
+       "inner_diameter_mm": 26.0,
+       "outer_diameter_mm": 32.0,
+       "travel_mm": [
+        10.0,
+        20.0
+       ],
+       "basis": "synthetic_demonstration",
+       "density_g_cm3": 2.7
+      },
+      {
+       "type": "cell",
+       "id": "C1",
+       "lens": "L1",
+       "length_mm": 9.0,
+       "outer_diameter_mm": 32.0,
+       "seat_side": "front",
+       "seat_thickness_mm": 2.5,
+       "opening_diameter_mm": 22.0,
+       "bore_diameter_mm": 24.1,
+       "thread_diameter_mm": 26.1,
+       "thread_start_mm": 4.0,
+       "thread": "SYN-THREAD-26",
+       "ring": {
+        "length_mm": 3.0,
+        "inner_diameter_mm": 22.0,
+        "outer_diameter_mm": 26.0,
+        "thread": "SYN-THREAD-26"
+       },
+       "basis": "synthetic_demonstration",
+       "density_g_cm3": 2.7
+      },
+      {
+       "type": "ring",
+       "id": "R1",
+       "length_mm": 4.0,
+       "inner_diameter_mm": 26.0,
+       "outer_diameter_mm": 33.0,
+       "thread": "SYN-THREAD-33",
+       "basis": "synthetic_demonstration",
+       "density_g_cm3": 2.7
+      }
+     ],
+     "target": {
+      "kind": "focus_at",
+      "adjuster": "A1",
+      "z_mm": 150.0,
+      "max_setting_error_mm": 0.5
+     },
+     "constraints": {
+      "min_radial_clearance_mm": 0.02,
+      "min_axial_clearance_mm": 0.2,
+      "min_seat_overlap_mm": 0.5,
+      "min_guide_length_mm": 1.0,
+      "min_thread_engagement_mm": 2.0,
+      "min_edge_thickness_mm": 1.5,
+      "min_center_thickness_mm": 1.5,
+      "max_envelope_length_mm": 150.0,
+      "max_envelope_diameter_mm": 45.0,
+      "min_aperture_ratio": 1.5,
+      "max_clipping": 0.001
+     }
+    },
+    "variables": [
+     {
+      "kind": "choice",
+      "name": "lens L1",
+      "lens": "L1",
+      "query": {
+       "kinds": [
+        "plano_convex"
+       ],
+       "classes": [
+        "synthetic"
+       ],
+       "coated_for_nm": 1064.0,
+       "diameter_mm": 24.0
+      }
+     },
+     {
+      "kind": "choice",
+      "name": "orientation L1",
+      "options": [
+       {
+        "label": "L1 as listed",
+        "set": {
+         "lenses/L1/reversed": false
+        }
+       },
+       {
+        "label": "L1 reversed",
+        "set": {
+         "lenses/L1/reversed": true
+        }
+       }
+      ]
+     },
+     {
+      "kind": "choice",
+      "name": "stop",
+      "options": [
+       {
+        "label": "stop 12 mm",
+        "set": {
+         "stack/D1/aperture_diameter_mm": 12.0
+        }
+       },
+       {
+        "label": "stop 16 mm",
+        "set": {
+         "stack/D1/aperture_diameter_mm": 16.0
+        }
+       },
+       {
+        "label": "stop 20 mm",
+        "set": {
+         "stack/D1/aperture_diameter_mm": 20.0
+        }
+       }
+      ]
+     },
+     {
+      "kind": "range",
+      "name": "input beam",
+      "path": "source/input_diameter_mm",
+      "min": 3.0,
+      "max": 10.0,
+      "start": 7.0
+     },
+     {
+      "kind": "solved",
+      "name": "S1 length",
+      "path": "stack/S1/length_mm",
+      "min": 4.0,
+      "max": 120.0,
+      "step_mm": 0.5
+     }
+    ],
+    "fit_housing": {
+     "thread_before_ring_mm": 3.0,
+     "behind_ring_mm": 1.0,
+     "step_mm": 0.5
+    }
+   }
+  ],
+  "requirements": [
+   {
+    "metric": "focus_diameter_um",
+    "max": 18.0
+   },
+   {
+    "metric": "working_distance_mm",
+    "min": 85.0
+   },
+   {
+    "metric": "aberration_rms_waves",
+    "max": 0.07
+   },
+   {
+    "metric": "clipping",
+    "max": 0.001
+   }
+  ],
+  "objectives": [
+   "focus_diameter_um",
+   "working_distance_mm",
+   "aberration_rms_waves"
+  ],
+  "tolerances": []
+ },
+ "variation": [
+  {
+   "id": "focal length",
+   "parameter": "lens_focal_length",
+   "distribution": "normal",
+   "record_field": "efl_tolerance_rel",
+   "sigma_k": 3.0
+  },
+  {
+   "id": "lens thickness",
+   "parameter": "lenses/*/thicknesses_mm/0",
+   "distribution": "normal",
+   "record_field": "center_thickness_tolerance_mm",
+   "sigma_k": 3.0
+  },
+  {
+   "id": "lens diameter",
+   "parameter": "lenses/*/diameter_mm",
+   "distribution": "uniform",
+   "record_field": "diameter_tolerance_mm",
+   "common": {
+    "cause": "lens edging batch",
+    "loading": 0.5
+   }
+  },
+  {
+   "id": "lens centration",
+   "parameter": "lens_centration",
+   "distribution": "normal",
+   "record_field": "centration_arcmin",
+   "sigma_k": 3.0
+  },
+  {
+   "id": "lens tilt on the seat",
+   "parameter": "lens_tilt",
+   "distribution": "normal",
+   "tolerance": 1.0,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "lens position in the bore",
+   "parameter": "lens_in_bore",
+   "distribution": "disc",
+   "tolerance": 1.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "cell bore",
+   "parameter": "cells/*/bore_diameter_mm",
+   "distribution": "normal",
+   "tolerance": 0.02,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration",
+   "common": {
+    "cause": "boring tool setting",
+    "loading": 0.8
+   }
+  },
+  {
+   "id": "cell outer diameter",
+   "parameter": "cells/*/outer_diameter_mm",
+   "distribution": "normal",
+   "tolerance": 0.02,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration",
+   "common": {
+    "cause": "turning tool setting",
+    "loading": 0.8
+   }
+  },
+  {
+   "id": "cell opening",
+   "parameter": "cells/*/opening_diameter_mm",
+   "distribution": "normal",
+   "tolerance": 0.1,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "cell seat thickness",
+   "parameter": "cells/*/seat_thickness_mm",
+   "distribution": "normal",
+   "tolerance": 0.05,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "mount runout",
+   "parameter": "cell_runout",
+   "distribution": "normal",
+   "tolerance": 0.03,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "cell position in the housing",
+   "parameter": "cell_in_housing",
+   "distribution": "disc",
+   "tolerance": 1.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "spacer length",
+   "parameter": "spacers/*/length_mm",
+   "distribution": "normal",
+   "tolerance": 0.05,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "housing bore",
+   "parameter": "housing/bore_diameter_mm",
+   "distribution": "normal",
+   "tolerance": 0.02,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "housing opening",
+   "parameter": "housing/opening_diameter_mm",
+   "distribution": "normal",
+   "tolerance": 0.1,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "housing thread start",
+   "parameter": "housing/thread_start_mm",
+   "distribution": "normal",
+   "tolerance": 0.1,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "input beam position",
+   "parameter": "beam_offset",
+   "distribution": "normal",
+   "tolerance": 0.1,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "input beam angle",
+   "parameter": "beam_angle",
+   "distribution": "normal",
+   "tolerance": 0.3,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "input beam diameter",
+   "parameter": "source/input_diameter_mm",
+   "distribution": "normal",
+   "tolerance": 0.2,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  },
+  {
+   "id": "axial setting",
+   "parameter": "axial_setting",
+   "distribution": "normal",
+   "tolerance": 0.03,
+   "sigma_k": 3.0,
+   "basis": "assumed_demonstration"
+  }
+ ],
+ "acceptance": {
+  "min_yield": 0.95,
+  "confidence": 0.95
+ },
+ "max_optical_loss": 0.2,
+ "scenarios": []
+}

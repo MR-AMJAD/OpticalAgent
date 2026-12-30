@@ -1,0 +1,47 @@
+Keplerian expander for an 8 mm beam: solved
+  195 feasible designs, 46 on the Pareto front
+  combinations: 236 impossible, 19 feasible, 1 not found
+  calculations: 474 of at most 6000
+
+  Best nominal optical performance: design 14, two cells, SYN-PCX-24-48-NIR, SYN-PCX-24-192-L1064, L1 as listed, L2 reversed
+    envelope_length_mm                         256 mm
+    aberration_rms_waves                 0.0031125 waves
+    pointing_sensitivity_mrad_per_mm         7.366 mrad/mm
+    robustness_sigma                       0.18084 
+    - uses 66.2 % of the allowed transmission (0.9801)
+    - uses 4.4 % of the allowed aberration_rms_waves (0.003112 waves)
+    - uses 1.3 % of the allowed clipping (1.296e-06)
+    - uses 1.0 % of the allowed divergence_ratio (1)
+    - uses 0.4 % of the allowed output_diameter_mm (8.001 mm)
+    - uses 0.0 % of the allowed output_pointing_mrad (0 mrad)
+    - best of 195 feasible designs
+    - it is not the shortest: 256 mm
+
+  Most compact mechanically feasible design: design 230, two cells, SYN-PCX-24-30-NIR, SYN-PCX-24-96-NIR, L1 as listed, L2 reversed
+    envelope_length_mm                       139.5 mm
+    aberration_rms_waves                  0.025644 waves
+    pointing_sensitivity_mrad_per_mm         14.73 mrad/mm
+    robustness_sigma                        1.8813 
+    - envelope 139.50 mm long and 40.00 mm wide, the shortest of 195 feasible designs
+    - 2 lenses, 10 parts, smallest clearance 0.05 mm
+    - 116.50 mm shorter than the best optical design, which uses 12.2 % of the optical limits on average instead of 22.3 %
+
+  Most robust design under manufacturing variation: design 15, two cells, SYN-PCX-24-48-NIR, SYN-PCX-24-192-L1064, L1 reversed, L2 as listed
+    envelope_length_mm                       264.5 mm
+    aberration_rms_waves                   0.01228 waves
+    pointing_sensitivity_mrad_per_mm         7.366 mrad/mm
+    robustness_sigma                        2.6032 
+    - 396 of 400 simulated assemblies pass (95 % interval 97.5 to 99.6 %)
+    - its tightest margin, output_diameter_mm max, is 2.60 standard deviations, driven by source/input_diameter_mm and lenses/L1/radii_mm/0
+    - the best optical design passes 64.0 % with the same random numbers
+    - the most compact design passes 93.2 % with the same random numbers
+
+  Best match with the stated preferences: design 223, two cells, SYN-PCX-24-30-NIR, SYN-PCX-24-96-NIR, L1 as listed, L2 reversed
+    envelope_length_mm                       139.5 mm
+    aberration_rms_waves                   0.02436 waves
+    pointing_sensitivity_mrad_per_mm         14.73 mrad/mm
+    robustness_sigma                       0.62094 
+    - smallest weighted loss 1.000 for envelope_length_mm (weight 2), pointing_sensitivity_mrad_per_mm (weight 1)
+    - envelope_length_mm: 139.5 mm
+    - pointing_sensitivity_mrad_per_mm: 14.73 mrad/mm
+  note: 41 of 195 feasible designs were not rated for robustness and therefore not compared for the front

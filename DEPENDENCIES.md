@@ -14,4 +14,4 @@
 | SOLIDWORKS | the user's own licensed installation; detected only | no | commercial; nothing distributed |
 
 This repository contains no third-party source code, data files, glass catalogues, vendor templates, vendor
-component data or vendor documentation. The dispersion formulas of two glasses are written in the code (see docs/REFERENCES.md). Its own licence is not selected yet (see README).
+component data or vendor documentation. The dispersion formulas of two glasses are written in the code (see docs/REFERENCES.md). Its own licence is MIT (see LICENSE).

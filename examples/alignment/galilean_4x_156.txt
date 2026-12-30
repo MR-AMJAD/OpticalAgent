@@ -1,0 +1,43 @@
+Practical alignment of the 4x expander: PASS
+  practical alignment: 9985 of 10000 new simulated assemblies pass (99.85 %); the lower bound 99.71 % meets the required 95 %
+  invented hardware and assumed tolerances; simulation only, no physical validation
+  PASS: the lower confidence bound meets the required yield
+  FAIL: the upper confidence bound is below it
+  INCONCLUSIVE: the interval contains it; these samples do not decide
+
+  verified with new random numbers; 16 statements were verified; each bound has the confidence 0.99687, so all of them hold together with 0.95
+    nothing adjusted                                                               85 of 10000  bounds   0.62 to   1.13 %  FAIL
+    ideal, axial only                                                             447 of 10000  bounds   3.92 to   5.06 %  FAIL
+    ideal compensation                                                           9985 of 10000  bounds  99.71 to  99.93 %  PASS
+    stated setting errors                                                        9985 of 10000  bounds  99.71 to  99.93 %  PASS
+    practical, axial only                                                         449 of 10000  bounds   3.94 to   5.09 %  FAIL
+    practical alignment                                                          9985 of 10000  bounds  99.71 to  99.93 %  PASS
+    Lateral setting error, without a procedure, 110 um                           9655 of 10000  bounds  96.02 to  97.03 %  PASS
+    Lateral setting error, without a procedure, 120 um                           9433 of 10000  bounds  93.67 to  94.94 %  FAIL
+    Lateral adjuster grade, 70 um                                                9679 of 10000  bounds  96.28 to  97.25 %  PASS
+    Lateral adjuster grade, 80 um                                                9520 of 10000  bounds  94.59 to  95.77 %  INCONCLUSIVE
+    Lateral resolution alone, 150 um                                             9754 of 10000  bounds  97.09 to  97.94 %  PASS
+    Lateral resolution alone, 160 um                                             9534 of 10000  bounds  94.73 to  95.90 %  INCONCLUSIVE
+    Residual pointing uncertainty of the reference axis, 0.15 mrad               9936 of 10000  bounds  99.11 to  99.56 %  PASS
+    Residual pointing uncertainty of the reference axis, 0.2 mrad                9460 of 10000  bounds  93.95 to  95.20 %  INCONCLUSIVE
+    reference, ideal                                                             4510 of 10000  bounds  43.74 to  46.47 %  FAIL
+    reference, practical                                                         4511 of 10000  bounds  43.75 to  46.48 %  FAIL
+
+  least demanding tested level demonstrated to meet 95 % under the stated assumptions, and the levels after it
+  (verification): new assemblies, the bounds above; (curve): fewer assemblies, not confirmed with new ones
+  the 122 points of the property curves are a family of their own, each bound with the confidence 0.99959; so are the 90 points for other direction limits, with 0.99944
+    Lateral setting error, without a procedure                PASS 110 um (verification); FAIL 120 um (verification)
+    Lateral adjuster grade                                    PASS 70 um (verification); INCONCLUSIVE 80 um (verification); FAIL 100 um (curve)
+    Lateral resolution alone                                  PASS 150 um (verification); INCONCLUSIVE 160 um (verification); FAIL 175 um (curve)
+    Lateral backlash                                          PASS 500 um (curve), the least demanding simulated level
+    Lateral backlash, approach from both sides                PASS 500 um (curve), the least demanding simulated level
+    Lateral repeatability                                     PASS 40 um (curve); FAIL 50 um (curve)
+    Shift when the lateral adjuster is locked                 PASS 40 um (curve); INCONCLUSIVE 50 um (curve); FAIL 75 um (curve)
+    Residual pointing uncertainty of the reference axis       PASS 0.15 mrad (verification); INCONCLUSIVE 0.2 mrad (verification); FAIL 0.25 mrad (curve)
+    Pointing noise                                            PASS 0.4 mrad (curve), the least demanding simulated level
+    Coupling of the adjusters                                 PASS 20 times (curve), the least demanding simulated level
+    Axial resolution                                          PASS 300 um (curve); FAIL 400 um (curve)
+    Axial backlash                                            PASS 1000 um (curve), the least demanding simulated level
+    Constant error of the wavefront sensor                    PASS 0.002 1/m (curve); FAIL 0.003 1/m (curve)
+    Lateral travel                                            PASS 0.15 mm (curve); FAIL 0.1 mm (curve); too large: FAIL 0.43 mm (curve)
+    Axial travel, half range                                  PASS 1.5 mm (curve); FAIL 1 mm (curve)

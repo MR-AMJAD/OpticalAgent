@@ -1,0 +1,1552 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "opticalagent.coupled_assembly/1",
+ "type": "object",
+ "description": "Coupled optical and mechanical lens assembly. mm, nm, mrad; light along +z; z = 0 at datum A; null = not known.",
+ "properties": {
+  "schema": {
+   "const": "opticalagent.coupled_assembly/1"
+  },
+  "name": {
+   "type": "string",
+   "pattern": "^[^/]+$"
+  },
+  "description": {
+   "type": "string"
+  },
+  "source": {
+   "$ref": "#/$defs/source"
+  },
+  "lenses": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "$ref": "#/$defs/lens"
+   }
+  },
+  "housing": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/housing"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "stack": {
+   "type": "array",
+   "minItems": 1,
+   "items": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/lens_part"
+     },
+     {
+      "$ref": "#/$defs/cell"
+     },
+     {
+      "$ref": "#/$defs/spacer"
+     },
+     {
+      "$ref": "#/$defs/adjuster"
+     },
+     {
+      "$ref": "#/$defs/stop"
+     },
+     {
+      "$ref": "#/$defs/ring"
+     }
+    ]
+   }
+  },
+  "target": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/target"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "constraints": {
+   "anyOf": [
+    {
+     "$ref": "#/$defs/constraints"
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "tolerances": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/tolerance"
+   }
+  }
+ },
+ "required": [
+  "schema",
+  "name",
+  "source",
+  "lenses",
+  "stack"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "source": {
+   "type": "object",
+   "properties": {
+    "wavelength_nm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "vacuum wavelength (nm)"
+    },
+    "input_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "1/e^2 intensity diameter of the input beam at its waist (mm)"
+    },
+    "m2": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "beam quality factor M^2, at least 1"
+    },
+    "waist_from_first_vertex_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "position of the input waist relative to the first optical vertex, + = downstream (mm)"
+    },
+    "offset_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "beam centre at the first vertex plane (mm)"
+    },
+    "angle_mrad": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "beam direction relative to the axis (mrad)"
+    },
+    "offset_y_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "beam centre in the second transverse plane; 0 when absent (mm)"
+    },
+    "angle_y_mrad": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "beam direction in the second transverse plane; 0 when absent (mrad)"
+    }
+   },
+   "required": [
+    "wavelength_nm",
+    "input_diameter_mm",
+    "m2",
+    "waist_from_first_vertex_mm",
+    "offset_mm",
+    "angle_mrad"
+   ],
+   "additionalProperties": false
+  },
+  "lens": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the lens, unique in the assembly"
+    },
+    "component": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "id of a catalogue component; excludes 'prescription'"
+    },
+    "prescription": {
+     "anyOf": [
+      {
+       "$ref": "#/$defs/prescription"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "surface data; excludes 'component'"
+    },
+    "from_component": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "catalogue id the prescription was taken from; written by the program"
+    },
+    "reversed": {
+     "type": "boolean",
+     "description": "true: light enters the last surface of the prescription first"
+    },
+    "decenter_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "lateral displacement of the front vertex (mm)"
+    },
+    "tilt_mrad": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "rotation about the front vertex (mrad)"
+    },
+    "decenter_y_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "displacement in the second transverse plane; 0 when absent (mm)"
+    },
+    "tilt_y_mrad": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "rotation in the second transverse plane; 0 when absent (mrad)"
+    }
+   },
+   "required": [
+    "id",
+    "reversed",
+    "decenter_mm",
+    "tilt_mrad"
+   ],
+   "additionalProperties": false
+  },
+  "prescription": {
+   "type": "object",
+   "properties": {
+    "radii_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "anyOf": [
+         {
+          "type": "number"
+         },
+         {
+          "const": "plane"
+         }
+        ]
+       },
+       "minItems": 2
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "radius of every surface (mm)"
+    },
+    "thicknesses_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "centre thickness of every element (mm)"
+    },
+    "indices": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       },
+       "minItems": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "refractive index of every element at the wavelength of the source"
+    },
+    "diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "diameter_tolerance_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "lower and upper deviation of the diameter (mm)"
+    },
+    "clear_aperture_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "clear aperture diameter (mm)"
+    },
+    "edge_thickness_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "stated edge thickness, compared with the calculated one (mm)"
+    },
+    "efl_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "stated effective focal length, compared with the calculated one (mm)"
+    },
+    "bfl_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "stated back focal length, compared with the calculated one (mm)"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    }
+   },
+   "required": [
+    "radii_mm",
+    "thicknesses_mm",
+    "indices",
+    "diameter_mm",
+    "diameter_tolerance_mm",
+    "clear_aperture_mm",
+    "basis"
+   ],
+   "additionalProperties": false
+  },
+  "housing": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the part, unique in the assembly"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial length (mm)"
+    },
+    "front_wall_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial thickness of the front wall; its inner face is the seat of the stack (mm)"
+    },
+    "opening_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "opening in the front wall (mm)"
+    },
+    "bore_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "bore that guides the parts (mm)"
+    },
+    "thread_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "diameter of the thread for the retaining ring, modelled as a plain cylinder (mm)"
+    },
+    "thread_start_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "distance from the front face to the start of the thread (mm)"
+    },
+    "thread": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "thread designation"
+    }
+   },
+   "required": [
+    "id",
+    "basis",
+    "outer_diameter_mm",
+    "length_mm",
+    "front_wall_mm",
+    "opening_diameter_mm",
+    "bore_diameter_mm",
+    "thread_diameter_mm",
+    "thread_start_mm"
+   ],
+   "additionalProperties": false
+  },
+  "cell": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the part, unique in the assembly"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial length (mm)"
+    },
+    "type": {
+     "const": "cell",
+     "description": "cell"
+    },
+    "lens": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "id of the lens in the cell"
+    },
+    "seat_side": {
+     "enum": [
+      "front",
+      "rear"
+     ],
+     "description": "end of the cell that carries the lens shoulder"
+    },
+    "seat_thickness_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial thickness of the shoulder (mm)"
+    },
+    "opening_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "opening inside the shoulder (mm)"
+    },
+    "bore_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "bore that guides the lens (mm)"
+    },
+    "thread_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "diameter of the thread for the retaining ring, modelled as a plain cylinder (mm)"
+    },
+    "thread_start_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "distance from the shoulder end of the cell to the start of the thread (mm)"
+    },
+    "thread": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "thread designation"
+    },
+    "ring": {
+     "$ref": "#/$defs/cell_ring",
+     "description": "retaining ring"
+    },
+    "mount_component": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "catalogue id of a commercial or synthetic mount this cell stands for"
+    },
+    "lateral_travel_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "largest sideways displacement of the cell from the housing axis that can be set and locked; 0 or absent: not adjustable (mm)"
+    }
+   },
+   "required": [
+    "id",
+    "basis",
+    "outer_diameter_mm",
+    "length_mm",
+    "type",
+    "lens",
+    "seat_side",
+    "seat_thickness_mm",
+    "opening_diameter_mm",
+    "bore_diameter_mm",
+    "thread_diameter_mm",
+    "thread_start_mm",
+    "ring"
+   ],
+   "additionalProperties": false
+  },
+  "cell_ring": {
+   "type": "object",
+   "properties": {
+    "inner_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "inner diameter (mm)"
+    },
+    "thread": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "thread designation"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial length (mm)"
+    }
+   },
+   "required": [
+    "inner_diameter_mm",
+    "outer_diameter_mm",
+    "length_mm"
+   ],
+   "additionalProperties": false
+  },
+  "lens_part": {
+   "type": "object",
+   "properties": {
+    "type": {
+     "const": "lens",
+     "description": "lens"
+    },
+    "lens": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "id of a lens that lies directly in the housing bore"
+    }
+   },
+   "required": [
+    "type",
+    "lens"
+   ],
+   "additionalProperties": false
+  },
+  "spacer": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the part, unique in the assembly"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial length (mm)"
+    },
+    "type": {
+     "const": "spacer",
+     "description": "spacer"
+    },
+    "inner_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "inner diameter (mm)"
+    }
+   },
+   "required": [
+    "id",
+    "basis",
+    "outer_diameter_mm",
+    "length_mm",
+    "type",
+    "inner_diameter_mm"
+   ],
+   "additionalProperties": false
+  },
+  "adjuster": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the part, unique in the assembly"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "present setting of the axial length (mm)"
+    },
+    "type": {
+     "const": "adjuster",
+     "description": "adjuster"
+    },
+    "inner_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "inner diameter (mm)"
+    },
+    "travel_mm": {
+     "anyOf": [
+      {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 2,
+       "maxItems": 2
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest and largest length that can be set (mm)"
+    }
+   },
+   "required": [
+    "id",
+    "basis",
+    "outer_diameter_mm",
+    "length_mm",
+    "type",
+    "inner_diameter_mm",
+    "travel_mm"
+   ],
+   "additionalProperties": false
+  },
+  "stop": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the part, unique in the assembly"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial length (mm)"
+    },
+    "type": {
+     "const": "stop",
+     "description": "stop"
+    },
+    "aperture_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "opening of the aperture stop (mm)"
+    }
+   },
+   "required": [
+    "id",
+    "basis",
+    "outer_diameter_mm",
+    "length_mm",
+    "type",
+    "aperture_diameter_mm"
+   ],
+   "additionalProperties": false
+  },
+  "ring": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "name of the part, unique in the assembly"
+    },
+    "basis": {
+     "enum": [
+      "synthetic_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the dimensions"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    },
+    "density_g_cm3": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "density; without it no mass is calculated (g/cm^3)"
+    },
+    "outer_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "outer diameter (mm)"
+    },
+    "length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "axial length (mm)"
+    },
+    "type": {
+     "const": "ring",
+     "description": "ring"
+    },
+    "inner_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "inner diameter (mm)"
+    },
+    "thread": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "thread designation"
+    }
+   },
+   "required": [
+    "id",
+    "basis",
+    "outer_diameter_mm",
+    "length_mm",
+    "type",
+    "inner_diameter_mm"
+   ],
+   "additionalProperties": false
+  },
+  "target": {
+   "type": "object",
+   "properties": {
+    "kind": {
+     "enum": [
+      "collimated_output",
+      "focus_at"
+     ],
+     "description": "collimated_output or focus_at"
+    },
+    "adjuster": {
+     "type": "string",
+     "pattern": "^[^/]+$",
+     "description": "adjuster that is set"
+    },
+    "z_mm": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "focus_at: position of the paraxial focus from datum A (mm)"
+    },
+    "max_setting_error_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "largest accepted distance between the present and the required setting (mm)"
+    }
+   },
+   "required": [
+    "kind",
+    "adjuster"
+   ],
+   "additionalProperties": false
+  },
+  "constraints": {
+   "type": "object",
+   "properties": {
+    "min_radial_clearance_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest radial clearance of a lens in its bore and of a part in the housing (mm)"
+    },
+    "min_axial_clearance_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest distance between a lens and any part it does not touch (mm)"
+    },
+    "min_seat_overlap_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest radial width of the ring of contact between lens and shoulder (mm)"
+    },
+    "min_guide_length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest axial length of a lens edge that lies in the plain bore, not in the thread (mm)"
+    },
+    "min_thread_engagement_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest axial length of a retaining ring inside its thread (mm)"
+    },
+    "min_edge_thickness_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest edge thickness of a lens (mm)"
+    },
+    "min_center_thickness_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest centre thickness of a lens (mm)"
+    },
+    "max_envelope_length_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "largest mechanical envelope length (mm)"
+    },
+    "max_envelope_diameter_mm": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "largest mechanical envelope diameter (mm)"
+    },
+    "min_aperture_ratio": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "smallest ratio of an aperture to the 1/e^2 beam diameter in it"
+    },
+    "max_clipping": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "largest power fraction lost at the apertures"
+    }
+   },
+   "required": [],
+   "additionalProperties": false
+  },
+  "tolerance": {
+   "type": "object",
+   "properties": {
+    "parameter": {
+     "type": "string",
+     "minLength": 1,
+     "description": "path of a number in the resolved configuration, such as stack/S1/length_mm"
+    },
+    "tolerance": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "half width in the unit of the parameter"
+    },
+    "distribution": {
+     "enum": [
+      "normal",
+      "uniform",
+      "fixed"
+     ],
+     "description": "normal, uniform or fixed"
+    },
+    "sigma_k": {
+     "anyOf": [
+      {
+       "type": "number",
+       "exclusiveMinimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "normal distribution: the tolerance is this many standard deviations"
+    },
+    "basis": {
+     "enum": [
+      "assumed_demonstration",
+      "user_entered",
+      "manufacturer_specification"
+     ],
+     "description": "origin of the tolerance"
+    },
+    "source": {
+     "anyOf": [
+      {
+       "type": "string",
+       "minLength": 1
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "description": "document the dimensions come from"
+    }
+   },
+   "required": [
+    "parameter",
+    "tolerance",
+    "distribution",
+    "basis"
+   ],
+   "additionalProperties": false
+  }
+ }
+}

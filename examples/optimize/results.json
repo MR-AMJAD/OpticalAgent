@@ -1,0 +1,1259 @@
+{
+ "galilean_expander": {
+  "status": "solved",
+  "outcomes": {
+   "feasible": 64,
+   "impossible": 1776,
+   "undetermined": 32
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 896,
+   "search": 192,
+   "simulated_assemblies": 2400
+  },
+  "feasible": 64,
+  "front": 2,
+  "nominal_best": {
+   "envelope_length_mm": 155.5,
+   "envelope_diameter_mm": 32.0,
+   "aberration_rms_waves": 7.085082423034176e-05,
+   "made_to_measure_parts": 1
+  },
+  "recommendations": [
+   {
+    "category": "optical",
+    "design": 104,
+    "reasons": [
+     "uses 66.2 % of the allowed transmission (0.9801)",
+     "uses 1.3 % of the allowed clipping (1.292e-06)",
+     "uses 0.7 % of the allowed magnification (4)",
+     "uses 0.4 % of the allowed divergence_ratio (1)",
+     "uses 0.1 % of the allowed aberration_rms_waves (7.085e-05 waves)",
+     "uses 0.0 % of the allowed output_pointing_mrad (0 mrad)",
+     "best of 64 feasible designs",
+     "it is not the shortest: 164.5 mm"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCV-24-48-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064",
+     "orientation L1": "L1 reversed",
+     "orientation L2": "L2 reversed",
+     "spacer": "spacer cut to length",
+     "thread margin": "thread starts 0.5 mm before the ring"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 7.085082423034176e-05,
+     "bore_length_ratio": 5.1246105919003115,
+     "clipping": 1.291684498152999e-06,
+     "divergence_ratio": 1.0000827799104102,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 164.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 7.99983980278664,
+     "output_half_divergence_mrad": 0.08467913440564553,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402107,
+     "predicted_yield": 0.795,
+     "robustness_sigma": 0.807267771702149,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801482345810842
+    }
+   },
+   {
+    "category": "compact",
+    "design": 85,
+    "reasons": [
+     "envelope 155.50 mm long and 32.00 mm wide, the shortest of 64 feasible designs",
+     "2 lenses, 6 parts, smallest clearance 0.05 mm",
+     "9.00 mm shorter than the best optical design, which uses 11.4 % of the optical limits on average instead of 11.5 %"
+    ],
+    "architecture": "one barrel",
+    "options": {
+     "lens L1": "SYN-PCV-24-48-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064",
+     "orientation L1": "L1 reversed",
+     "orientation L2": "L2 reversed",
+     "spacer": "stock spacer",
+     "thread margin": "thread starts 0.5 mm before the ring"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 7.085082423034176e-05,
+     "bore_length_ratio": 6.452282157676348,
+     "clipping": 1.3327105771319077e-06,
+     "divergence_ratio": 1.0000827799104102,
+     "envelope_diameter_mm": 32.0,
+     "envelope_length_mm": 155.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 7.99983980278664,
+     "output_half_divergence_mrad": 0.08467913440564553,
+     "output_pointing_mrad": 0.0,
+     "part_count": 6,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402107,
+     "predicted_yield": 0.5425,
+     "robustness_sigma": 0.45810344426268956,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801481943693934
+    }
+   },
+   {
+    "category": "robust",
+    "design": 107,
+    "reasons": [
+     "397 of 400 simulated assemblies pass (95 % interval 97.8 to 99.7 %)",
+     "its tightest margin, output_pointing_mrad max, is 2.35 standard deviations, driven by lenses/L2/decenter_mm and lenses/L1/decenter_mm",
+     "the best optical design passes 79.5 % with the same random numbers",
+     "the most compact design passes 54.2 % with the same random numbers"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCV-24-48-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064",
+     "orientation L1": "L1 reversed",
+     "orientation L2": "L2 reversed",
+     "spacer": "stock spacer",
+     "thread margin": "thread starts 3 mm before the ring"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 7.085082423034176e-05,
+     "bore_length_ratio": 5.1246105919003115,
+     "clipping": 1.291686084887006e-06,
+     "divergence_ratio": 1.0000827799104102,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 164.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 7.99983980278664,
+     "output_half_divergence_mrad": 0.08467913440564553,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402107,
+     "predicted_yield": 0.9925,
+     "robustness_sigma": 2.3514163111979665,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.980148234579529
+    }
+   },
+   {
+    "category": "preferred",
+    "design": 85,
+    "reasons": [
+     "smallest weighted loss 0.000 for envelope_length_mm (weight 1), made_to_measure_parts (weight 1)",
+     "envelope_length_mm: 155.5 mm",
+     "made_to_measure_parts: 1"
+    ],
+    "architecture": "one barrel",
+    "options": {
+     "lens L1": "SYN-PCV-24-48-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064",
+     "orientation L1": "L1 reversed",
+     "orientation L2": "L2 reversed",
+     "spacer": "stock spacer",
+     "thread margin": "thread starts 0.5 mm before the ring"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 7.085082423034176e-05,
+     "bore_length_ratio": 6.452282157676348,
+     "clipping": 1.3327105771319077e-06,
+     "divergence_ratio": 1.0000827799104102,
+     "envelope_diameter_mm": 32.0,
+     "envelope_length_mm": 155.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 7.99983980278664,
+     "output_half_divergence_mrad": 0.08467913440564553,
+     "output_pointing_mrad": 0.0,
+     "part_count": 6,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402107,
+     "predicted_yield": 0.5425,
+     "robustness_sigma": 0.45810344426268956,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801481943693934
+    }
+   }
+  ]
+ },
+ "gaussian_focus": {
+  "status": "solved",
+  "outcomes": {
+   "feasible": 15,
+   "impossible": 30,
+   "not found": 3
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 1312,
+   "search": 1112,
+   "simulated_assemblies": 2400
+  },
+  "feasible": 682,
+  "front": 144,
+  "nominal_best": {
+   "focus_diameter_um": 11.088755085006254,
+   "working_distance_mm": -87.99956859015987,
+   "aberration_rms_waves": 0.0012864319743107397
+  },
+  "recommendations": [
+   {
+    "category": "optical",
+    "design": 212,
+    "reasons": [
+     "uses 59.3 % of the allowed focus_diameter_um (17.8 um)",
+     "uses 14.8 % of the allowed aberration_rms_waves (0.01035 waves)",
+     "uses 0.0 % of the allowed clipping (2.754e-12)",
+     "best of 682 feasible designs",
+     "it is not the shortest: 90 mm"
+    ],
+    "architecture": "lens in a cell",
+    "options": {
+     "lens L1": "SYN-PCX-24-72-NIR",
+     "orientation L1": "L1 as listed",
+     "stop": "stop 20 mm"
+    },
+    "values": {
+     "input beam": 5.48046875
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.010351299828727305,
+     "bore_length_ratio": 2.803738317757009,
+     "clipping": 2.7539021586523333e-12,
+     "divergence_ratio": 296.55846787157617,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 90.0,
+     "focus_diameter_um": 17.798834351809464,
+     "lens_count": 1,
+     "made_to_measure_parts": 2,
+     "output_diameter_mm": 5.2783950452725925,
+     "output_half_divergence_mrad": 38.05661788915096,
+     "output_pointing_mrad": 0.0,
+     "part_count": 8,
+     "pointing_sensitivity_mrad_per_mm": 13.88801539590044,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 10.0,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.0,
+     "transmission": 0.9900249999972736,
+     "working_distance_mm": 59.99924053542392
+    }
+   },
+   {
+    "category": "compact",
+    "design": 677,
+    "reasons": [
+     "envelope 62.00 mm long and 40.00 mm wide, the shortest of 682 feasible designs",
+     "1 lenses, 8 parts, smallest clearance 0.05 mm",
+     "28.00 mm shorter than the best optical design, which uses 24.7 % of the optical limits on average instead of 34.4 %"
+    ],
+    "architecture": "lens in a cell",
+    "options": {
+     "lens L1": "SYN-PCX-24-96-NIR",
+     "orientation L1": "L1 reversed",
+     "stop": "stop 16 mm"
+    },
+    "values": {
+     "input beam": 5.26171875
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.014512514595317674,
+     "bore_length_ratio": 1.9314641744548287,
+     "clipping": 9.300370206060454e-09,
+     "divergence_ratio": 212.86758488757724,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 62.0,
+     "focus_diameter_um": 24.718271627751857,
+     "lens_count": 1,
+     "made_to_measure_parts": 2,
+     "output_diameter_mm": 5.26171878399466,
+     "output_half_divergence_mrad": 27.403349554530053,
+     "output_pointing_mrad": 0.0,
+     "part_count": 8,
+     "pointing_sensitivity_mrad_per_mm": 10.41601154692533,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 10.0,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.0,
+     "transmission": 0.990024990792401,
+     "working_distance_mm": 87.99793251847797
+    }
+   },
+   {
+    "category": "robust",
+    "design": 212,
+    "reasons": [
+     "400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)",
+     "its tightest margin, aberration_rms_waves max, is 10.00 standard deviations or more, driven by source/input_diameter_mm and lenses/L1/radii_mm/0",
+     "the most compact design passes 100.0 % with the same random numbers"
+    ],
+    "architecture": "lens in a cell",
+    "options": {
+     "lens L1": "SYN-PCX-24-72-NIR",
+     "orientation L1": "L1 as listed",
+     "stop": "stop 20 mm"
+    },
+    "values": {
+     "input beam": 5.48046875
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.010351299828727305,
+     "bore_length_ratio": 2.803738317757009,
+     "clipping": 2.7539021586523333e-12,
+     "divergence_ratio": 296.55846787157617,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 90.0,
+     "focus_diameter_um": 17.798834351809464,
+     "lens_count": 1,
+     "made_to_measure_parts": 2,
+     "output_diameter_mm": 5.2783950452725925,
+     "output_half_divergence_mrad": 38.05661788915096,
+     "output_pointing_mrad": 0.0,
+     "part_count": 8,
+     "pointing_sensitivity_mrad_per_mm": 13.88801539590044,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 10.0,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.0,
+     "transmission": 0.9900249999972736,
+     "working_distance_mm": 59.99924053542392
+    }
+   },
+   {
+    "category": "preferred",
+    "design": 657,
+    "reasons": [
+     "smallest weighted loss 0.000 for focus_diameter_um (weight 1, aim 20), working_distance_mm (weight 1)",
+     "focus_diameter_um: 16.71 um",
+     "working_distance_mm: 88 mm"
+    ],
+    "architecture": "lens in a cell",
+    "options": {
+     "lens L1": "SYN-PCX-24-96-NIR",
+     "orientation L1": "L1 reversed",
+     "stop": "stop 16 mm"
+    },
+    "values": {
+     "input beam": 7.78515625
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.06981345709869975,
+     "bore_length_ratio": 1.9314641744548287,
+     "clipping": 0.00021505239596023728,
+     "divergence_ratio": 465.9993657579604,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 62.0,
+     "focus_diameter_um": 16.70636664458214,
+     "lens_count": 1,
+     "made_to_measure_parts": 2,
+     "output_diameter_mm": 7.785156260495221,
+     "output_half_divergence_mrad": 40.54522758955341,
+     "output_pointing_mrad": 0.0,
+     "part_count": 8,
+     "pointing_sensitivity_mrad_per_mm": 10.41601154692533,
+     "robustness_sigma": 0.13335398174168897,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.0,
+     "transmission": 0.9898120927516896,
+     "working_distance_mm": 87.99956859015987
+    }
+   }
+  ]
+ },
+ "impossible_focus": {
+  "status": "infeasible",
+  "outcomes": {
+   "impossible": 48
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 0,
+   "search": 0,
+   "simulated_assemblies": 0
+  },
+  "feasible": 0,
+  "front": 0,
+  "nominal_best": {},
+  "recommendations": []
+ },
+ "impossible_length": {
+  "status": "infeasible",
+  "outcomes": {
+   "impossible": 256
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 0,
+   "search": 0,
+   "simulated_assemblies": 0
+  },
+  "feasible": 0,
+  "front": 0,
+  "nominal_best": {},
+  "recommendations": []
+ },
+ "impossible_magnification": {
+  "status": "infeasible",
+  "outcomes": {
+   "impossible": 1872
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 0,
+   "search": 0,
+   "simulated_assemblies": 0
+  },
+  "feasible": 0,
+  "front": 0,
+  "nominal_best": {},
+  "recommendations": []
+ },
+ "keplerian_expander": {
+  "status": "solved",
+  "outcomes": {
+   "feasible": 19,
+   "impossible": 236,
+   "not found": 1
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 2464,
+   "search": 474,
+   "simulated_assemblies": 2400
+  },
+  "feasible": 195,
+  "front": 46,
+  "nominal_best": {
+   "envelope_length_mm": 139.5,
+   "aberration_rms_waves": 0.0015275345372794038,
+   "pointing_sensitivity_mrad_per_mm": 5.892670512813161
+  },
+  "recommendations": [
+   {
+    "category": "optical",
+    "design": 14,
+    "reasons": [
+     "uses 66.2 % of the allowed transmission (0.9801)",
+     "uses 4.4 % of the allowed aberration_rms_waves (0.003112 waves)",
+     "uses 1.3 % of the allowed clipping (1.296e-06)",
+     "uses 1.0 % of the allowed divergence_ratio (1)",
+     "uses 0.4 % of the allowed output_diameter_mm (8.001 mm)",
+     "uses 0.0 % of the allowed output_pointing_mrad (0 mrad)",
+     "best of 195 feasible designs",
+     "it is not the shortest: 256 mm"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064",
+     "orientation L1": "L1 as listed",
+     "orientation L2": "L2 reversed"
+    },
+    "values": {
+     "input beam": 2.0
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0031124600063136575,
+     "bore_length_ratio": 7.975077881619938,
+     "clipping": 1.2964593260283704e-06,
+     "divergence_ratio": 1.0002064826990753,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 256.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.9995888157894735,
+     "output_diameter_mm": 8.0008293233667,
+     "output_half_divergence_mrad": 0.08467913440564546,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 0.64,
+     "robustness_sigma": 0.18084308596159013,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801482299010391
+    }
+   },
+   {
+    "category": "compact",
+    "design": 230,
+    "reasons": [
+     "envelope 139.50 mm long and 40.00 mm wide, the shortest of 195 feasible designs",
+     "2 lenses, 10 parts, smallest clearance 0.05 mm",
+     "116.50 mm shorter than the best optical design, which uses 12.2 % of the optical limits on average instead of 22.3 %"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-30-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "orientation L1": "L1 as listed",
+     "orientation L2": "L2 reversed"
+    },
+    "values": {
+     "input beam": 2.48125
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.025644482110346725,
+     "bore_length_ratio": 4.345794392523365,
+     "clipping": 8.660873254276479e-07,
+     "divergence_ratio": 1.000037538681278,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 139.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.2,
+     "output_diameter_mm": 7.940298057129345,
+     "output_half_divergence_mrad": 0.08531025664976156,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496555,
+     "predicted_yield": 0.9325,
+     "robustness_sigma": 1.8813264418903106,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.43071838728635914,
+     "transmission": 0.9801486517299406
+    }
+   },
+   {
+    "category": "robust",
+    "design": 15,
+    "reasons": [
+     "396 of 400 simulated assemblies pass (95 % interval 97.5 to 99.6 %)",
+     "its tightest margin, output_diameter_mm max, is 2.60 standard deviations, driven by source/input_diameter_mm and lenses/L1/radii_mm/0",
+     "the best optical design passes 64.0 % with the same random numbers",
+     "the most compact design passes 93.2 % with the same random numbers"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064",
+     "orientation L1": "L1 reversed",
+     "orientation L2": "L2 as listed"
+    },
+    "values": {
+     "input beam": 2.0
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.012279522068296253,
+     "bore_length_ratio": 8.2398753894081,
+     "clipping": 1.4756668741052557e-06,
+     "divergence_ratio": 1.000182688900955,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 264.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.9995888157894735,
+     "output_diameter_mm": 8.000638992549005,
+     "output_half_divergence_mrad": 0.08467913440564548,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402105,
+     "predicted_yield": 0.99,
+     "robustness_sigma": 2.603151006086409,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487248,
+     "transmission": 0.9801480542508503
+    }
+   },
+   {
+    "category": "preferred",
+    "design": 223,
+    "reasons": [
+     "smallest weighted loss 1.000 for envelope_length_mm (weight 2), pointing_sensitivity_mrad_per_mm (weight 1)",
+     "envelope_length_mm: 139.5 mm",
+     "pointing_sensitivity_mrad_per_mm: 14.73 mrad/mm"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-30-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "orientation L1": "L1 as listed",
+     "orientation L2": "L2 reversed"
+    },
+    "values": {
+     "input beam": 2.45
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.024360201910398338,
+     "bore_length_ratio": 4.345794392523365,
+     "clipping": 5.856433966403292e-07,
+     "divergence_ratio": 1.000039490837762,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 139.5,
+     "lens_count": 2,
+     "made_to_measure_parts": 1,
+     "magnification": 3.2,
+     "output_diameter_mm": 7.840309608168054,
+     "output_half_divergence_mrad": 0.08639839767845746,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496555,
+     "robustness_sigma": 0.6209415019088187,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.4252937224590751,
+     "transmission": 0.9801489266069173
+    }
+   }
+  ]
+ },
+ "lens_cells": {
+  "status": "solved",
+  "outcomes": {
+   "feasible": 54,
+   "impossible": 621
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 756,
+   "search": 675,
+   "simulated_assemblies": 2400
+  },
+  "feasible": 54,
+  "front": 6,
+  "nominal_best": {
+   "envelope_length_mm": 254.0,
+   "clipping": 1.1797618819273313e-06,
+   "smallest_clearance_mm": -0.05000000000000071
+  },
+  "recommendations": [
+   {
+    "category": "optical",
+    "design": 481,
+    "reasons": [
+     "uses 1.2 % of the allowed clipping (1.18e-06)",
+     "uses 0.7 % of the allowed magnification (4)",
+     "best of 54 feasible designs",
+     "it is not the shortest: 259 mm"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "bore": "bore 24.1 mm",
+     "cell length": "cell 12 mm, seat 4 mm",
+     "housing diameter": "housing diameter 36 mm",
+     "opening": "opening 22.6 mm",
+     "ring opening": "ring opening 22 mm"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 0.0031124600063136575,
+     "bore_length_ratio": 8.06853582554517,
+     "clipping": 1.1797618819273313e-06,
+     "divergence_ratio": 1.0002064826990753,
+     "envelope_diameter_mm": 36.0,
+     "envelope_length_mm": 259.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 8.0008293233667,
+     "output_half_divergence_mrad": 0.08467913440564546,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 4.499999999999403,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801483442819806
+    }
+   },
+   {
+    "category": "compact",
+    "design": 463,
+    "reasons": [
+     "envelope 254.00 mm long and 36.00 mm wide, the shortest of 54 feasible designs",
+     "2 lenses, 10 parts, smallest clearance 0.05 mm",
+     "5.00 mm shorter than the best optical design, which uses 0.9 % of the optical limits on average instead of 0.9 %"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "bore": "bore 24.1 mm",
+     "cell length": "cell 7 mm, seat 1.5 mm",
+     "housing diameter": "housing diameter 36 mm",
+     "opening": "opening 22.6 mm",
+     "ring opening": "ring opening 22 mm"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 0.0031124600063136575,
+     "bore_length_ratio": 7.9127725856697815,
+     "clipping": 1.1799080815597803e-06,
+     "divergence_ratio": 1.0002064826990753,
+     "envelope_diameter_mm": 36.0,
+     "envelope_length_mm": 254.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 8.0008293233667,
+     "output_half_divergence_mrad": 0.08467913440564546,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 4.499999999999403,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801483441386831
+    }
+   },
+   {
+    "category": "robust",
+    "design": 373,
+    "reasons": [
+     "400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)",
+     "its tightest margin, adjuster_setting A1, is 10.00 standard deviations or more, driven by stack/S1/length_mm and stack/C2/opening_diameter_mm",
+     "the best optical design passes 100.0 % with the same random numbers",
+     "the most compact design passes 100.0 % with the same random numbers"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "bore": "bore 24.3 mm",
+     "cell length": "cell 12 mm, seat 4 mm",
+     "housing diameter": "housing diameter 36 mm",
+     "opening": "opening 22 mm",
+     "ring opening": "ring opening 22 mm"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 0.0031124600063136575,
+     "bore_length_ratio": 8.06853582554517,
+     "clipping": 1.2963853781386685e-06,
+     "divergence_ratio": 1.0002064826990753,
+     "envelope_diameter_mm": 36.0,
+     "envelope_length_mm": 259.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 8.0008293233667,
+     "output_half_divergence_mrad": 0.08467913440564546,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 10.0,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.980148229973519
+    }
+   },
+   {
+    "category": "preferred",
+    "design": 355,
+    "reasons": [
+     "smallest weighted loss 0.000 for envelope_length_mm (weight 1), robustness_sigma (weight 1)",
+     "envelope_length_mm: 254 mm",
+     "robustness_sigma: 10"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "bore": "bore 24.3 mm",
+     "cell length": "cell 7 mm, seat 1.5 mm",
+     "housing diameter": "housing diameter 36 mm",
+     "opening": "opening 22 mm",
+     "ring opening": "ring opening 22 mm"
+    },
+    "values": {},
+    "metrics": {
+     "aberration_rms_waves": 0.0031124600063136575,
+     "bore_length_ratio": 7.9127725856697815,
+     "clipping": 1.2965315777711175e-06,
+     "divergence_ratio": 1.0002064826990753,
+     "envelope_diameter_mm": 36.0,
+     "envelope_length_mm": 254.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 3.9995888157894735,
+     "magnification_error_pct": 0.010279605263163738,
+     "output_diameter_mm": 8.0008293233667,
+     "output_half_divergence_mrad": 0.08467913440564546,
+     "output_pointing_mrad": 0.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 10.0,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487166,
+     "transmission": 0.9801482298302215
+    }
+   }
+  ]
+ },
+ "relay_4f": {
+  "status": "solved",
+  "outcomes": {
+   "feasible": 8,
+   "impossible": 120
+  },
+  "calculations": {
+   "limit": 15000,
+   "robustness": 2752,
+   "search": 7804,
+   "simulated_assemblies": 2400
+  },
+  "feasible": 1203,
+  "front": 25,
+  "nominal_best": {
+   "conjugate_length_mm": 221.4393568858116,
+   "object_na": -0.0975553734294299,
+   "envelope_length_mm": 159.5
+  },
+  "recommendations": [
+   {
+    "category": "optical",
+    "design": 7253,
+    "reasons": [
+     "uses 21.3 % of the allowed object_na (0.09391)",
+     "uses 8.3 % of the allowed telecentricity_mrad (0.1667 mrad)",
+     "uses 7.8 % of the allowed image_defocus_mm (0.3915 mm)",
+     "uses 2.7 % of the allowed aberration_rms_waves (0.00186 waves)",
+     "uses 0.0 % of the allowed image_magnification (2)",
+     "best of 1203 feasible designs"
+    ],
+    "architecture": "two cells and stop",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "stop": "stop 9 mm"
+    },
+    "values": {
+     "image distance": 10.390625,
+     "object distance": 69.50475835014399,
+     "stop position": 41.74335358343446
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0018596885939434103,
+     "bore_length_ratio": 4.968847352024922,
+     "clipping": 5.701656157204635e-26,
+     "conjugate_length_mm": 226.82998188581163,
+     "divergence_ratio": 1.0002973093594258,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 159.5,
+     "image_defocus_mm": 0.39154451075780017,
+     "image_magnification": 2.0,
+     "image_magnification_error_pct": 0.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.0,
+     "object_na": 0.09391212339473805,
+     "output_diameter_mm": 4.0011892374377025,
+     "output_half_divergence_mrad": 0.1693408594497767,
+     "output_pointing_mrad": 0.0,
+     "part_count": 12,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496562,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 3.464101615137803,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.21698659309136656,
+     "telecentricity_mrad": 0.1667139943147273,
+     "transmission": 0.9801495006250001
+    }
+   },
+   {
+    "category": "compact",
+    "design": 7253,
+    "reasons": [
+     "envelope 159.50 mm long and 40.00 mm wide, the shortest of 1203 feasible designs",
+     "2 lenses, 12 parts, smallest clearance 0.05 mm"
+    ],
+    "architecture": "two cells and stop",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "stop": "stop 9 mm"
+    },
+    "values": {
+     "image distance": 10.390625,
+     "object distance": 69.50475835014399,
+     "stop position": 41.74335358343446
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0018596885939434103,
+     "bore_length_ratio": 4.968847352024922,
+     "clipping": 5.701656157204635e-26,
+     "conjugate_length_mm": 226.82998188581163,
+     "divergence_ratio": 1.0002973093594258,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 159.5,
+     "image_defocus_mm": 0.39154451075780017,
+     "image_magnification": 2.0,
+     "image_magnification_error_pct": 0.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.0,
+     "object_na": 0.09391212339473805,
+     "output_diameter_mm": 4.0011892374377025,
+     "output_half_divergence_mrad": 0.1693408594497767,
+     "output_pointing_mrad": 0.0,
+     "part_count": 12,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496562,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 3.464101615137803,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.21698659309136656,
+     "telecentricity_mrad": 0.1667139943147273,
+     "transmission": 0.9801495006250001
+    }
+   },
+   {
+    "category": "robust",
+    "design": 7253,
+    "reasons": [
+     "400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)",
+     "its tightest margin, decenter_possible L1, is 3.46 standard deviations, driven by lenses/L1/decenter_mm and stack/S2/length_mm"
+    ],
+    "architecture": "two cells and stop",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "stop": "stop 9 mm"
+    },
+    "values": {
+     "image distance": 10.390625,
+     "object distance": 69.50475835014399,
+     "stop position": 41.74335358343446
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0018596885939434103,
+     "bore_length_ratio": 4.968847352024922,
+     "clipping": 5.701656157204635e-26,
+     "conjugate_length_mm": 226.82998188581163,
+     "divergence_ratio": 1.0002973093594258,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 159.5,
+     "image_defocus_mm": 0.39154451075780017,
+     "image_magnification": 2.0,
+     "image_magnification_error_pct": 0.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.0,
+     "object_na": 0.09391212339473805,
+     "output_diameter_mm": 4.0011892374377025,
+     "output_half_divergence_mrad": 0.1693408594497767,
+     "output_pointing_mrad": 0.0,
+     "part_count": 12,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496562,
+     "predicted_yield": 1.0,
+     "robustness_sigma": 3.464101615137803,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.21698659309136656,
+     "telecentricity_mrad": 0.1667139943147273,
+     "transmission": 0.9801495006250001
+    }
+   },
+   {
+    "category": "preferred",
+    "design": 6754,
+    "reasons": [
+     "smallest weighted loss 0.000 for conjugate_length_mm (weight 1), object_na (weight 1, aim 0.05)",
+     "conjugate_length_mm: 221.4 mm",
+     "object_na: 0.09459"
+    ],
+    "architecture": "two cells and stop",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "stop": "stop 9 mm"
+    },
+    "values": {
+     "image distance": 5.0,
+     "object distance": 69.50475835014399,
+     "stop position": 42.50507233343446
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0018596885939434103,
+     "bore_length_ratio": 4.968847352024922,
+     "clipping": 5.701656157204635e-26,
+     "conjugate_length_mm": 221.43935688581163,
+     "divergence_ratio": 1.0002973093594258,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 159.5,
+     "image_defocus_mm": -4.9990804892422,
+     "image_magnification": 2.0,
+     "image_magnification_error_pct": 0.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.0,
+     "object_na": 0.09458561771663176,
+     "output_diameter_mm": 4.0011892374377025,
+     "output_half_divergence_mrad": 0.1693408594497767,
+     "output_pointing_mrad": 0.0,
+     "part_count": 12,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496562,
+     "robustness_sigma": 0.0007374963301865737,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.21698659309136656,
+     "telecentricity_mrad": 0.8349753984283467,
+     "transmission": 0.9801495006250001
+    }
+   },
+   {
+    "category": "alternative",
+    "design": 7549,
+    "reasons": [
+     "not the winner of a category; shown because the categories share designs"
+    ],
+    "architecture": "two cells and stop",
+    "options": {
+     "lens L1": "SYN-PCX-24-48-NIR",
+     "lens L2": "SYN-PCX-24-96-NIR",
+     "stop": "stop 9 mm"
+    },
+    "values": {
+     "image distance": 5.0,
+     "object distance": 70.46178960014399,
+     "stop position": 43.26679108343446
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0018596885939434103,
+     "bore_length_ratio": 4.968847352024922,
+     "clipping": 5.701656157204635e-26,
+     "conjugate_length_mm": 222.39638813581163,
+     "divergence_ratio": 1.0002973093594258,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 159.5,
+     "image_defocus_mm": -1.1709554892422007,
+     "image_magnification": 2.0,
+     "image_magnification_error_pct": 0.0,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.0,
+     "object_na": 0.09533786087375141,
+     "output_diameter_mm": 4.0011892374377025,
+     "output_half_divergence_mrad": 0.1693408594497767,
+     "output_pointing_mrad": 0.0,
+     "part_count": 12,
+     "pointing_sensitivity_mrad_per_mm": 14.730464795496562,
+     "robustness_sigma": 2.9978163574669434,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.21698659309136656,
+     "telecentricity_mrad": 1.5139869999681193,
+     "transmission": 0.9801495006250001
+    }
+   }
+  ]
+ },
+ "scan_relay": {
+  "status": "solved",
+  "outcomes": {
+   "feasible": 4,
+   "impossible": 60
+  },
+  "calculations": {
+   "limit": 6000,
+   "robustness": 2352,
+   "search": 1519,
+   "simulated_assemblies": 2400
+  },
+  "feasible": 341,
+  "front": 35,
+  "nominal_best": {
+   "conjugate_length_mm": 171.91374092513175,
+   "aberration_rms_waves": 0.0013781373590390676,
+   "clipping": 7.113828781601939e-08
+  },
+  "recommendations": [
+   {
+    "category": "optical",
+    "design": 573,
+    "reasons": [
+     "uses 26.6 % of the allowed image_magnification (2.666)",
+     "uses 16.6 % of the allowed output_scan_angle_mrad (-22.5 mrad)",
+     "uses 4.9 % of the allowed aberration_rms_waves (0.003428 waves)",
+     "uses 2.4 % of the allowed pupil_walk_mm (0.004823 mm)",
+     "uses 0.4 % of the allowed clipping (3.877e-06)",
+     "best of 341 feasible designs",
+     "it is not the shortest: 281 mm"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-72-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064"
+    },
+    "values": {
+     "mirror distance": 93.53950250856745,
+     "pupil distance": 38.671875
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0034284654931722573,
+     "bore_length_ratio": 8.753894080996885,
+     "clipping": 3.877374681438006e-06,
+     "conjugate_length_mm": 398.461247118137,
+     "divergence_ratio": 1.0001110487658782,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 281.0,
+     "image_defocus_mm": -0.214351959351049,
+     "image_magnification": 2.6663925438596494,
+     "image_magnification_error_pct": 2.553559379217285,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.6663925438596494,
+     "output_diameter_mm": 8.000065930382977,
+     "output_half_divergence_mrad": 0.08467913440564545,
+     "output_pointing_mrad": -22.502313148966792,
+     "output_scan_angle_mrad": -22.5023131489668,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 0.9975,
+     "pupil_walk_mm": 0.004823414913411916,
+     "robustness_sigma": 3.1405829677951353,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487427,
+     "transmission": 0.9801457002181423
+    }
+   },
+   {
+    "category": "compact",
+    "design": 1232,
+    "reasons": [
+     "envelope 115.50 mm long and 40.00 mm wide, the shortest of 341 feasible designs",
+     "2 lenses, 10 parts, smallest clearance 0.05 mm",
+     "165.50 mm shorter than the best optical design, which uses 10.2 % of the optical limits on average instead of 43.5 %"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-30-NIR",
+     "lens L2": "SYN-PCX-24-72-NIR"
+    },
+    "values": {
+     "mirror distance": 37.39009772363411,
+     "pupil distance": 30.0
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.04475601735909382,
+     "bore_length_ratio": 3.598130841121495,
+     "clipping": 9.198170491941937e-08,
+     "conjugate_length_mm": 173.39811592513175,
+     "divergence_ratio": 1.0000204652249824,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 115.5,
+     "image_defocus_mm": 0.551566081787076,
+     "image_magnification": 2.4000000000000004,
+     "image_magnification_error_pct": 7.692307692307687,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.4000000000000004,
+     "output_diameter_mm": 7.200147349619873,
+     "output_half_divergence_mrad": 0.09407825524987594,
+     "output_pointing_mrad": -24.999999999999993,
+     "output_scan_angle_mrad": -25.0,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 19.64061972732875,
+     "predicted_yield": 1.0,
+     "pupil_walk_mm": -0.013789152044676883,
+     "robustness_sigma": 3.464101615137803,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.6943570978923606,
+     "transmission": 0.9801494104691779
+    }
+   },
+   {
+    "category": "robust",
+    "design": 749,
+    "reasons": [
+     "400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)",
+     "its tightest margin, decenter_possible L1, is 3.46 standard deviations, driven by lenses/L1/decenter_mm and stack/S1/length_mm",
+     "the best optical design passes 99.8 % with the same random numbers",
+     "the most compact design passes 100.0 % with the same random numbers"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-72-NIR",
+     "lens L2": "SYN-PCX-24-192-L1064"
+    },
+    "values": {
+     "mirror distance": 83.78164048010039,
+     "pupil distance": 108.046875
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.0034284654931722573,
+     "bore_length_ratio": 8.753894080996885,
+     "clipping": 9.688420373876738e-05,
+     "conjugate_length_mm": 458.07838508966995,
+     "divergence_ratio": 1.0001110487658782,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 281.0,
+     "image_defocus_mm": -0.21432790375185107,
+     "image_magnification": 2.6663925438596494,
+     "image_magnification_error_pct": 2.553559379217285,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.6663925438596494,
+     "output_diameter_mm": 8.000065930382977,
+     "output_half_divergence_mrad": 0.08467913440564545,
+     "output_pointing_mrad": -22.50231314896679,
+     "output_scan_angle_mrad": -22.5023131489668,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 7.365989592402106,
+     "predicted_yield": 1.0,
+     "pupil_walk_mm": 0.0048228736067858335,
+     "robustness_sigma": 3.464101615137803,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.10850445037487427,
+     "transmission": 0.980054539621087
+    }
+   },
+   {
+    "category": "preferred",
+    "design": 1188,
+    "reasons": [
+     "smallest weighted loss 0.000 for conjugate_length_mm (weight 1)",
+     "conjugate_length_mm: 171.9 mm"
+    ],
+    "architecture": "two cells",
+    "options": {
+     "lens L1": "SYN-PCX-24-30-NIR",
+     "lens L2": "SYN-PCX-24-72-NIR"
+    },
+    "values": {
+     "mirror distance": 35.90572272363411,
+     "pupil distance": 30.0
+    },
+    "metrics": {
+     "aberration_rms_waves": 0.04475601735909382,
+     "bore_length_ratio": 3.598130841121495,
+     "clipping": 1.5829904875808154e-07,
+     "conjugate_length_mm": 171.91374092513175,
+     "divergence_ratio": 1.0000204652249824,
+     "envelope_diameter_mm": 40.0,
+     "envelope_length_mm": 115.5,
+     "image_defocus_mm": -7.998433918212918,
+     "image_magnification": 2.4000000000000004,
+     "image_magnification_error_pct": 7.692307692307687,
+     "lens_count": 2,
+     "made_to_measure_parts": 2,
+     "magnification": 2.4000000000000004,
+     "output_diameter_mm": 7.200147349619873,
+     "output_half_divergence_mrad": 0.09407825524987594,
+     "output_pointing_mrad": -24.999999999999993,
+     "output_scan_angle_mrad": -25.000000000000004,
+     "part_count": 10,
+     "pointing_sensitivity_mrad_per_mm": 19.64061972732875,
+     "pupil_walk_mm": 0.199960847955323,
+     "robustness_sigma": 0.001882709878754222,
+     "smallest_clearance_mm": 0.05000000000000071,
+     "spacing_sensitivity_mrad_per_mm": 0.6943570978923606,
+     "transmission": 0.9801493454682665
+    }
+   }
+  ]
+ }
+}

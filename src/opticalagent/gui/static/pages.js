@@ -3,7 +3,7 @@
 "use strict";
 
 const PAGES = {
-  home: ["Home and projects", pageHome], assistant: ["Design assistant", pageAssistant], redesign: ["Diagnosis and redesign", pageRedesign], selection: ["Component selection", pageSelection], system: ["Optical system editor", pageSystem],
+  home: ["Home and projects", pageHome], assistant: ["Design assistant", pageAssistant], redesign: ["Diagnosis and redesign", pageRedesign], selection: ["Component selection", pageSelection], coupled: ["Coupled design and optimization", pageCoupled], alignment: ["Practical alignment", pageAlignment], system: ["Optical system editor", pageSystem],
   beam: ["Beam propagation", pageBeam], psf: ["Optical performance", pagePsf], microscope: ["Microscope designer", pageMicroscope],
   ao: ["Adaptive optics", pageAo], cad: ["Mechanical CAD", pageCad], tolerance: ["Tolerance analysis", pageTolerance],
   reports: ["Reports", pageReports], extensions: ["Extensions", pageExtensions]
@@ -245,7 +245,8 @@ async function pagePsf(box) {
     const ax = o.pupil_intensity.map((_, i) => -1 + 2 * i / (o.pupil_intensity.length - 1)), top = Math.max(0.1, ...o.wavefront_rad.flat().filter(x => x !== null).map(Math.abs));
     mk("pi", pup, {title: "Pupil illumination", xlabel: "pupil x", ylabel: "pupil y", equal: true, height: 260, image: {z: o.pupil_intensity, a: ax, b: ax, lo: 0, hi: 1, kind: "sequential", label: "rel."}});
     mk("pw", pup, {title: "Pupil wavefront", xlabel: "pupil x", ylabel: "pupil y", equal: true, height: 260, image: {z: o.wavefront_rad, a: ax, b: ax, lo: -top, hi: top, kind: "diverging", label: "rad"}});
-    fill(foot, footer(r));
+    const q = o.sampling;
+    fill(foot, footer(r), q ? h("p", {class: "note " + (q.converged ? "good" : "bad"), id: "psfsampling", style: "margin-top:10px"}, `${q.converged ? "\u2713" : "\u2715"} Numerical error of the field in the maps, estimated by ThreePhotonSim: ${q.error < 1e-10 ? "less than 10\u207b\u00b9\u2070" : q.error.toExponential(1)} of the largest possible field, with ${q.nr} \u00d7 ${q.nphi} integration nodes. The model error of the ideal objective is not included.`) : null);
   }
   await live.run();
 }
@@ -454,6 +455,8 @@ async function pageExtensions(box) {
 /* ================= navigation */
 const LEAD = {redesign: "Find out why a design misses its requirements, compare verified corrections, and accept one. The original design is never changed.",
   selection: "Find two catalogue lenses for a beam expander, compare the candidates and export the parts. Synthetic and real components are never mixed.",
+  coupled: "From one engineering request to a chosen beam expander: optics, mechanics and manufacturing yield are calculated together, and the reasons are shown.",
+  alignment: "A design that is perfect on paper is built with errors, loses its performance, and is aligned with imperfect screws and readings. How often does that succeed, and how precise must it be?",
   system: "Edit surfaces and see rays, beam envelope and image quality change at once.", beam: "Follow a Gaussian beam through thin lenses, or search a lens pair for a target diameter.",
   psf: "Vectorial focus of an ideal objective with polarization, pupil fill and aberrations.", microscope: "Scan relay, field, pupil fill and transmission of a laser-scanning microscope.", ao: "Correct a synthetic aberration with two public algorithms and calibrate a synthetic phase modulator.",
   cad: "Lens cells, rings and spacers in a tube, with clearances to the beam and between parts.", tolerance: "Simulate assemblies with manufacturing errors and find what limits the yield."};

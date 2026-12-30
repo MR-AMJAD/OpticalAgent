@@ -1,0 +1,275 @@
+{
+ "schema": "opticalagent.optimization_problem/1",
+ "name": "Gaussian focus in a fixed plane",
+ "description": "One lens focuses a beam that can be set between 3 mm and 10 mm. Small focus, long working distance and low aberration compete.",
+ "architectures": [
+  {
+   "name": "lens in a cell",
+   "config": {
+    "schema": "opticalagent.coupled_assembly/1",
+    "name": "Focus in a fixed plane",
+    "description": "Stop, spacer, adjuster and one lens in a cell. The paraxial focus lies 150 mm behind the front face of the housing.",
+    "source": {
+     "wavelength_nm": 1064.0,
+     "input_diameter_mm": 6.0,
+     "m2": 1.0,
+     "waist_from_first_vertex_mm": 0.0,
+     "offset_mm": 0.0,
+     "angle_mrad": 0.0
+    },
+    "lenses": [
+     {
+      "id": "L1",
+      "component": "syn:Synthetic/SYN-PCX-24-96-NIR",
+      "reversed": false,
+      "decenter_mm": 0.0,
+      "tilt_mrad": 0.0
+     }
+    ],
+    "housing": {
+     "id": "H1",
+     "length_mm": 200.0,
+     "front_wall_mm": 3.0,
+     "opening_diameter_mm": 26.0,
+     "bore_diameter_mm": 32.1,
+     "thread_diameter_mm": 33.1,
+     "outer_diameter_mm": 40.0,
+     "thread_start_mm": 180.0,
+     "thread": "SYN-THREAD-33",
+     "basis": "synthetic_demonstration",
+     "density_g_cm3": 2.7
+    },
+    "stack": [
+     {
+      "type": "stop",
+      "id": "D1",
+      "length_mm": 1.0,
+      "aperture_diameter_mm": 20.0,
+      "outer_diameter_mm": 32.0,
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "spacer",
+      "id": "S1",
+      "length_mm": 20.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 32.0,
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "adjuster",
+      "id": "A1",
+      "length_mm": 15.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 32.0,
+      "travel_mm": [
+       10.0,
+       20.0
+      ],
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "cell",
+      "id": "C1",
+      "lens": "L1",
+      "length_mm": 9.0,
+      "outer_diameter_mm": 32.0,
+      "seat_side": "front",
+      "seat_thickness_mm": 2.5,
+      "opening_diameter_mm": 22.0,
+      "bore_diameter_mm": 24.1,
+      "thread_diameter_mm": 26.1,
+      "thread_start_mm": 4.0,
+      "thread": "SYN-THREAD-26",
+      "ring": {
+       "length_mm": 3.0,
+       "inner_diameter_mm": 22.0,
+       "outer_diameter_mm": 26.0,
+       "thread": "SYN-THREAD-26"
+      },
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "ring",
+      "id": "R1",
+      "length_mm": 4.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 33.0,
+      "thread": "SYN-THREAD-33",
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     }
+    ],
+    "target": {
+     "kind": "focus_at",
+     "adjuster": "A1",
+     "z_mm": 150.0,
+     "max_setting_error_mm": 0.5
+    },
+    "constraints": {
+     "min_radial_clearance_mm": 0.02,
+     "min_axial_clearance_mm": 0.2,
+     "min_seat_overlap_mm": 0.5,
+     "min_guide_length_mm": 1.0,
+     "min_thread_engagement_mm": 2.0,
+     "min_edge_thickness_mm": 1.5,
+     "min_center_thickness_mm": 1.5,
+     "max_envelope_length_mm": 150.0,
+     "max_envelope_diameter_mm": 45.0,
+     "min_aperture_ratio": 1.5,
+     "max_clipping": 0.001
+    }
+   },
+   "variables": [
+    {
+     "kind": "choice",
+     "name": "lens L1",
+     "lens": "L1",
+     "query": {
+      "kinds": [
+       "plano_convex"
+      ],
+      "classes": [
+       "synthetic"
+      ],
+      "coated_for_nm": 1064.0,
+      "diameter_mm": 24.0
+     }
+    },
+    {
+     "kind": "choice",
+     "name": "orientation L1",
+     "options": [
+      {
+       "label": "L1 as listed",
+       "set": {
+        "lenses/L1/reversed": false
+       }
+      },
+      {
+       "label": "L1 reversed",
+       "set": {
+        "lenses/L1/reversed": true
+       }
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "name": "stop",
+     "options": [
+      {
+       "label": "stop 12 mm",
+       "set": {
+        "stack/D1/aperture_diameter_mm": 12.0
+       }
+      },
+      {
+       "label": "stop 16 mm",
+       "set": {
+        "stack/D1/aperture_diameter_mm": 16.0
+       }
+      },
+      {
+       "label": "stop 20 mm",
+       "set": {
+        "stack/D1/aperture_diameter_mm": 20.0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "range",
+     "name": "input beam",
+     "path": "source/input_diameter_mm",
+     "min": 3.0,
+     "max": 10.0,
+     "start": 6.0
+    },
+    {
+     "kind": "solved",
+     "name": "S1 length",
+     "path": "stack/S1/length_mm",
+     "min": 4.0,
+     "max": 120.0,
+     "step_mm": 0.5
+    }
+   ],
+   "fit_housing": {
+    "thread_before_ring_mm": 3.0,
+    "behind_ring_mm": 1.0,
+    "step_mm": 0.5
+   }
+  }
+ ],
+ "requirements": [
+  {
+   "metric": "focus_diameter_um",
+   "max": 30.0
+  },
+  {
+   "metric": "working_distance_mm",
+   "min": 40.0
+  },
+  {
+   "metric": "aberration_rms_waves",
+   "max": 0.07
+  },
+  {
+   "metric": "clipping",
+   "max": 0.001
+  }
+ ],
+ "objectives": [
+  "focus_diameter_um",
+  "working_distance_mm",
+  "aberration_rms_waves",
+  "robustness_sigma"
+ ],
+ "preferences": [
+  {
+   "metric": "focus_diameter_um",
+   "weight": 1.0,
+   "aim": 20.0
+  },
+  {
+   "metric": "working_distance_mm",
+   "weight": 1.0
+  }
+ ],
+ "tolerances": [
+  {
+   "parameter": "lenses/*/radii_mm/*",
+   "tolerance": 0.01,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0,
+   "relative": true
+  },
+  {
+   "parameter": "lenses/*/thicknesses_mm/0",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "stack/S1/length_mm",
+   "tolerance": 0.05,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "source/input_diameter_mm",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  }
+ ]
+}

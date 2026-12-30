@@ -7,11 +7,15 @@ src/opticalagent/
   diagnosis/   failed requirements -> tested causes -> corrective candidates (see DIAGNOSIS.md)
   redesign/    constrained search for corrections, final verification, replay (see REDESIGN.md)
   components/  component records, catalogue files, CSV import, lens pairs, tube compatibility (see COMPONENTS.md)
+  coupled/     lenses, beam and mechanical parts in one configuration, positions from contacts, checks, drawing (see COUPLED.md)
+  optimize/    choices, spacings and parts of coupled assemblies: proofs, deterministic search, front of compromises, yield (see OPTIMIZE.md)
+  robust/      as-built assemblies with random errors and adjustments, choice of a design by yield, confidence bounds (see ROBUST.md)
+  alignment/   simulated bench with imperfect adjusters and instruments, alignment by observations only, required accuracy (see ALIGNMENT.md)
   selection/   request -> checked, verified and ranked lens pairs for a beam expander (see SELECTION.md)
   adapters/    external tools known to the application; CODE V command-plan contract
   app/         public engines (own and library engines), project model, command line
   assistant/   written request -> confirmed specification -> calculation -> checked report
-  gui/         local browser application: input schemas and calculations per page, redesign page, workspace, reports, HTTP server
+  gui/         local browser application: input schemas and calculations per page, redesign page, coupled design page, workspace, reports, HTTP server
   report/      PDF writer
   reference/   synthetic inputs of the examples
 packages/opticalagent-core/   shared library, a separate distribution

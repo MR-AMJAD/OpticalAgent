@@ -227,7 +227,7 @@ class Isolation(unittest.TestCase):
         self.assertEqual((owner["vector_focus"], owner["adaptive_optics"], owner["slm_calibration"], owner["lens_cell"]),
                          ("threephotonsim", "wavefrontlab", "wavefrontlab", "optomechanicaldesigner"))
 
-    ALLOWED = {"__future__", "argparse", "ast", "base64", "csv", "http", "io", "struct", "threading", "urllib", "webbrowser",
+    ALLOWED = {"__future__", "argparse", "ast", "base64", "concurrent", "csv", "http", "io", "struct", "threading", "urllib", "webbrowser",
                "zipfile", "zlib", "dataclasses", "enum", "hashlib", "html", "importlib", "inspect",
                "json", "math", "os", "pathlib", "platform", "re", "sys", "time", "typing", "winreg", "numpy",
                "scipy", "cadquery", "opticalagent", "opticalagent_core", "threephotonsim", "wavefrontlab",

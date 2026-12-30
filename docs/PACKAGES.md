@@ -4,7 +4,7 @@ Five distributions in four repositories. Arrows point from a package to what it 
 
 ```mermaid
 graph TD
-  OA[opticalagent 0.9] --> TPS[threephotonsim 0.9.1]
+  OA[opticalagent 0.10] --> TPS[threephotonsim 0.9.1]
   OA --> WFL[wavefrontlab 0.9]
   OA --> OMD[optomechanicaldesigner 0.9]
   OA --> CORE[opticalagent-core 0.9]
@@ -21,7 +21,7 @@ graph TD
 | `threephotonsim` | `threephotonsim` | ThreePhotonSim | vectorial focusing, n-photon widths |
 | `wavefrontlab` | `wavefrontlab` | WavefrontLab | synthetic aberrations, sensorless adaptive optics, modulator calibration |
 | `optomechanicaldesigner` | `optomechanicaldesigner` | OptoMechanicalDesigner | lens cells and tubes, clearances, STEP export, tolerance analysis |
-| `opticalagent` | `opticalagent` | OpticalAgent | design assistant, graphical application, beam expander, ray tracing, scanning microscope, component catalogue |
+| `opticalagent` | `opticalagent` | OpticalAgent | design assistant, graphical application, beam expander, ray tracing, scanning microscope, component catalogue, coupled assemblies, trade-off search |
 
 Rules, enforced by a test in every package:
 
@@ -50,14 +50,17 @@ python -m pip install ./OpticalAgent/packages/opticalagent-core ./ThreePhotonSim
 
 ## Compatibility
 
-| | tested | declared, not tested |
-|---|---|---|
-| Python | 3.12, 3.13 | 3.10, 3.11 |
-| numpy | 1.26 (Python 3.12), 2.5 | 1.24, 1.25 |
-| operating system | Windows 11 | Linux, macOS |
-| CadQuery (optional) | 2.8 with Python 3.12 | 2.4 to 2.7 |
+| | tested with 0.10.0 | tested with 0.9.1 only | not tested |
+|---|---|---|---|
+| Python | 3.10, 3.11, 3.12, 3.13 | | newer than 3.13 |
+| numpy | 1.24 and 2.2 (Python 3.10), 2.4 (3.11), 1.26 (3.12), 2.5 (3.12, 3.13) | | |
+| operating system | Windows 11 | Ubuntu and Windows on GitHub | macOS |
+| CadQuery (optional) | 2.8 with Python 3.12 | | 2.4 to 2.7 |
+
+Windows is the supported platform of the application. The second column is the run of the workflow in `.github/workflows` for version 0.9.1 on 2026-12-26.
 
 | opticalagent | opticalagent-core | threephotonsim | wavefrontlab | optomechanicaldesigner |
 |---|---|---|---|---|
 | 0.9.0 | 0.9.x | 0.9.x | 0.9.x | 0.9.x |
 | 0.9.1 | 0.9.x | 0.9.1 or newer 0.9.x | 0.9.x | 0.9.x |
+| 0.10.x | 0.9.x | 0.9.1 or newer 0.9.x | 0.9.x | 0.9.x |
