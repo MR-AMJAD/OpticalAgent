@@ -1,0 +1,341 @@
+{
+ "schema": "opticalagent.optimization_problem/1",
+ "name": "Impossible: Keplerian 4x shorter than 200 mm",
+ "description": "The Keplerian form needs the sum of both focal lengths, and only one offered pair gives 4x.",
+ "architectures": [
+  {
+   "name": "two cells",
+   "config": {
+    "schema": "opticalagent.coupled_assembly/1",
+    "name": "Keplerian expander in two cells",
+    "description": "Two lenses, each in its own cell; spacer and adjuster between the cells.",
+    "source": {
+     "wavelength_nm": 1064.0,
+     "input_diameter_mm": 2.0,
+     "m2": 1.0,
+     "waist_from_first_vertex_mm": 0.0,
+     "offset_mm": 0.0,
+     "angle_mrad": 0.0
+    },
+    "lenses": [
+     {
+      "id": "L1",
+      "component": "syn:Synthetic/SYN-PCX-24-96-NIR",
+      "reversed": false,
+      "decenter_mm": 0.0,
+      "tilt_mrad": 0.0
+     },
+     {
+      "id": "L2",
+      "component": "syn:Synthetic/SYN-PCX-24-96-NIR",
+      "reversed": true,
+      "decenter_mm": 0.0,
+      "tilt_mrad": 0.0
+     }
+    ],
+    "housing": {
+     "id": "H1",
+     "length_mm": 400.0,
+     "front_wall_mm": 3.0,
+     "opening_diameter_mm": 26.0,
+     "bore_diameter_mm": 32.1,
+     "thread_diameter_mm": 33.1,
+     "outer_diameter_mm": 40.0,
+     "thread_start_mm": 380.0,
+     "thread": "SYN-THREAD-33",
+     "basis": "synthetic_demonstration",
+     "density_g_cm3": 2.7
+    },
+    "stack": [
+     {
+      "type": "cell",
+      "id": "C1",
+      "lens": "L1",
+      "length_mm": 9.0,
+      "outer_diameter_mm": 32.0,
+      "seat_side": "rear",
+      "seat_thickness_mm": 2.5,
+      "opening_diameter_mm": 22.0,
+      "bore_diameter_mm": 24.1,
+      "thread_diameter_mm": 26.1,
+      "thread_start_mm": 4.5,
+      "thread": "SYN-THREAD-26",
+      "ring": {
+       "length_mm": 3.0,
+       "inner_diameter_mm": 22.0,
+       "outer_diameter_mm": 26.0,
+       "thread": "SYN-THREAD-26"
+      },
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "spacer",
+      "id": "S1",
+      "length_mm": 100.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 32.0,
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "adjuster",
+      "id": "A1",
+      "length_mm": 15.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 32.0,
+      "travel_mm": [
+       10.0,
+       20.0
+      ],
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "cell",
+      "id": "C2",
+      "lens": "L2",
+      "length_mm": 9.0,
+      "outer_diameter_mm": 32.0,
+      "seat_side": "front",
+      "seat_thickness_mm": 2.5,
+      "opening_diameter_mm": 22.0,
+      "bore_diameter_mm": 24.1,
+      "thread_diameter_mm": 26.1,
+      "thread_start_mm": 4.0,
+      "thread": "SYN-THREAD-26",
+      "ring": {
+       "length_mm": 3.0,
+       "inner_diameter_mm": 22.0,
+       "outer_diameter_mm": 26.0,
+       "thread": "SYN-THREAD-26"
+      },
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "ring",
+      "id": "R1",
+      "length_mm": 4.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 33.0,
+      "thread": "SYN-THREAD-33",
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     }
+    ],
+    "target": {
+     "kind": "collimated_output",
+     "adjuster": "A1",
+     "max_setting_error_mm": 0.05
+    },
+    "constraints": {
+     "min_radial_clearance_mm": 0.02,
+     "min_axial_clearance_mm": 0.2,
+     "min_seat_overlap_mm": 0.5,
+     "min_guide_length_mm": 1.0,
+     "min_thread_engagement_mm": 2.0,
+     "min_edge_thickness_mm": 1.5,
+     "min_center_thickness_mm": 1.5,
+     "max_envelope_length_mm": 400.0,
+     "max_envelope_diameter_mm": 45.0,
+     "min_aperture_ratio": 1.5,
+     "max_clipping": 0.0001
+    }
+   },
+   "variables": [
+    {
+     "kind": "choice",
+     "name": "lens L1",
+     "lens": "L1",
+     "query": {
+      "kinds": [
+       "plano_convex"
+      ],
+      "classes": [
+       "synthetic"
+      ],
+      "coated_for_nm": 1064.0,
+      "diameter_mm": 24.0
+     }
+    },
+    {
+     "kind": "choice",
+     "name": "lens L2",
+     "lens": "L2",
+     "query": {
+      "kinds": [
+       "plano_convex"
+      ],
+      "classes": [
+       "synthetic"
+      ],
+      "coated_for_nm": 1064.0,
+      "diameter_mm": 24.0
+     }
+    },
+    {
+     "kind": "choice",
+     "name": "orientation L1",
+     "options": [
+      {
+       "label": "L1 as listed",
+       "set": {
+        "lenses/L1/reversed": false
+       }
+      },
+      {
+       "label": "L1 reversed",
+       "set": {
+        "lenses/L1/reversed": true
+       }
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "name": "orientation L2",
+     "options": [
+      {
+       "label": "L2 as listed",
+       "set": {
+        "lenses/L2/reversed": false
+       }
+      },
+      {
+       "label": "L2 reversed",
+       "set": {
+        "lenses/L2/reversed": true
+       }
+      }
+     ]
+    },
+    {
+     "kind": "solved",
+     "name": "S1 length",
+     "path": "stack/S1/length_mm",
+     "min": 10.0,
+     "max": 330.0,
+     "step_mm": 0.5,
+     "stock_mm": [
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0,
+      100.0,
+      110.0,
+      120.0,
+      130.0,
+      140.0,
+      150.0,
+      160.0,
+      170.0,
+      180.0,
+      190.0,
+      200.0,
+      210.0,
+      220.0,
+      230.0,
+      240.0,
+      250.0,
+      260.0,
+      270.0,
+      280.0,
+      290.0,
+      300.0,
+      310.0,
+      320.0
+     ]
+    }
+   ],
+   "fit_housing": {
+    "thread_before_ring_mm": 3.0,
+    "behind_ring_mm": 1.0,
+    "step_mm": 0.5
+   }
+  }
+ ],
+ "requirements": [
+  {
+   "metric": "magnification",
+   "target": 4.0,
+   "tolerance": 0.06
+  },
+  {
+   "metric": "divergence_ratio",
+   "max": 1.02
+  },
+  {
+   "metric": "aberration_rms_waves",
+   "max": 0.07
+  },
+  {
+   "metric": "clipping",
+   "max": 0.0001
+  },
+  {
+   "metric": "transmission",
+   "min": 0.97
+  },
+  {
+   "metric": "output_pointing_mrad",
+   "min": -0.8,
+   "max": 0.8
+  },
+  {
+   "metric": "envelope_length_mm",
+   "max": 200.0
+  }
+ ],
+ "objectives": [
+  "envelope_length_mm",
+  "aberration_rms_waves",
+  "pointing_sensitivity_mrad_per_mm",
+  "robustness_sigma"
+ ],
+ "preferences": [
+  {
+   "metric": "envelope_length_mm",
+   "weight": 2.0
+  },
+  {
+   "metric": "pointing_sensitivity_mrad_per_mm",
+   "weight": 1.0
+  }
+ ],
+ "tolerances": [
+  {
+   "parameter": "lenses/*/radii_mm/*",
+   "tolerance": 0.01,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0,
+   "relative": true
+  },
+  {
+   "parameter": "lenses/*/thicknesses_mm/0",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "lenses/*/decenter_mm",
+   "tolerance": 0.05,
+   "distribution": "uniform",
+   "basis": "assumed_demonstration"
+  },
+  {
+   "parameter": "stack/S1/length_mm",
+   "tolerance": 0.05,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  }
+ ]
+}

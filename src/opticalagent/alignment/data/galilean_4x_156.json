@@ -1,0 +1,32 @@
+{
+ "schema": "opticalagent.alignment_study/1",
+ "name": "Practical alignment of the 4x expander",
+ "description": "The robust Galilean 4x expander of the study galilean_4x, aligned with invented adjusters and instruments. Which adjustment accuracy does a yield of 95 % need?",
+ "study": "galilean_4x",
+ "design": {
+  "architecture": "two cells",
+  "options": {
+   "lens L1": "SYN-PCV-24-48-NIR", "lens L2": "SYN-PCX-24-192-L1064", "orientation L1": "L1 reversed", "orientation L2": "L2 reversed",
+   "spacer": "spacer cut to length", "thread margin": "thread starts 3 mm before the ring", "holder of 2": "cell adjustable sideways"
+  }
+ },
+ "reference": {
+  "architecture": "two cells",
+  "options": {
+   "lens L1": "SYN-PCV-24-48-NIR", "lens L2": "SYN-PCX-24-192-L1064", "orientation L1": "L1 as listed", "orientation L2": "L2 reversed",
+   "spacer": "stock spacer", "thread margin": "thread starts 3 mm before the ring", "holder of 2": "fixed cell"
+  }
+ },
+ "hardware": {
+  "class": "invented_demonstration",
+  "basis": "assumed_demonstration",
+  "axial": {"resolution_mm": 0.02, "backlash_mm": 0.05, "repeatability_mm": 0.005, "lock_shift_mm": 0.01},
+  "lateral": {"resolution_mm": 0.01, "backlash_mm": 0.02, "repeatability_mm": 0.003, "lock_shift_mm": 0.005},
+  "coupling": {"axial_to_lateral": 0.01, "lateral_to_axial": 0.01, "lateral_cross": 0.02},
+  "observation": {
+   "readings_averaged": 4, "pointing_noise_mrad": 0.02, "pointing_reference_mrad": 0.05, "pointing_scale": 0.01,
+   "curvature_noise_per_m": 0.0003, "curvature_bias_per_m": 0.0005, "curvature_scale": 0.02
+  }
+ },
+ "procedure": {"cycles": 5, "one_sided": true, "rework": 1}
+}

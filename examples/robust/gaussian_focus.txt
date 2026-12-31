@@ -1,0 +1,28 @@
+Robust Gaussian focus: reached
+  Coupled robust optimization: 9983 of 10000 new simulated assemblies pass (99.83 %); the lower bound 99.73 % reaches the required 95 %
+
+  Simple engineering baseline: none. no combination meets the nominal requirements with the starting values, so nothing simple can be built
+
+  Nominal-only optimization: design 94, lens in a cell, SYN-PCX-24-96-NIR, L1 reversed, stop 20 mm, input beam 7.227
+    length 62 mm, mean share of the optical limits 58.0 %, adjustments: axial
+    effort: 1193 calculations, 0 simulated assemblies for the selection
+    not adjusted         5116 of 10000 =  51.16 %   95 % interval 50.18 to 52.14 %
+    axial adjustment     5116 of 10000 =  51.16 %   95 % interval 50.18 to 52.14 %
+    all adjustments      5116 of 10000 =  51.16 %   95 % interval 50.18 to 52.14 %
+    required yield not reached: the upper bound 52.14 % is below the required 95 %
+    fails: focus_diameter_um max in 4884 assemblies, 4884 times as the only reason
+
+  Coupled robust optimization: design 101, lens in a cell, SYN-PCX-24-96-NIR, L1 reversed, stop 20 mm, input beam 7.446
+    length 62 mm, mean share of the optical limits 60.2 %, adjustments: axial
+    effort: 1199 calculations, 7680 simulated assemblies for the selection
+    not adjusted         9983 of 10000 =  99.83 %   95 % interval 99.73 to 99.89 %
+    axial adjustment     9983 of 10000 =  99.83 %   95 % interval 99.73 to 99.89 %
+    all adjustments      9983 of 10000 =  99.83 %   95 % interval 99.73 to 99.89 %
+    required yield shown: the lower bound 99.73 % reaches the required 95 %
+    fails: focus_diameter_um max in 17 assemblies, 17 times as the only reason
+
+  Robust optimization without lateral adjustment: none. not separate: the robust design has no lateral adjustment, or every design has one
+
+  robust minus nominal: +48.67 points of yield (95 % interval +47.69 to +49.65), optical share +2.2 points, length +0.0 mm
+
+  origin of the tolerances: 0 of 20 from manufacturers, 20 assumed for the demonstration

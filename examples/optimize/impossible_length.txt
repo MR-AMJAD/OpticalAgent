@@ -1,0 +1,6 @@
+Impossible: Keplerian 4x shorter than 200 mm: infeasible
+  no design of this problem meets the requirements: every combination is ruled out
+  combinations: 256 impossible
+  calculations: 0 of at most 6000
+  ruled out, 248 combinations: parallel output gives a magnification of 3.3331 for every spacing, required 3.94 to 4.06
+  ruled out, 8 combinations: the lenses alone are 242.7 mm long, allowed 200 mm

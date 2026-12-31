@@ -1,6 +1,6 @@
 """Local application server (standard library only).
 
-    python -m opticalagent.gui [--port 8770] [--workspace DIR] [--open] [--records FILE] [--catalog FILE]
+    python -m opticalagent.gui [--port 8770] [--workspace DIR] [--open] [--records FILE] [--catalog FILE] [--workers N]
 
 The server binds to this computer only.  It refuses requests whose Host header is not local (DNS rebinding) and
 state-changing requests from another origin, serves files only from its own static folder and the workspace, loads no
@@ -39,6 +39,8 @@ from opticalagent_core.digest import pretty_json
 from opticalagent_core.provenance import DESCRIPTIONS
 from ..components import Catalog, CatalogError
 from ..redesign import replay as replay_redesign
+from . import alignment as al
+from . import coupled as cd
 from . import redesign as rd
 from . import reporting
 from . import selection as cs
@@ -49,7 +51,8 @@ from .workspace import INPUT_STATUSES, SCHEMA, TEMPLATES, Workspace
 STATIC = Path(__file__).resolve().parent / "static"
 TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8",
          ".svg": "image/svg+xml", ".json": "application/json", ".pdf": "application/pdf", ".md": "text/plain; charset=utf-8"}
-MAX_BODY = 4_000_000
+MAX_BODY = 4_000_000                       # largest request that is accepted
+REST_BYTES, REST_IDLE_S, REST_S = 64_000_000, 2.0, 10.0      # what is still read and forgotten after a refusal; then the connection is cut
 SAFE = re.compile(r"^[A-Za-z0-9_.-]{1,120}$")
 EXAMPLES = (
     "Design a Gaussian beam expander for a 1030 nm laser with a 3 mm input beam and a 12 mm output beam.",
@@ -71,12 +74,13 @@ class LocalServer(ThreadingHTTPServer):
     could then show another version than the one just started."""
     daemon_threads = True
     allow_reuse_address = os.name != "nt"
+    request_queue_size = 64                    # connections that wait to be accepted; with the default of 5, Windows refuses the next one of a busy moment
 
 
 class App:
     """Application state: workspace, engine registry, background jobs and open design sessions."""
 
-    def __init__(self, workspace: Path, records: Path | None = None, catalogs=()):
+    def __init__(self, workspace: Path, records: Path | None = None, catalogs=(), workers: int = 1):
         self.ws = Workspace(workspace)
         self.records = records
         self.reg = default_registry()
@@ -85,6 +89,8 @@ class App:
         self.studies: dict = {}                    # complete redesign results by digest, for acceptance
         self.catalog = Catalog.load(catalogs)      # synthetic components, plus the files named at the start
         self.selections: dict = {}                 # complete selection results by digest, for downloads
+        self.coupled = cd.Desk(self.ws.results, self.catalog, workers)
+        self.bench = al.Bench()
         self.lock = threading.Lock()
         self.count = 0
 
@@ -103,7 +109,7 @@ class App:
                 "objectives": {k: dict(zip(("objective_NA", "objective_magnification", "tube_reference_mm", "n_medium"), v))
                                for k, v in OBJECTIVES.items()},
                 "templates": list(TEMPLATES), "statuses": {k: DESCRIPTIONS[k] for k in INPUT_STATUSES},
-                "redesign": rd.description(), "selection": cs.description(self.catalog), "compensators": COMPENSATORS, "examples": EXAMPLES, "tools": self.tools(), "engines": self.reg.list(),
+                "redesign": rd.description(), "selection": cs.description(self.catalog), "coupled": self.coupled.description(), "compensators": COMPENSATORS, "examples": EXAMPLES, "tools": self.tools(), "engines": self.reg.list(),
                 "capability_states": {k.value: v for k, v in LABELS.items()}, "extensions": ext,
                 "extension_errors": self.reg.extension_errors,
                 "design_tasks": {k: {"title": t.title, "fields": {f.name: {"title": f.title, "unit": f.unit, "kind": f.kind,
@@ -121,12 +127,12 @@ class App:
     # ------------------------------------------------------------------ jobs
     def start(self, kind: str, work) -> str:
         jid = self.new_id("job")
-        job = {"id": jid, "kind": kind, "status": "running", "done": 0, "total": 0, "result": None, "error": None,
+        job = {"id": jid, "kind": kind, "status": "running", "done": 0, "total": 0, "note": "", "result": None, "error": None,
                "cancel": False, "t0": time.time()}
         self.jobs[jid] = job
 
-        def progress(d, t):
-            job["done"], job["total"] = d, t
+        def progress(d, t, note=""):
+            job["done"], job["total"], job["note"] = d, t, note
 
         def run():
             try:
@@ -172,6 +178,21 @@ class App:
         if kind == "selection":
             request = cs.prepare(self.catalog, body.get("request"))
             return self.start(kind, lambda p, c: finite(cs.view(self.catalog, self.keep(cs.select(self.catalog, request)))))
+        if kind in ("coupled_candidates", "coupled_robust", "coupled_verify", "coupled_cad"):
+            b, key, desk = cd.check_block(body.get("block")), body.get("design"), self.coupled
+            desk.inputs(b)
+            work = {"coupled_candidates": lambda p, c: desk.candidates(b, p, c), "coupled_robust": lambda p, c: desk.robustness(b, p, c),
+                    "coupled_verify": lambda p, c: desk.verify(b, key, p, c), "coupled_cad": lambda p, c: desk.cad_check(b, key)}[kind]
+            return self.start(kind, lambda p, c: finite(work(p, c)))
+        if kind == "alignment_yield":
+            changes, samples = body.get("hardware"), body.get("samples")
+            al.hardware(changes)
+            return self.start(kind, lambda p, c: finite(self.bench.yields(changes, samples, p, c)))
+        if kind == "coupled_report":
+            pid, proj = body["project"], self.ws.load(body["project"])
+            if not proj["coupled"]:
+                raise ViewError("this project has no coupled design yet")
+            return self.start(kind, lambda p, c: self.coupled.report(self.ws.coupled / pid, proj["name"], proj["coupled"], p))
         if kind == "redesign_report":
             pid, proj = body["project"], self.ws.load(body["project"])
             if not proj["redesign"]:
@@ -243,6 +264,16 @@ class App:
             return rd.accepted_block(study, str(b.get("proposal", "")), str(b.get("acknowledged", "")))
         if name == "selection_read":
             return cs.read(b.get("text"))
+        if name == "coupled_read":
+            return cd.read(b.get("text"))
+        if name == "coupled_state":
+            return self.coupled.state(b.get("block"))
+        if name == "coupled_design":
+            return self.coupled.design(b.get("block"), b.get("design"))
+        if name == "alignment_overview":
+            return self.bench.overview()
+        if name == "alignment_assembly":
+            return finite(self.bench.assembly(b.get("assembly"), b.get("hardware")))
         if name == "extension":
             if b.get("engine") not in self.reg.engines:
                 raise ViewError("unknown engine")
@@ -326,6 +357,12 @@ def make_handler(app: App):
         def log_message(self, *a):
             pass
 
+        def handle(self):
+            try:
+                super().handle()
+            except ConnectionError:                # the page was closed or cancelled the request; nobody is left to answer
+                pass
+
         def reply(self, code: int, data: bytes, ctype: str, extra: dict | None = None):
             self.send_response(code)
             self.send_header("Content-Type", ctype)
@@ -338,6 +375,8 @@ def make_handler(app: App):
                              "img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'")
             for k, v in (extra or {}).items():
                 self.send_header(k, v)
+            if self.close_connection:
+                self.send_header("Connection", "close")
             self.end_headers()
             self.wfile.write(data)
 
@@ -373,6 +412,19 @@ def make_handler(app: App):
             except (OSError, ValueError):
                 pass
 
+        def refuse(self, code: int, msg: str):
+            """Answers at once, then reads what still arrives in small pieces.  Closing with unread data resets the connection, and the answer can be lost.
+            The sender closes first: a side that ends first keeps the port pair for minutes, and Windows then leaves a new connection from the same port waiting for 20 s."""
+            self.close_connection = True
+            self.connection.settimeout(REST_IDLE_S)
+            try:
+                self.fail(code, msg)
+                left, end = REST_BYTES, time.monotonic() + REST_S
+                while left > 0 and time.monotonic() < end and (part := self.rfile.read1(65536)):
+                    left -= len(part)
+            except OSError:                        # the sender has gone or stopped sending
+                pass
+
         def guarded(self, fn):
             if not self.local() or not self.same_origin():
                 self.close_connection = True
@@ -388,6 +440,11 @@ def make_handler(app: App):
                 self.fail(404, f"not found: {e}")
             except (ValueError, TypeError) as e:
                 self.fail(400, f"{type(e).__name__}: {e}")
+            except (ConnectionError, TimeoutError):
+                raise                                  # the connection itself is gone
+            except OSError as e:                       # told without the path; without an answer the page would say that the server is gone
+                self.close_connection = True
+                self.fail(500, f"a file could not be read or written: {e.strerror or type(e).__name__}")
 
         def do_GET(self):
             self.guarded(self.get)
@@ -402,7 +459,7 @@ def make_handler(app: App):
                 return self.file(STATIC, ["icon.svg"])
             if p[0] == "static":
                 return self.file(STATIC, p[1:])
-            if p[0] == "files" and len(p) >= 3 and p[1] in ("reports", "designs", "redesigns"):
+            if p[0] == "files" and len(p) >= 3 and p[1] in ("reports", "designs", "redesigns", "coupled"):
                 return self.file(getattr(app.ws, p[1]), p[2:], "download" in query)
             if p == ["api", "bootstrap"]:
                 return self.ok(app.bootstrap())
@@ -419,6 +476,8 @@ def make_handler(app: App):
                 return self.ok(app.reports(p[2]))
             if p[:2] == ["api", "projects"] and len(p) == 4 and p[3] == "redesigns":
                 return self.ok(app.reports(p[2], app.ws.redesigns))
+            if p[:2] == ["api", "projects"] and len(p) == 4 and p[3] == "coupled":
+                return self.ok(app.reports(p[2], app.ws.coupled))
             if p[:2] == ["api", "jobs"] and len(p) == 3:
                 return self.ok(app.job(p[2]))
             if p == ["api", "designs"]:
@@ -438,8 +497,7 @@ def make_handler(app: App):
         def post(self, p, query):
             n = int(self.headers.get("Content-Length") or 0)
             if n > MAX_BODY:
-                self.close_connection = True
-                return self.fail(413, "request too large")
+                return self.refuse(413, f"the project or request is too large ({n:,} bytes); at most {MAX_BODY:,} bytes can be saved or sent. Your changes are still in this page")
             if (self.headers.get("Content-Type") or "").split(";")[0] != "application/json":
                 self.rfile.read(n)
                 return self.fail(415, "JSON requests only")
@@ -454,6 +512,14 @@ def make_handler(app: App):
                 if p[2] == "step":
                     return self.reply(200, app.step_file(b), "application/octet-stream",
                                       {"Content-Disposition": 'attachment; filename="lens_tube.step"'})
+                if p[2] == "coupled_svg":
+                    return self.reply(200, app.coupled.svg(b.get("block"), b.get("design")), "image/svg+xml", {"Content-Disposition": 'attachment; filename="coupled_design.svg"'})
+                if p[2] == "coupled_step":
+                    try:
+                        data = app.coupled.step(b.get("block"), b.get("design"), app.ws.root / f"{app.new_id('export')}.step")
+                    except asm.CadUnavailable as e:
+                        raise ViewError(str(e)) from e
+                    return self.reply(200, data, "application/octet-stream", {"Content-Disposition": 'attachment; filename="coupled_design.step"'})
                 if p[2] == "selection_export":
                     data, name, ctype = app.selection_file(b)
                     return self.reply(200, data, ctype, {"Content-Disposition": f'attachment; filename="{name}"'})
@@ -481,8 +547,8 @@ def make_handler(app: App):
     return Handler
 
 
-def serve(port: int = 8770, workspace="opticalagent_workspace", records=None, seed: bool = True, catalogs=()):
-    app = App(Path(workspace), records, catalogs)
+def serve(port: int = 8770, workspace="opticalagent_workspace", records=None, seed: bool = True, catalogs=(), workers: int = 1):
+    app = App(Path(workspace), records, catalogs, workers)
     if seed:
         app.ws.seed()
     httpd = LocalServer(("127.0.0.1", port), make_handler(app))
@@ -495,10 +561,11 @@ def main(argv=None) -> int:
     ap.add_argument("--workspace", type=Path, default=Path("opticalagent_workspace"))
     ap.add_argument("--records", type=Path, help="JSON file with your own recorded external-tool verifications")
     ap.add_argument("--catalog", type=Path, action="append", default=[], help="additional component catalogue file; can be repeated")
+    ap.add_argument("--workers", type=int, default=max(1, min(6, (os.cpu_count() or 2) // 2)), help="processes for the simulated assemblies; the results do not depend on it")
     ap.add_argument("--open", action="store_true", help="open the default web browser")
     a = ap.parse_args(argv)
     try:
-        httpd, _, url = serve(a.port, a.workspace, a.records, catalogs=a.catalog)
+        httpd, _, url = serve(a.port, a.workspace, a.records, catalogs=a.catalog, workers=a.workers)
     except CatalogError as e:
         print("the component catalogue was not loaded: " + "; ".join(e.problems))
         return 2

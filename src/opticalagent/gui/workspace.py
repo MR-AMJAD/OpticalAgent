@@ -2,18 +2,22 @@
 
 Results are never stored as if they were inputs: a project holds inputs only, and every page recalculates from them.  The
 optional ``redesign`` part holds the original design with its requirements and, beside it, the design the user accepted; the optional
-``selection`` part holds the request of the component selection.
+``selection`` part holds the request of the component selection; the optional ``coupled`` part holds the request of the coupled design and the
+design the user chose.  Finished coupled results lie in the folder ``results`` and are only used while their input is unchanged.
 """
 from __future__ import annotations
 
 import json
 import re
+import threading
 import time
 from pathlib import Path
 
 from .. import __version__
 from opticalagent_core.digest import digest, pretty_json
 from opticalagent_core.provenance import Status, check_status
+from .coupled import DEMONSTRATION, read
+from .coupled import check_block as check_coupled
 from .modules import MODULES, SYSTEM_PRESETS, ViewError, resolve
 from .redesign import check_block
 from .selection import check_block as check_selection
@@ -32,7 +36,9 @@ TEMPLATES = {
         "tolerance": {"min_transmission_pct": 86.0, "max_walk_pct": 8.2, "min_fov_um": 380.0}},
     "Camera triplet, visible": {"system": SYSTEM_PRESETS["Synthetic camera triplet, 50 mm f/5"],
                                 "psf": {"wavelength_nm": 587.6, "NA": 0.1, "n_medium": 1.0, "illumination": "uniform"}},
+    "Coupled 4x beam expander, 1064 nm": {},
 }
+COUPLED = {"Coupled 4x beam expander, 1064 nm": DEMONSTRATION}       # templates that start with a request for the coupled design
 
 
 def _now() -> str:
@@ -40,7 +46,7 @@ def _now() -> str:
 
 
 def _digest(p: dict) -> str:
-    keys = ("schema", "name", "modules", "status", "comparison", "notes") + tuple(k for k in ("redesign", "selection") if p.get(k))
+    keys = ("schema", "name", "modules", "status", "comparison", "notes") + tuple(k for k in ("redesign", "selection", "coupled") if p.get(k))
     return digest({k: p[k] for k in keys})                 # projects without these parts keep their earlier digest
 
 
@@ -71,17 +77,18 @@ def check(p: dict) -> dict:
            "modules": {m: resolve(MODULES[m], mods.get(m, {})) for m in MODULES},
            "comparison": [{"name": str(c.get("name", ""))[:80], "inputs": resolve(MODULES["microscope"], c.get("inputs", {}))}
                           for c in list(p.get("comparison", []))[:6]], "redesign": check_block(p.get("redesign")),
-           "selection": check_selection(p.get("selection"))}
+           "selection": check_selection(p.get("selection")), "coupled": check_coupled(p.get("coupled"))}
     out["digest"] = _digest(out)
     return out
 
 
 class Workspace:
     def __init__(self, root: Path):
+        self.lock = threading.RLock()                       # Windows refuses to replace a project file that another request is reading
         self.root = Path(root).resolve()
-        self.projects, self.reports, self.designs, self.redesigns = (
-            self.root / n for n in ("projects", "reports", "designs", "redesigns"))
-        for d in (self.projects, self.reports, self.designs, self.redesigns):
+        self.projects, self.reports, self.designs, self.redesigns, self.coupled, self.results = (
+            self.root / n for n in ("projects", "reports", "designs", "redesigns", "coupled", "results"))
+        for d in (self.projects, self.reports, self.designs, self.redesigns, self.coupled, self.results):
             d.mkdir(parents=True, exist_ok=True)
 
     def path(self, pid: str) -> Path:
@@ -97,11 +104,15 @@ class Workspace:
             pid = f"{base}-{k}"
         return pid
 
+    def _read(self, f: Path) -> str:
+        with self.lock:
+            return f.read_text(encoding="utf-8")
+
     def list(self) -> list[dict]:
         out = []
         for f in self.projects.glob("*.json"):
             try:
-                p = json.loads(f.read_text(encoding="utf-8"))
+                p = json.loads(self._read(f))
                 out.append({"id": f.stem, "name": p["name"], "modified": p["modified"],
                             "wavelength_nm": p["modules"]["beam"]["wavelength_nm"],
                             "measured_inputs": sum(v == "measured" for v in p["status"].values()),
@@ -114,7 +125,7 @@ class Workspace:
         f = self.path(pid)
         if not f.is_file():
             raise KeyError(pid)
-        raw = json.loads(f.read_text(encoding="utf-8"))
+        raw = json.loads(self._read(f))
         p = check(raw)
         p["changed_outside"] = raw.get("digest") != p["digest"]
         return p
@@ -122,23 +133,35 @@ class Workspace:
     def save(self, pid: str, p: dict) -> dict:
         q = check({**p, "modified": _now()})
         tmp = self.path(pid).with_suffix(".tmp")
-        tmp.write_text(pretty_json(q), encoding="utf-8", newline="\n")
-        tmp.replace(self.path(pid))
+        with self.lock:
+            try:
+                tmp.write_text(pretty_json(q), encoding="utf-8", newline="\n")
+                tmp.replace(self.path(pid))
+            except OSError:
+                try:
+                    tmp.unlink(missing_ok=True)
+                except OSError:
+                    pass
+                raise
         return q
 
     def create(self, name: str, template: str | None = None) -> str:
         if template is not None and template not in TEMPLATES:
             raise ViewError(f"unknown template {template!r}")
         p = {"schema": SCHEMA, "name": name, "modules": TEMPLATES.get(template, {})}
+        if template in COUPLED:
+            p["coupled"] = {"text": COUPLED[template], "values": read(COUPLED[template])["values"], "selected": None}
         check(p)
-        pid = self._new_id(name)
-        self.save(pid, p)
+        with self.lock:
+            pid = self._new_id(name)
+            self.save(pid, p)
         return pid
 
     def add(self, p: dict, name: str | None = None) -> str:
         q = check({**p, **({"name": name} if name else {}), "created": _now()})
-        pid = self._new_id(q["name"])
-        self.save(pid, q)
+        with self.lock:
+            pid = self._new_id(q["name"])
+            self.save(pid, q)
         return pid
 
     def seed(self) -> None:

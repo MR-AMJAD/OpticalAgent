@@ -1,0 +1,418 @@
+{
+ "schema": "opticalagent.optimization_problem/1",
+ "name": "Cell sizes for a given lens pair",
+ "description": "The optics are fixed. Opening, bore and seat of both cells, the retaining rings and the housing are chosen under tight seating and clearance limits.",
+ "architectures": [
+  {
+   "name": "two cells",
+   "config": {
+    "schema": "opticalagent.coupled_assembly/1",
+    "name": "Keplerian expander with variable cells",
+    "description": "Two lenses, each in its own cell; spacer and adjuster between the cells.",
+    "source": {
+     "wavelength_nm": 1064.0,
+     "input_diameter_mm": 2.0,
+     "m2": 1.0,
+     "waist_from_first_vertex_mm": 0.0,
+     "offset_mm": 0.0,
+     "angle_mrad": 0.0
+    },
+    "lenses": [
+     {
+      "id": "L1",
+      "component": "syn:Synthetic/SYN-PCX-24-48-NIR",
+      "reversed": false,
+      "decenter_mm": 0.0,
+      "tilt_mrad": 0.0
+     },
+     {
+      "id": "L2",
+      "component": "syn:Synthetic/SYN-PCX-24-192-NIR",
+      "reversed": true,
+      "decenter_mm": 0.0,
+      "tilt_mrad": 0.0
+     }
+    ],
+    "housing": {
+     "id": "H1",
+     "length_mm": 400.0,
+     "front_wall_mm": 3.0,
+     "opening_diameter_mm": 26.0,
+     "bore_diameter_mm": 32.1,
+     "thread_diameter_mm": 33.1,
+     "outer_diameter_mm": 40.0,
+     "thread_start_mm": 380.0,
+     "thread": "SYN-THREAD-33",
+     "basis": "synthetic_demonstration",
+     "density_g_cm3": 2.7
+    },
+    "stack": [
+     {
+      "type": "cell",
+      "id": "C1",
+      "lens": "L1",
+      "length_mm": 9.0,
+      "outer_diameter_mm": 32.0,
+      "seat_side": "rear",
+      "seat_thickness_mm": 2.5,
+      "opening_diameter_mm": 22.0,
+      "bore_diameter_mm": 24.1,
+      "thread_diameter_mm": 26.1,
+      "thread_start_mm": 4.5,
+      "thread": "SYN-THREAD-26",
+      "ring": {
+       "length_mm": 3.0,
+       "inner_diameter_mm": 22.0,
+       "outer_diameter_mm": 26.0,
+       "thread": "SYN-THREAD-26"
+      },
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "spacer",
+      "id": "S1",
+      "length_mm": 100.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 32.0,
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "adjuster",
+      "id": "A1",
+      "length_mm": 15.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 32.0,
+      "travel_mm": [
+       10.0,
+       20.0
+      ],
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "cell",
+      "id": "C2",
+      "lens": "L2",
+      "length_mm": 9.0,
+      "outer_diameter_mm": 32.0,
+      "seat_side": "front",
+      "seat_thickness_mm": 2.5,
+      "opening_diameter_mm": 22.0,
+      "bore_diameter_mm": 24.1,
+      "thread_diameter_mm": 26.1,
+      "thread_start_mm": 4.0,
+      "thread": "SYN-THREAD-26",
+      "ring": {
+       "length_mm": 3.0,
+       "inner_diameter_mm": 22.0,
+       "outer_diameter_mm": 26.0,
+       "thread": "SYN-THREAD-26"
+      },
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     },
+     {
+      "type": "ring",
+      "id": "R1",
+      "length_mm": 4.0,
+      "inner_diameter_mm": 26.0,
+      "outer_diameter_mm": 33.0,
+      "thread": "SYN-THREAD-33",
+      "basis": "synthetic_demonstration",
+      "density_g_cm3": 2.7
+     }
+    ],
+    "target": {
+     "kind": "collimated_output",
+     "adjuster": "A1",
+     "max_setting_error_mm": 0.05
+    },
+    "constraints": {
+     "min_radial_clearance_mm": 0.02,
+     "min_axial_clearance_mm": 0.2,
+     "min_seat_overlap_mm": 0.5,
+     "min_guide_length_mm": 1.0,
+     "min_thread_engagement_mm": 2.0,
+     "min_edge_thickness_mm": 1.5,
+     "min_center_thickness_mm": 1.5,
+     "max_envelope_length_mm": 400.0,
+     "max_envelope_diameter_mm": 45.0,
+     "min_aperture_ratio": 1.5,
+     "max_clipping": 0.0001
+    }
+   },
+   "variables": [
+    {
+     "kind": "choice",
+     "name": "opening",
+     "options": [
+      {
+       "label": "opening 20 mm",
+       "set": {
+        "stack/C1/opening_diameter_mm": 20.0,
+        "stack/C2/opening_diameter_mm": 20.0
+       }
+      },
+      {
+       "label": "opening 21.7 mm",
+       "set": {
+        "stack/C1/opening_diameter_mm": 21.7,
+        "stack/C2/opening_diameter_mm": 21.7
+       }
+      },
+      {
+       "label": "opening 22 mm",
+       "set": {
+        "stack/C1/opening_diameter_mm": 22.0,
+        "stack/C2/opening_diameter_mm": 22.0
+       }
+      },
+      {
+       "label": "opening 22.6 mm",
+       "set": {
+        "stack/C1/opening_diameter_mm": 22.6,
+        "stack/C2/opening_diameter_mm": 22.6
+       }
+      },
+      {
+       "label": "opening 23.4 mm",
+       "set": {
+        "stack/C1/opening_diameter_mm": 23.4,
+        "stack/C2/opening_diameter_mm": 23.4
+       }
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "name": "bore",
+     "options": [
+      {
+       "label": "bore 24 mm",
+       "set": {
+        "stack/C1/bore_diameter_mm": 24.0,
+        "stack/C2/bore_diameter_mm": 24.0
+       }
+      },
+      {
+       "label": "bore 24.04 mm",
+       "set": {
+        "stack/C1/bore_diameter_mm": 24.04,
+        "stack/C2/bore_diameter_mm": 24.04
+       }
+      },
+      {
+       "label": "bore 24.1 mm",
+       "set": {
+        "stack/C1/bore_diameter_mm": 24.1,
+        "stack/C2/bore_diameter_mm": 24.1
+       }
+      },
+      {
+       "label": "bore 24.3 mm",
+       "set": {
+        "stack/C1/bore_diameter_mm": 24.3,
+        "stack/C2/bore_diameter_mm": 24.3
+       }
+      },
+      {
+       "label": "bore 25.2 mm",
+       "set": {
+        "stack/C1/bore_diameter_mm": 25.2,
+        "stack/C2/bore_diameter_mm": 25.2
+       }
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "name": "cell length",
+     "options": [
+      {
+       "label": "cell 7 mm, seat 1.5 mm",
+       "set": {
+        "stack/C1/length_mm": 7.0,
+        "stack/C1/seat_thickness_mm": 1.5,
+        "stack/C1/thread_start_mm": 3.1,
+        "stack/C2/length_mm": 7.0,
+        "stack/C2/seat_thickness_mm": 1.5,
+        "stack/C2/thread_start_mm": 3.1
+       }
+      },
+      {
+       "label": "cell 9 mm, seat 2.5 mm",
+       "set": {
+        "stack/C1/length_mm": 9.0,
+        "stack/C1/seat_thickness_mm": 2.5,
+        "stack/C1/thread_start_mm": 4.1,
+        "stack/C2/length_mm": 9.0,
+        "stack/C2/seat_thickness_mm": 2.5,
+        "stack/C2/thread_start_mm": 4.1
+       }
+      },
+      {
+       "label": "cell 12 mm, seat 4 mm",
+       "set": {
+        "stack/C1/length_mm": 12.0,
+        "stack/C1/seat_thickness_mm": 4.0,
+        "stack/C1/thread_start_mm": 5.6,
+        "stack/C2/length_mm": 12.0,
+        "stack/C2/seat_thickness_mm": 4.0,
+        "stack/C2/thread_start_mm": 5.6
+       }
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "name": "ring opening",
+     "options": [
+      {
+       "label": "ring opening 21 mm",
+       "set": {
+        "stack/C1/ring/inner_diameter_mm": 21.0,
+        "stack/C2/ring/inner_diameter_mm": 21.0
+       }
+      },
+      {
+       "label": "ring opening 22 mm",
+       "set": {
+        "stack/C1/ring/inner_diameter_mm": 22.0,
+        "stack/C2/ring/inner_diameter_mm": 22.0
+       }
+      },
+      {
+       "label": "ring opening 23 mm",
+       "set": {
+        "stack/C1/ring/inner_diameter_mm": 23.0,
+        "stack/C2/ring/inner_diameter_mm": 23.0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "choice",
+     "name": "housing diameter",
+     "options": [
+      {
+       "label": "housing diameter 36 mm",
+       "set": {
+        "housing/outer_diameter_mm": 36.0
+       }
+      },
+      {
+       "label": "housing diameter 40 mm",
+       "set": {
+        "housing/outer_diameter_mm": 40.0
+       }
+      },
+      {
+       "label": "housing diameter 46 mm",
+       "set": {
+        "housing/outer_diameter_mm": 46.0
+       }
+      }
+     ]
+    },
+    {
+     "kind": "solved",
+     "name": "S1 length",
+     "path": "stack/S1/length_mm",
+     "min": 10.0,
+     "max": 330.0,
+     "step_mm": 0.5
+    }
+   ],
+   "fit_housing": {
+    "thread_before_ring_mm": 3.0,
+    "behind_ring_mm": 1.0,
+    "step_mm": 0.5
+   }
+  }
+ ],
+ "requirements": [
+  {
+   "metric": "magnification",
+   "target": 4.0,
+   "tolerance": 0.06
+  },
+  {
+   "metric": "clipping",
+   "max": 0.0001
+  },
+  {
+   "metric": "smallest_clearance_mm",
+   "min": 0.02
+  },
+  {
+   "metric": "envelope_length_mm",
+   "max": 280.0
+  },
+  {
+   "metric": "envelope_diameter_mm",
+   "max": 45.0
+  }
+ ],
+ "objectives": [
+  "envelope_length_mm",
+  "clipping",
+  "smallest_clearance_mm",
+  "robustness_sigma"
+ ],
+ "preferences": [
+  {
+   "metric": "envelope_length_mm",
+   "weight": 1.0
+  },
+  {
+   "metric": "robustness_sigma",
+   "weight": 1.0
+  }
+ ],
+ "tolerances": [
+  {
+   "parameter": "stack/S1/length_mm",
+   "tolerance": 0.05,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "stack/C1/bore_diameter_mm",
+   "tolerance": 0.02,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "stack/C2/bore_diameter_mm",
+   "tolerance": 0.02,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "lenses/*/diameter_mm",
+   "tolerance": 0.02,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "stack/C1/opening_diameter_mm",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "stack/C2/opening_diameter_mm",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  }
+ ]
+}

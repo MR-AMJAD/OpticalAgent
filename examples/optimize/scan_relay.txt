@@ -1,0 +1,45 @@
+Scan relay between mirror and objective pupil: solved
+  341 feasible designs, 35 on the Pareto front
+  combinations: 60 impossible, 4 feasible
+  calculations: 1519 of at most 6000
+
+  Best nominal optical performance: design 573, two cells, SYN-PCX-24-72-NIR, SYN-PCX-24-192-L1064
+    conjugate_length_mm                     398.46 mm
+    aberration_rms_waves                 0.0034285 waves
+    clipping                            3.8774e-06 power fraction
+    robustness_sigma                        3.1406 
+    - uses 26.6 % of the allowed image_magnification (2.666)
+    - uses 16.6 % of the allowed output_scan_angle_mrad (-22.5 mrad)
+    - uses 4.9 % of the allowed aberration_rms_waves (0.003428 waves)
+    - uses 2.4 % of the allowed pupil_walk_mm (0.004823 mm)
+    - uses 0.4 % of the allowed clipping (3.877e-06)
+    - best of 341 feasible designs
+    - it is not the shortest: 281 mm
+
+  Most compact mechanically feasible design: design 1232, two cells, SYN-PCX-24-30-NIR, SYN-PCX-24-72-NIR
+    conjugate_length_mm                      173.4 mm
+    aberration_rms_waves                  0.044756 waves
+    clipping                            9.1982e-08 power fraction
+    robustness_sigma                        3.4641 
+    - envelope 115.50 mm long and 40.00 mm wide, the shortest of 341 feasible designs
+    - 2 lenses, 10 parts, smallest clearance 0.05 mm
+    - 165.50 mm shorter than the best optical design, which uses 10.2 % of the optical limits on average instead of 43.5 %
+
+  Most robust design under manufacturing variation: design 749, two cells, SYN-PCX-24-72-NIR, SYN-PCX-24-192-L1064
+    conjugate_length_mm                     458.08 mm
+    aberration_rms_waves                 0.0034285 waves
+    clipping                            9.6884e-05 power fraction
+    robustness_sigma                        3.4641 
+    - 400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)
+    - its tightest margin, decenter_possible L1, is 3.46 standard deviations, driven by lenses/L1/decenter_mm and stack/S1/length_mm
+    - the best optical design passes 99.8 % with the same random numbers
+    - the most compact design passes 100.0 % with the same random numbers
+
+  Best match with the stated preferences: design 1188, two cells, SYN-PCX-24-30-NIR, SYN-PCX-24-72-NIR
+    conjugate_length_mm                     171.91 mm
+    aberration_rms_waves                  0.044756 waves
+    clipping                             1.583e-07 power fraction
+    robustness_sigma                     0.0018827 
+    - smallest weighted loss 0.000 for conjugate_length_mm (weight 1)
+    - conjugate_length_mm: 171.9 mm
+  note: 173 of 341 feasible designs were not rated for robustness and therefore not compared for the front

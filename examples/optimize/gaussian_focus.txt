@@ -1,0 +1,43 @@
+Gaussian focus in a fixed plane: solved
+  682 feasible designs, 144 on the Pareto front
+  combinations: 30 impossible, 3 not found, 15 feasible
+  calculations: 1112 of at most 6000
+
+  Best nominal optical performance: design 212, lens in a cell, SYN-PCX-24-72-NIR, L1 as listed, stop 20 mm
+    focus_diameter_um                       17.799 um
+    working_distance_mm                     59.999 mm
+    aberration_rms_waves                  0.010351 waves
+    robustness_sigma                            10 
+    - uses 59.3 % of the allowed focus_diameter_um (17.8 um)
+    - uses 14.8 % of the allowed aberration_rms_waves (0.01035 waves)
+    - uses 0.0 % of the allowed clipping (2.754e-12)
+    - best of 682 feasible designs
+    - it is not the shortest: 90 mm
+
+  Most compact mechanically feasible design: design 677, lens in a cell, SYN-PCX-24-96-NIR, L1 reversed, stop 16 mm
+    focus_diameter_um                       24.718 um
+    working_distance_mm                     87.998 mm
+    aberration_rms_waves                  0.014513 waves
+    robustness_sigma                            10 
+    - envelope 62.00 mm long and 40.00 mm wide, the shortest of 682 feasible designs
+    - 1 lenses, 8 parts, smallest clearance 0.05 mm
+    - 28.00 mm shorter than the best optical design, which uses 24.7 % of the optical limits on average instead of 34.4 %
+
+  Most robust design under manufacturing variation: design 212, lens in a cell, SYN-PCX-24-72-NIR, L1 as listed, stop 20 mm (same design as optical)
+    focus_diameter_um                       17.799 um
+    working_distance_mm                     59.999 mm
+    aberration_rms_waves                  0.010351 waves
+    robustness_sigma                            10 
+    - 400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)
+    - its tightest margin, aberration_rms_waves max, is 10.00 standard deviations or more, driven by source/input_diameter_mm and lenses/L1/radii_mm/0
+    - the most compact design passes 100.0 % with the same random numbers
+
+  Best match with the stated preferences: design 657, lens in a cell, SYN-PCX-24-96-NIR, L1 reversed, stop 16 mm
+    focus_diameter_um                       16.706 um
+    working_distance_mm                         88 mm
+    aberration_rms_waves                  0.069813 waves
+    robustness_sigma                       0.13335 
+    - smallest weighted loss 0.000 for focus_diameter_um (weight 1, aim 20), working_distance_mm (weight 1)
+    - focus_diameter_um: 16.71 um
+    - working_distance_mm: 88 mm
+  note: 518 of 682 feasible designs were not rated for robustness and therefore not compared for the front

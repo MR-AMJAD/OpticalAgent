@@ -1,0 +1,67 @@
+Magnification within 0.5 %: not reached
+  Coupled robust optimization: 7123 of 10000 new simulated assemblies pass (71.23 %); the upper bound 72.24 % is below the required 95 %
+
+  Simple engineering baseline: design 73, one barrel, SYN-PCV-24-48-NIR, SYN-PCX-24-192-L1064, L1 as listed, L2 as listed, stock spacer, thread starts 0.5 mm before the ring
+    length 159 mm, mean share of the optical limits 13.9 %, adjustments: axial
+    effort: 25 calculations, 0 simulated assemblies for the selection
+    not adjusted          880 of 10000 =   8.80 %   95 % interval 8.26 to 9.37 %
+    axial adjustment     2014 of 10000 =  20.14 %   95 % interval 19.37 to 20.94 %
+    all adjustments      2014 of 10000 =  20.14 %   95 % interval 19.37 to 20.94 %
+    required yield not reached: the upper bound 21.05 % is below the required 95 %
+    fails: output_pointing_mrad in 4859 assemblies, 1903 times as the only reason
+    fails: guided_by_bore L2 in 4394 assemblies, 1519 times as the only reason
+    fails: magnification min in 1451 assemblies, 362 times as the only reason
+    fails: magnification max in 1417 assemblies, 14 times as the only reason
+
+  Nominal-only optimization: design 147, two cells, fixed cell, SYN-PCV-24-48-NIR, SYN-PCX-24-192-L1064, L1 reversed, L2 reversed, spacer cut to length, thread starts 0.5 mm before the ring
+    length 164.5 mm, mean share of the optical limits 11.7 %, adjustments: axial
+    effort: 288 calculations, 0 simulated assemblies for the selection
+    not adjusted          790 of 10000 =   7.90 %   95 % interval 7.39 to 8.44 %
+    axial adjustment     2779 of 10000 =  27.79 %   95 % interval 26.92 to 28.68 %
+    all adjustments      2779 of 10000 =  27.79 %   95 % interval 26.92 to 28.68 %
+    required yield not reached: the upper bound 28.81 % is below the required 95 %
+    fails: output_pointing_mrad in 5556 assemblies, 3432 times as the only reason
+    fails: ring_reaches_stack R1 in 2020 assemblies, 416 times as the only reason
+    fails: magnification min in 1451 assemblies, 155 times as the only reason
+    fails: magnification max in 1426 assemblies, 629 times as the only reason
+
+  Coupled robust optimization: design 156, two cells, cell adjustable sideways, SYN-PCV-24-48-NIR, SYN-PCX-24-192-L1064, L1 reversed, L2 reversed, spacer cut to length, thread starts 3 mm before the ring
+    length 164.5 mm, mean share of the optical limits 11.7 %, adjustments: axial, lateral
+    effort: 312 calculations, 16800 simulated assemblies for the selection
+    not adjusted           88 of 10000 =   0.88 %   95 % interval 0.71 to 1.08 %
+    axial adjustment      360 of 10000 =   3.60 %   95 % interval 3.25 to 3.98 %
+    all adjustments      7123 of 10000 =  71.23 %   95 % interval 70.33 to 72.11 %
+    required yield not reached: the upper bound 72.24 % is below the required 95 %
+    fails: magnification min in 1451 assemblies, 1451 times as the only reason
+    fails: magnification max in 1426 assemblies, 1426 times as the only reason
+
+  Robust optimization without lateral adjustment: design 27, two cells, fixed cell, SYN-PCV-24-48-NIR, SYN-PCX-24-192-L1064, L1 as listed, L2 reversed, stock spacer, thread starts 3 mm before the ring
+    length 165.5 mm, mean share of the optical limits 12.1 %, adjustments: axial
+    effort: 312 calculations, 5760 simulated assemblies for the selection
+    not adjusted          794 of 10000 =   7.94 %   95 % interval 7.43 to 8.49 %
+    axial adjustment     3193 of 10000 =  31.93 %   95 % interval 31.02 to 32.85 %
+    all adjustments      3193 of 10000 =  31.93 %   95 % interval 31.02 to 32.85 %
+    required yield not reached: the upper bound 32.99 % is below the required 95 %
+    fails: output_pointing_mrad in 5562 assemblies, 3930 times as the only reason
+    fails: magnification min in 1451 assemblies, 616 times as the only reason
+    fails: magnification max in 1426 assemblies, 629 times as the only reason
+
+  robust minus nominal: +43.44 points of yield (95 % interval +42.47 to +44.41), optical share +0.0 points, length +0.0 mm
+
+  robust minus baseline: +51.09 points of yield (95 % interval +50.11 to +52.07), optical share -2.2 points, length +5.5 mm
+
+  nominal minus baseline: +7.65 points of yield (95 % interval +6.70 to +8.60), optical share -2.2 points, length +5.5 mm
+
+  robust_fixed minus nominal: +4.14 points of yield (95 % interval +3.74 to +4.54), optical share +0.4 points, length +1.0 mm
+
+  robust minus robust_fixed: +39.30 points of yield (95 % interval +38.34 to +40.26), optical share -0.4 points, length -1.0 mm
+  design 73, all quantities independent: 18.9 % instead of 18.9 %
+  design 73, both focal lengths err together: 25.5 % instead of 18.9 %
+  design 147, all quantities independent: 27.1 % instead of 27.5 %
+  design 147, both focal lengths err together: 36.7 % instead of 27.5 %
+  design 156, all quantities independent: 73.0 % instead of 73.0 %
+  design 156, both focal lengths err together: 98.7 % instead of 73.0 %
+  design 27, all quantities independent: 31.0 % instead of 30.9 %
+  design 27, both focal lengths err together: 42.2 % instead of 30.9 %
+
+  origin of the tolerances: 0 of 21 from manufacturers, 21 assumed for the demonstration

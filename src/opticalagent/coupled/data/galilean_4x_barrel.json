@@ -1,0 +1,125 @@
+{
+ "schema": "opticalagent.coupled_assembly/1",
+ "name": "Galilean 4x expander in one barrel",
+ "description": "A plano-concave and a plano-convex lens directly in the bore of one barrel, separated by a spacer and an adjuster and held by one ring.",
+ "source": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 2.0,
+  "m2": 1.0,
+  "waist_from_first_vertex_mm": 0.0,
+  "offset_mm": 0.0,
+  "angle_mrad": 0.0
+ },
+ "lenses": [
+  {
+   "id": "L1",
+   "component": "syn:Synthetic/SYN-PCV-24-48-NIR",
+   "reversed": false,
+   "decenter_mm": 0.0,
+   "tilt_mrad": 0.0
+  },
+  {
+   "id": "L2",
+   "component": "syn:Synthetic/SYN-PCX-24-192-NIR",
+   "reversed": true,
+   "decenter_mm": 0.0,
+   "tilt_mrad": 0.0
+  }
+ ],
+ "housing": {
+  "id": "H1",
+  "length_mm": 163.0,
+  "front_wall_mm": 3.0,
+  "opening_diameter_mm": 22.0,
+  "bore_diameter_mm": 24.1,
+  "thread_diameter_mm": 26.1,
+  "outer_diameter_mm": 32.0,
+  "thread_start_mm": 151.0,
+  "thread": "SYN-THREAD-26",
+  "basis": "synthetic_demonstration",
+  "density_g_cm3": 2.7
+ },
+ "stack": [
+  {
+   "type": "lens",
+   "lens": "L1"
+  },
+  {
+   "type": "spacer",
+   "id": "S1",
+   "length_mm": 130.0,
+   "inner_diameter_mm": 22.0,
+   "outer_diameter_mm": 24.0,
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  },
+  {
+   "type": "adjuster",
+   "id": "A1",
+   "length_mm": 10.2,
+   "inner_diameter_mm": 22.0,
+   "outer_diameter_mm": 24.0,
+   "travel_mm": [
+    6.0,
+    14.0
+   ],
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  },
+  {
+   "type": "lens",
+   "lens": "L2"
+  },
+  {
+   "type": "ring",
+   "id": "R1",
+   "length_mm": 4.0,
+   "inner_diameter_mm": 22.0,
+   "outer_diameter_mm": 26.0,
+   "thread": "SYN-THREAD-26",
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  }
+ ],
+ "target": {
+  "kind": "collimated_output",
+  "adjuster": "A1",
+  "max_setting_error_mm": 0.05
+ },
+ "constraints": {
+  "min_radial_clearance_mm": 0.02,
+  "min_axial_clearance_mm": 0.2,
+  "min_seat_overlap_mm": 0.5,
+  "min_guide_length_mm": 1.0,
+  "min_thread_engagement_mm": 2.0,
+  "min_edge_thickness_mm": 1.5,
+  "min_center_thickness_mm": 1.5,
+  "max_envelope_length_mm": 200.0,
+  "max_envelope_diameter_mm": 45.0,
+  "min_aperture_ratio": 1.5,
+  "max_clipping": 0.0001
+ },
+ "tolerances": [
+  {
+   "parameter": "stack/S1/length_mm",
+   "tolerance": 0.05,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "lenses/L1/thicknesses_mm/0",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  },
+  {
+   "parameter": "lenses/L2/thicknesses_mm/0",
+   "tolerance": 0.1,
+   "distribution": "normal",
+   "basis": "assumed_demonstration",
+   "sigma_k": 3.0
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+Cell sizes for a given lens pair: solved
+  54 feasible designs, 6 on the Pareto front
+  combinations: 621 impossible, 54 feasible
+  calculations: 675 of at most 6000
+
+  Best nominal optical performance: design 481, two cells, opening 22.6 mm, bore 24.1 mm, cell 12 mm, seat 4 mm, ring opening 22 mm, housing diameter 36 mm
+    envelope_length_mm                         259 mm
+    clipping                            1.1798e-06 power fraction
+    smallest_clearance_mm                     0.05 mm
+    robustness_sigma                           4.5 
+    - uses 1.2 % of the allowed clipping (1.18e-06)
+    - uses 0.7 % of the allowed magnification (4)
+    - best of 54 feasible designs
+    - it is not the shortest: 259 mm
+
+  Most compact mechanically feasible design: design 463, two cells, opening 22.6 mm, bore 24.1 mm, cell 7 mm, seat 1.5 mm, ring opening 22 mm, housing diameter 36 mm
+    envelope_length_mm                         254 mm
+    clipping                            1.1799e-06 power fraction
+    smallest_clearance_mm                     0.05 mm
+    robustness_sigma                           4.5 
+    - envelope 254.00 mm long and 36.00 mm wide, the shortest of 54 feasible designs
+    - 2 lenses, 10 parts, smallest clearance 0.05 mm
+    - 5.00 mm shorter than the best optical design, which uses 0.9 % of the optical limits on average instead of 0.9 %
+
+  Most robust design under manufacturing variation: design 373, two cells, opening 22 mm, bore 24.3 mm, cell 12 mm, seat 4 mm, ring opening 22 mm, housing diameter 36 mm
+    envelope_length_mm                         259 mm
+    clipping                            1.2964e-06 power fraction
+    smallest_clearance_mm                     0.05 mm
+    robustness_sigma                            10 
+    - 400 of 400 simulated assemblies pass (95 % interval 99.0 to 100.0 %)
+    - its tightest margin, adjuster_setting A1, is 10.00 standard deviations or more, driven by stack/S1/length_mm and stack/C2/opening_diameter_mm
+    - the best optical design passes 100.0 % with the same random numbers
+    - the most compact design passes 100.0 % with the same random numbers
+
+  Best match with the stated preferences: design 355, two cells, opening 22 mm, bore 24.3 mm, cell 7 mm, seat 1.5 mm, ring opening 22 mm, housing diameter 36 mm
+    envelope_length_mm                         254 mm
+    clipping                            1.2965e-06 power fraction
+    smallest_clearance_mm                     0.05 mm
+    robustness_sigma                            10 
+    - smallest weighted loss 0.000 for envelope_length_mm (weight 1), robustness_sigma (weight 1)
+    - envelope_length_mm: 254 mm
+    - robustness_sigma: 10

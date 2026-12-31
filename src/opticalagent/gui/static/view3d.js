@@ -110,7 +110,7 @@ class View3D {
   }
 
   color(k) {
-    const m = {cell: "--p-cell", ring: "--p-ring", spacer: "--p-spacer", tube: "--p-tube", lens: "--p-lens", beam: "--s8"}[k];
+    const m = {cell: "--p-cell", ring: "--p-ring", spacer: "--p-spacer", tube: "--p-tube", lens: "--p-lens", adjuster: "--p-adjuster", stop: "--p-stop", beam: "--s8"}[k];
     const [r, g, b] = hex(css(m)); return [r / 255, g / 255, b / 255, k === "lens" ? 0.42 : k === "beam" ? 0.3 : 1];
   }
 

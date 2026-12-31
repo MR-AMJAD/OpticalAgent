@@ -1,0 +1,5 @@
+Impossible: 5 um focus at 100 mm: infeasible
+  no design of this problem meets the requirements: every combination is ruled out
+  combinations: 48 impossible
+  calculations: 0 of at most 6000
+  ruled out, 48 combinations: a waist of 5 um diameter 100 mm behind the assembly needs a beam radius of 13.5 mm on the last lens; the largest lens carries 7.2 mm

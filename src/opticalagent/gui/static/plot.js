@@ -54,7 +54,8 @@ const rampOf = kind => ramp(css(kind === "diverging" ? "--ramp-div" : "--ramp-se
 
 class Plot {
   /* o: {title, note, xlabel, ylabel, height, equal, xlim, ylim, series:[{name,x,y,color,dash,width,points,quiet,fill}],
-         bars:[{x0,x1,y,name}], image:{z,a,b,lo,hi,kind,label,log}, vlines:[[v,text]], hlines:[[v,text]], legend, onhover} */
+         bars:[{x0,x1,y,name}], image:{z,a,b,lo,hi,kind,label,log}, vlines:[[v,text]], hlines:[[v,text]], legend, onhover,
+         onpick(key): a click on a point of a series with keys, together with nearest} */
   constructor(box, o) {
     this.box = box; this.o = o; this.view = null; this.hover = null;
     box.classList.add("plot");
@@ -148,7 +149,7 @@ class Plot {
       c.strokeStyle = c.fillStyle = this.color(s, i);
       c.lineWidth = s.width || 2; c.lineJoin = "round"; c.setLineDash(s.dash ? [6, 4] : []);
       if (s.points) {
-        s.x.forEach((v, k) => { c.beginPath(); c.arc(X(v), Y(s.y[k]), s.points === true ? 2.5 : s.points, 0, 7); c.fill(); });
+        s.x.forEach((v, k) => { c.beginPath(); c.arc(X(v), Y(s.y[k]), s.points === true ? 2.5 : s.points, 0, 7); if (s.ring) c.stroke(); else c.fill(); });
         return;
       }
       c.beginPath();
@@ -245,7 +246,7 @@ class Plot {
       (o.series || []).forEach((s, i) => { if (s.quiet) return; s.x.forEach((v, k) => {
         if (v === null || s.y[k] === null) return;
         const q = (m.X(v) - px) ** 2 + (m.Y(s.y[k]) - py) ** 2;
-        if (q < d) { d = q; best = {px, py, dots: [[v, s.y[k], this.color(s, i)]], lines: (s.tips && s.tips[k]) || [s.tip || s.name || "", `${ux} ${fmt(v)}`, `${uy} ${fmt(s.y[k])}`]}; }
+        if (q < d) { d = q; best = {px, py, key: s.keys && s.keys[k], dots: [[v, s.y[k], this.color(s, i)]], lines: (s.tips && s.tips[k]) || [s.tip || s.name || "", `${ux} ${fmt(v)}`, `${uy} ${fmt(s.y[k])}`]}; }
       }); });
       return best || {px, py, lines: [`${ux} ${fmt(x)}`, `${uy} ${fmt(y)}`]};
     }
@@ -291,7 +292,10 @@ class Plot {
       this.draw();
     });
     const end = () => { pan = null; };
-    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    cv.addEventListener("pointerup", e => {
+      const still = pan && Math.abs(e.clientX - pan.x) + Math.abs(e.clientY - pan.y) <= 3; end();
+      if (still && this.o.onpick) { const p = this.pick(e); if (p && p.key) this.o.onpick(p.key); }
+    }); cv.addEventListener("pointercancel", end);
     cv.addEventListener("pointerleave", () => { this.hover = null; this.tip.hidden = true; this.draw(); });
     cv.addEventListener("dblclick", () => { this.view = null; this.draw(); });
     cv.addEventListener("wheel", e => {

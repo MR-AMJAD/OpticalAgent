@@ -1,0 +1,111 @@
+{
+ "schema": "opticalagent.coupled_assembly/1",
+ "name": "Focusing lens behind an aperture stop",
+ "description": "A stop, an adjuster and one plano-convex lens in a cell; the paraxial focus must lie 120 mm behind the front face of the housing.",
+ "source": {
+  "wavelength_nm": 1064.0,
+  "input_diameter_mm": 6.0,
+  "m2": 1.0,
+  "waist_from_first_vertex_mm": 0.0,
+  "offset_mm": 0.0,
+  "angle_mrad": 0.0
+ },
+ "lenses": [
+  {
+   "id": "L1",
+   "component": "syn:Synthetic/SYN-PCX-24-96-NIR",
+   "reversed": false,
+   "decenter_mm": 0.0,
+   "tilt_mrad": 0.0
+  }
+ ],
+ "housing": {
+  "id": "H1",
+  "length_mm": 42.0,
+  "front_wall_mm": 3.0,
+  "opening_diameter_mm": 26.0,
+  "bore_diameter_mm": 32.1,
+  "thread_diameter_mm": 33.1,
+  "outer_diameter_mm": 40.0,
+  "thread_start_mm": 26.0,
+  "thread": "SYN-THREAD-33",
+  "basis": "synthetic_demonstration",
+  "density_g_cm3": 2.7
+ },
+ "stack": [
+  {
+   "type": "stop",
+   "id": "D1",
+   "length_mm": 1.0,
+   "aperture_diameter_mm": 14.0,
+   "outer_diameter_mm": 32.0,
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  },
+  {
+   "type": "adjuster",
+   "id": "A1",
+   "length_mm": 17.58,
+   "inner_diameter_mm": 26.0,
+   "outer_diameter_mm": 32.0,
+   "travel_mm": [
+    10.0,
+    20.0
+   ],
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  },
+  {
+   "type": "cell",
+   "id": "C1",
+   "lens": "L1",
+   "length_mm": 9.0,
+   "outer_diameter_mm": 32.0,
+   "seat_side": "front",
+   "seat_thickness_mm": 2.5,
+   "opening_diameter_mm": 22.0,
+   "bore_diameter_mm": 24.1,
+   "thread_diameter_mm": 26.1,
+   "thread_start_mm": 4.0,
+   "thread": "SYN-THREAD-26",
+   "ring": {
+    "length_mm": 3.0,
+    "inner_diameter_mm": 22.0,
+    "outer_diameter_mm": 26.0,
+    "thread": "SYN-THREAD-26"
+   },
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  },
+  {
+   "type": "ring",
+   "id": "R1",
+   "length_mm": 4.0,
+   "inner_diameter_mm": 26.0,
+   "outer_diameter_mm": 33.0,
+   "thread": "SYN-THREAD-33",
+   "basis": "synthetic_demonstration",
+   "density_g_cm3": 2.7
+  }
+ ],
+ "target": {
+  "kind": "focus_at",
+  "adjuster": "A1",
+  "z_mm": 120.0,
+  "max_setting_error_mm": 0.5
+ },
+ "constraints": {
+  "min_radial_clearance_mm": 0.02,
+  "min_axial_clearance_mm": 0.2,
+  "min_seat_overlap_mm": 0.5,
+  "min_guide_length_mm": 1.0,
+  "min_thread_engagement_mm": 2.0,
+  "min_edge_thickness_mm": 1.5,
+  "min_center_thickness_mm": 1.5,
+  "max_envelope_length_mm": 60.0,
+  "max_envelope_diameter_mm": 45.0,
+  "min_aperture_ratio": 1.5,
+  "max_clipping": 0.0001
+ },
+ "tolerances": []
+}
